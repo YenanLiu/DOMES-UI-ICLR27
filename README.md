@@ -4,7 +4,7 @@
 This repository provides the PyTorch implementation for the **ICLR2027** paper "Remembering What to Act On: Object-Centric Execution State for Mobile GUI Agents". [[Arxiv]](https://arxiv.org/abs/2606.31612)
 
 ### Pipeline
-![Pipeline](https://github.com/YenanLiu/DDESeg/blob/main/ddeseg.png)
+![Pipeline](https://github.com/YenanLiu/DOMES-UI-ICLR27/blob/main/overview.png)
 
 **DOMES-UI** plans Android actions with structured memory and uses a grounding model to locate controls. **DataScope** measures whether agents find the right records and make the requested changes across apps.
 
@@ -134,3 +134,21 @@ On a private emulator host with the required apps installed, run `python -m pip 
 </details>
 
 [DOMES-UI license](DOMES-UI/LICENSE) · [DataScope license](datascope-online/LICENSE) · [Third-party notices](datascope-online/NOTICE)
+
+### 5. Citation
+
+```
+@inproceedings{liu2025dynamic,
+@misc{liu2026memoryguiagentsreally,
+      title={What Memory Do GUI Agents Really Need? From Passive Records to Active Task-Driving States}, 
+      author={Chen Liu and Ling Chen and Hanzhang Zhou and Xu Zhang and Quyu Kong and Panrong Tong and Wenhao Wang and Xin Yu and Steven Hoi and Yue Wang},
+      year={2026},
+      eprint={2606.31612},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2606.31612}, 
+}
+```
+### License
+This project is licensed under the MIT License - see the [LICENSE file](https://github.com/YenanLiu/DDESeg_TPAMI/blob/main/LICENSE) for details.
+
