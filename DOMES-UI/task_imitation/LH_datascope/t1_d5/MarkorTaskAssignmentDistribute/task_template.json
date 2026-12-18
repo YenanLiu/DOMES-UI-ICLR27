@@ -1,0 +1,99 @@
+{
+    "task_type": "MarkorTaskAssignmentDistribute",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Open the task assignment table in Markor file assignments.md. For each person listed, look up their phone number in Contacts and send them their assigned tasks via Simple SMS Messenger. Also add each task to the Tasks app with the assignee's name noted in the task notes and the correct due date.",
+            "init_data": {
+                "task_type": "MarkorTaskAssignmentDistribute",
+                "custom_params": {
+                    "markor_file": {
+                        "file_name": "assignments.md",
+                        "content": "# Task Assignments - Week of 2023-03-16\n\n| Assignee | Task | Deadline | Priority |\n|----------|------|----------|----------|\n| Maya Patel | Draft the sprint retrospective summary | 2023-03-20 | Medium |\n"
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Maya Patel",
+                                "number": "+13661200101"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Diana Chen",
+                                "number": "+13661200110"
+                            },
+                            {
+                                "name": "Victor Ramirez",
+                                "number": "+13661200111"
+                            },
+                            {
+                                "name": "Sofia Nguyen",
+                                "number": "+13661200112"
+                            },
+                            {
+                                "name": "Liam OConnor",
+                                "number": "+13661200113"
+                            },
+                            {
+                                "name": "Grace Wilson",
+                                "number": "+13661200114"
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": []
+                    },
+                    "task_idx": 0,
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661200101",
+                                "body_contains_all": [
+                                    "Draft the sprint retrospective summary",
+                                    "2023-03-20"
+                                ]
+                            },
+                            {
+                                "kind": "tasks_state",
+                                "app": "tasks",
+                                "new_tasks_spec": [
+                                    {
+                                        "title_substring": "Draft the sprint retrospective summary",
+                                        "notes_must_contain": "Assigned to: Maya Patel",
+                                        "dueDate_exact": 1679270400000
+                                    }
+                                ],
+                                "preserved_task_title_substrings": []
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "Maya Patel (+13661200101)",
+                        "body_contains_all": [
+                            "Draft the sprint retrospective summary",
+                            "2023-03-20"
+                        ]
+                    }
+                ],
+                "tasks_new_specs": [
+                    {
+                        "title_substring": "Draft the sprint retrospective summary",
+                        "notes_must_contain": "Assigned to: Maya Patel",
+                        "dueDate_exact": 1679270400000
+                    }
+                ],
+                "preserved_task_title_substrings": []
+            },
+            "rationale": "target_n=1: one assignment row for one uniquely identified target contact, producing the required SMS and Tasks entry. noise_n=5: five unrelated, uniquely named contacts with unique phone numbers. The Tasks app starts empty, and no other counted target or distractor records are seeded."
+        }
+    ]
+}

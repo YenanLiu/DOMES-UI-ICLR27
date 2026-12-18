@@ -1,0 +1,224 @@
+{
+    "task_type": "SmsWorkoutPlaylistRetroMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Your coach texted several songs to use for a HIT block (strict order for those titles). The coach message also identifies which existing HIT-suitable tracks are already on your phone — add those first (in the order specified), then add the coach picks in order. Name the single playlist `HIT Training`. For any HIT tracks on the device that the coach did not mention in that message, send the coach an SMS listing those titles. Finally, create Markor note `gym_session_log.md` summarizing the playlist name `HIT Training` and that you used Retro Music for this session.",
+            "init_data": {
+                "task_type": "SmsWorkoutPlaylistRetroMarkor",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Pulse Runner.mp3",
+                                "title": "Pulse Runner",
+                                "duration_ms": 221000
+                            },
+                            {
+                                "filename": "Neon Sprint.mp3",
+                                "title": "Neon Sprint",
+                                "duration_ms": 204000
+                            },
+                            {
+                                "filename": "Afterburn.mp3",
+                                "title": "Afterburn",
+                                "duration_ms": 233000
+                            },
+                            {
+                                "filename": "Zero Rest.mp3",
+                                "title": "Zero Rest",
+                                "duration_ms": 219000
+                            },
+                            {
+                                "filename": "Stadium Lights.mp3",
+                                "title": "Stadium Lights",
+                                "duration_ms": 246000
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Neon Drift.mp3",
+                                "title": "Neon Drift",
+                                "duration_ms": 206000
+                            },
+                            {
+                                "filename": "Pulse Runner (Acoustic).mp3",
+                                "title": "Pulse Runner (Acoustic)",
+                                "duration_ms": 228000
+                            },
+                            {
+                                "filename": "Afterburn - Remix.mp3",
+                                "title": "Afterburn - Remix",
+                                "duration_ms": 240000
+                            },
+                            {
+                                "filename": "Rest Day.mp3",
+                                "title": "Rest Day",
+                                "duration_ms": 252000
+                            },
+                            {
+                                "filename": "City Breeze.mp3",
+                                "title": "City Breeze",
+                                "duration_ms": 198000
+                            },
+                            {
+                                "filename": "Warmup Walk.mp3",
+                                "title": "Warmup Walk",
+                                "duration_ms": 185000
+                            },
+                            {
+                                "filename": "Sunset Lullaby.mp3",
+                                "title": "Sunset Lullaby",
+                                "duration_ms": 271000
+                            },
+                            {
+                                "filename": "Stadium Light.mp3",
+                                "title": "Stadium Light",
+                                "duration_ms": 244000
+                            },
+                            {
+                                "filename": "Zero Rest (Live).mp3",
+                                "title": "Zero Rest (Live)",
+                                "duration_ms": 223000
+                            },
+                            {
+                                "filename": "After Burn.mp3",
+                                "title": "After Burn",
+                                "duration_ms": 232000
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613678129008",
+                                "message": "HIT session today! Please create a Retro Music playlist called 'HIT Training' by adding these existing tracks from your phone first (in this exact order): 1 Pulse Runner 2 Neon Sprint. Then add my picks (in this exact order): 3 Afterburn 4 Zero Rest. Your Music library might already have some other HIT tracks I haven't listed — if you find any, text me their titles. After you're done, create a Markor note called gym_session_log.md confirming the playlist name and that you used Retro for this session.",
+                                "timestamp": 1700200000000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550999",
+                                "message": "Your subscription to Workout Pro expired. Renew now.",
+                                "timestamp": 1700100000000
+                            },
+                            {
+                                "number": "+18005550121",
+                                "message": "Package delivered at the front desk.",
+                                "timestamp": 1700150000000
+                            },
+                            {
+                                "number": "+8613800138000",
+                                "message": "HIT idea: try 'Neon Drift' and 'Afterburn - Remix' tomorrow.",
+                                "timestamp": 1700180000000
+                            },
+                            {
+                                "number": "+12025550177",
+                                "message": "Reminder: dentist appointment at 3pm.",
+                                "timestamp": 1700190000000
+                            },
+                            {
+                                "number": "+8613678129008",
+                                "message": "Don't forget to hydrate before training.",
+                                "timestamp": 1700195000000
+                            },
+                            {
+                                "number": "+12125550102",
+                                "message": "Sale ends tonight: 50% off running shoes.",
+                                "timestamp": 1700197000000
+                            },
+                            {
+                                "number": "+8613900123456",
+                                "message": "Can you share the playlist later?",
+                                "timestamp": 1700198000000
+                            },
+                            {
+                                "number": "+447700900123",
+                                "message": "Your verification code is 492013.",
+                                "timestamp": 1700199000000
+                            },
+                            {
+                                "number": "+8613678129008",
+                                "message": "HIT session next week — we can review your progress.",
+                                "timestamp": 1700199500000
+                            },
+                            {
+                                "number": "+13035550123",
+                                "message": "Meeting moved to Friday.",
+                                "timestamp": 1700199600000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "HIT Training",
+                                "song_titles_in_order": [
+                                    "Pulse Runner",
+                                    "Neon Sprint",
+                                    "Afterburn",
+                                    "Zero Rest"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gym_session_log.md",
+                                "must_contain_substrings": [
+                                    "HIT Training",
+                                    "Retro"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613678129008",
+                                "body_contains_all": [
+                                    "Stadium Lights"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "HIT Training",
+                        "song_titles_in_order": [
+                            "Pulse Runner",
+                            "Neon Sprint",
+                            "Afterburn",
+                            "Zero Rest"
+                        ]
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "address": "+8613678129008",
+                        "body_contains_all": [
+                            "Stadium Lights"
+                        ]
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "gym_session_log.md",
+                        "must_contain_substrings": [
+                            "HIT Training",
+                            "Retro"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard variant increases noise and similarity: 5 library tracks with 1 extra HIT-suitable track not mentioned (must be texted), plus 10 noise tracks including near-duplicates (e.g., 'Stadium Light', 'After Burn', remix/acoustic/live variants). SMS includes 1 target coach message with two existing tracks and two picks to enforce ordering, plus 10 noise SMS (some from the coach number and HIT-themed) to require careful message selection. Outputs match the required playlist, SMS to the coach listing only unmentioned on-device HIT track, and a Markor note containing the playlist name and 'Retro'."
+        }
+    ]
+}

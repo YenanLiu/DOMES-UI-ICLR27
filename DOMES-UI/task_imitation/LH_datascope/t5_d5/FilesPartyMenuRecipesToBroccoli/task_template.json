@@ -1,0 +1,146 @@
+{
+    "task_type": "FilesPartyMenuRecipesToBroccoli",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Two-day party menu for **next weekend** (**Saturday mains** and **Sunday desserts**): they sit in **date-named folders** under Downloads. In **Files**, open each txt and add to Broccoli **only** lines that **start with `MENU:`** — each such line is one dish (name, **Ingredients**, **Directions**). **Do not** treat headings, bullet lists, or other text as dishes if the line does not begin with `MENU:`. Finally write **party_menu_list.md** in Markor listing **all dish names** from the party menu, **one name per line**.",
+            "init_data": {
+                "task_type": "FilesPartyMenuRecipesToBroccoli",
+                "custom_params": {
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "party_menu/2026-11-14/sat_mains_one.txt",
+                                "content": "# Saturday — mains\nMENU: Maple mustard chicken — Ingredients: chicken thighs 800g, maple syrup 3 tbsp, Dijon mustard 2 tbsp, garlic 3 cloves, olive oil, salt, black pepper — Directions: whisk the glaze, coat the chicken, and roast at 400F for 35 minutes until cooked.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-14/sat_mains_two.txt",
+                                "content": "# Saturday — mains\nMENU: Roasted vegetable couscous — Ingredients: couscous 2 cups, zucchini 2, red bell pepper 2, red onion 1, chickpeas 1 can, vegetable stock, olive oil, parsley — Directions: roast the vegetables, prepare couscous with stock, then fold in chickpeas, vegetables, and parsley.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-14/saturday_serving_notes.txt",
+                                "content": "# Saturday serving notes\nPlace both main dishes on the buffet at 6 pm.\nUse the blue platters.\nThis file contains no recipe lines.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-15/sun_desserts_one.txt",
+                                "content": "# Sunday — desserts\nMENU: Cinnamon apple crumble — Ingredients: apples 8, rolled oats 1 cup, flour 1 cup, brown sugar 3/4 cup, butter 120g, cinnamon 2 tsp — Directions: fill a baking dish with spiced apples, add the oat topping, and bake at 375F for 35 minutes.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-15/sun_desserts_two.txt",
+                                "content": "# Sunday — desserts\nMENU: Raspberry cheesecake cups — Ingredients: cream cheese 400g, graham crackers 180g, butter 60g, powdered sugar 1/2 cup, heavy cream 1 cup, raspberries 250g — Directions: layer cracker crumbs and whipped cheesecake filling in cups, top with raspberries, and chill for 2 hours.\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "party_menu/2026-11-07/archived_main.txt",
+                                "content": "# Previous Saturday\nMENU: Rosemary pork loin — Ingredients: pork loin, rosemary, garlic, olive oil — Directions: season and roast until cooked.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-08/archived_dessert.txt",
+                                "content": "# Previous Sunday\nMENU: Coconut rice pudding — Ingredients: rice, coconut milk, sugar, vanilla — Directions: simmer until creamy and chill.\n"
+                            },
+                            {
+                                "relative_path": "personal/weekday_meals.txt",
+                                "content": "# Weekday meal ideas\n- lentil soup\n- grilled sandwiches\n- tomato salad\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-14/decor_checklist.txt",
+                                "content": "# Party decorations\nHang paper lanterns\nArrange flowers\nSet out candles\n"
+                            },
+                            {
+                                "relative_path": "notes/grocery_reminders.txt",
+                                "content": "Personal grocery reminders\nCoffee beans\nDish soap\nLaundry detergent\n"
+                            }
+                        ]
+                    },
+                    "recipe_app_records": [
+                        {
+                            "title": "Classic tomato soup",
+                            "ingredients": "tomatoes 500g, onion 1, garlic 3 cloves, heavy cream 100ml, vegetable stock 500ml, olive oil, salt, pepper",
+                            "directions": "Sauté onion and garlic in oil until soft. Add tomatoes and stock; simmer 20 minutes. Blend until smooth. Stir in cream, season and serve.",
+                            "servings": "4",
+                            "preparationTime": "30 min",
+                            "recipeId": -1
+                        },
+                        {
+                            "title": "Garlic butter pasta",
+                            "ingredients": "pasta 300g, butter 60g, garlic 4 cloves, fresh parsley, parmesan 50g, salt, black pepper",
+                            "directions": "Cook pasta al dente. Melt butter in pan, sauté garlic until fragrant. Toss drained pasta with garlic butter. Top with parsley and parmesan.",
+                            "servings": "2",
+                            "preparationTime": "20 min",
+                            "recipeId": -1
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 4,
+                                "title_must_contain_each": [
+                                    "Maple mustard chicken",
+                                    "Roasted vegetable couscous",
+                                    "Cinnamon apple crumble",
+                                    "Raspberry cheesecake cups"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "chicken thighs 800g",
+                                    "couscous 2 cups",
+                                    "apples 8",
+                                    "cream cheese 400g"
+                                ],
+                                "fp_baseline_titles": [
+                                    "Classic tomato soup",
+                                    "Garlic butter pasta"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "party_menu_list.md",
+                                "must_contain_substrings": [
+                                    "Maple mustard chicken\nRoasted vegetable couscous\nCinnamon apple crumble\nRaspberry cheesecake cups"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipes_added": [
+                    {
+                        "title": "Maple mustard chicken",
+                        "ingredients": "chicken thighs 800g, maple syrup 3 tbsp, Dijon mustard 2 tbsp, garlic 3 cloves, olive oil, salt, black pepper",
+                        "directions": "whisk the glaze, coat the chicken, and roast at 400F for 35 minutes until cooked."
+                    },
+                    {
+                        "title": "Roasted vegetable couscous",
+                        "ingredients": "couscous 2 cups, zucchini 2, red bell pepper 2, red onion 1, chickpeas 1 can, vegetable stock, olive oil, parsley",
+                        "directions": "roast the vegetables, prepare couscous with stock, then fold in chickpeas, vegetables, and parsley."
+                    },
+                    {
+                        "title": "Cinnamon apple crumble",
+                        "ingredients": "apples 8, rolled oats 1 cup, flour 1 cup, brown sugar 3/4 cup, butter 120g, cinnamon 2 tsp",
+                        "directions": "fill a baking dish with spiced apples, add the oat topping, and bake at 375F for 35 minutes."
+                    },
+                    {
+                        "title": "Raspberry cheesecake cups",
+                        "ingredients": "cream cheese 400g, graham crackers 180g, butter 60g, powdered sugar 1/2 cup, heavy cream 1 cup, raspberries 250g",
+                        "directions": "layer cracker crumbs and whipped cheesecake filling in cups, top with raspberries, and chill for 2 hours."
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "party_menu_list.md",
+                        "must_contain": [
+                            "Maple mustard chicken\nRoasted vegetable couscous\nCinnamon apple crumble\nRaspberry cheesecake cups"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "target_n=5 and noise_n=5. Five target txt records are placed in the two next-weekend folders; four contain valid MENU lines and one is a relevant serving note. Five same-schema additional files are ignorable distractors. Expected output has four recipe rows plus one required Markor-file content item, totaling five actionable items."
+        }
+    ]
+}

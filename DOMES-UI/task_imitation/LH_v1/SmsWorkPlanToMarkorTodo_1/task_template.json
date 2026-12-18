@@ -1,0 +1,73 @@
+{
+    "task_type": "SmsWorkPlanToMarkorTodo",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "I received several work plan SMS messages from Mike. Please help me organize them into a Markor todo file named work_plan_todo.md, with each task item formatted as a markdown checkbox item (e.g. - [ ] task item).",
+            "init_data": {
+                "task_type": "SmsWorkPlanToMarkorTodo",
+                "custom_params": {
+                    "file_name": "work_plan_todo.md",
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Mike",
+                                "number": "+13661234567",
+                                "message": "Work plan for today:\n1) Reconcile the vendor invoices for August\n2) Prepare a brief status update for the leadership channel\n3) Review the onboarding checklist for the new analyst",
+                                "timestamp": 1786755600000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110111",
+                                "message": "Are you still coming to dinner tonight?",
+                                "timestamp": 1786755200000
+                            },
+                            {
+                                "sender_name": "Ben",
+                                "number": "+15551110112",
+                                "message": "Reminder: dentist appointment at 2pm tomorrow.",
+                                "timestamp": 1786755300000
+                            },
+                            {
+                                "sender_name": "Carrier",
+                                "number": "611",
+                                "message": "Your bill is ready. Visit the app to view details.",
+                                "timestamp": 1786755400000
+                            },
+                            {
+                                "sender_name": "Nina",
+                                "number": "+15551110113",
+                                "message": "Movie night? I can do Friday or Saturday.",
+                                "timestamp": 1786755500000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "work_plan_todo.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Reconcile the vendor invoices for August",
+                                    "- [ ] Prepare a brief status update for the leadership channel",
+                                    "- [ ] Review the onboarding checklist for the new analyst"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "file_name": "work_plan_todo.md",
+                "expected_content": "- [ ] Reconcile the vendor invoices for August\n- [ ] Prepare a brief status update for the leadership channel\n- [ ] Review the onboarding checklist for the new analyst\n"
+            },
+            "rationale": "easy_3 stays within the easy band: 1 target SMS from Mike containing 3 task items (within the easy 2–3 range) and 4 clearly unrelated noise SMS from other senders (still within easy’s 3–5 noise ceiling). No near-duplicate senders or trap messages are included; the agent just needs to locate Mike’s single work plan message and transcribe each numbered item into Markor as one markdown checkbox line in order."
+        }
+    ]
+}

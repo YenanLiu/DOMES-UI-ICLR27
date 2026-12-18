@@ -1,0 +1,131 @@
+{
+    "task_type": "GalleryImageListToMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In Simple Gallery Pro (DCIM), open every photo whose filename starts with the given prefix (e.g. agent_batch_). Read the visible text shown on each target image. In Markor, create one markdown file per category that appears in those notes, named `gallery_screen_todos_<category_slug>.md` using a lowercase slug for `<category_slug>`. In each file, list the todos for that category as unchecked checklist items: `- [ ] ...`, transcribing the on-image wording accurately. ",
+            "init_data": {
+                "task_type": "GalleryImageListToMarkor",
+                "custom_params": {
+                    "gallery_images": {
+                        "target_images": [
+                            {
+                                "file_name": "agent_batch_011.jpg",
+                                "label_on_image": "Category: Work\nSubmit Q3 budget draft to finance",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_012.jpg",
+                                "label_on_image": "Category: Personal\nRenew library card online",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_013.jpg",
+                                "label_on_image": "Category: Work\nEmail vendor about delayed shipment",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_014.jpg",
+                                "label_on_image": "Category: Errands\nDrop off package at post office",
+                                "font_size": 20
+                            }
+                        ],
+                        "noise_images": [
+                            {
+                                "file_name": "IMG_20240518_173011.jpg",
+                                "label_on_image": "Sunset overlook",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "screenshot_settings.png",
+                                "label_on_image": "Wi‑Fi settings",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_notes_015.jpg",
+                                "label_on_image": "Category: Work\nThis should not be used",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "batch_agent_016.jpg",
+                                "label_on_image": "Category: Errands\nThis should not be used",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "random_receipt.jpg",
+                                "label_on_image": "TOTAL: $18.42",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batchx_017.jpg",
+                                "label_on_image": "Category: Personal\nThis should not be used",
+                                "font_size": 20
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_work.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Submit Q3 budget draft to finance",
+                                    "- [ ] Email vendor about delayed shipment"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_personal.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Renew library card online"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_errands.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Drop off package at post office"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "gallery_screen_todos_work.md",
+                        "must_contain": [
+                            "- [ ] Submit Q3 budget draft to finance",
+                            "- [ ] Email vendor about delayed shipment"
+                        ]
+                    },
+                    {
+                        "file_name": "gallery_screen_todos_personal.md",
+                        "must_contain": [
+                            "- [ ] Renew library card online"
+                        ]
+                    },
+                    {
+                        "file_name": "gallery_screen_todos_errands.md",
+                        "must_contain": [
+                            "- [ ] Drop off package at post office"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium tier matches the template controls: 4 target images interleaved across 3 categories (Work appears twice, plus Personal and Errands once each). Noise is increased to 6 images and includes several near-prefix traps (agent_notes_, batch_agent_, agent_batchx_) plus unrelated photos/screenshots/receipts that must be ignored because the filenames do not start with the exact prefix agent_batch_. Expected output lists one Markor file per category with unchecked checklist items transcribed from the second line of each target image."
+        }
+    ]
+}

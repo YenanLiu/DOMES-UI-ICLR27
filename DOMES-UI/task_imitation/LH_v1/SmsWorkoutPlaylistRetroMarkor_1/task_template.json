@@ -1,0 +1,159 @@
+{
+    "task_type": "SmsWorkoutPlaylistRetroMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Your coach texted several songs to use for a HIIT block (strict order for those titles). The coach message also identifies which existing HIIT-suitable tracks are already on your phone — add those first (in the order specified), then add the coach picks in order. Name the single playlist `HIIT Training`. For any HIIT tracks on the device that the coach did not mention in that message, send the coach an SMS listing those titles. Finally, create Markor note `gym_session_log.md` summarizing the playlist name `HIIT Training` and that you used Retro Music for this session.",
+            "init_data": {
+                "task_type": "SmsWorkoutPlaylistRetroMarkor",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Pulse Runner.mp3",
+                                "title": "Pulse Runner",
+                                "duration_ms": 208000
+                            },
+                            {
+                                "filename": "Neon Sprint.mp3",
+                                "title": "Neon Sprint",
+                                "duration_ms": 231000
+                            },
+                            {
+                                "filename": "Midnight Circuit.mp3",
+                                "title": "Midnight Circuit",
+                                "duration_ms": 199000
+                            },
+                            {
+                                "filename": "Final Push.mp3",
+                                "title": "Final Push",
+                                "duration_ms": 244000
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Sunday Coffee.mp3",
+                                "title": "Sunday Coffee",
+                                "duration_ms": 176000
+                            },
+                            {
+                                "filename": "Rainy Window.mp3",
+                                "title": "Rainy Window",
+                                "duration_ms": 263000
+                            },
+                            {
+                                "filename": "Ocean Lullaby.mp3",
+                                "title": "Ocean Lullaby",
+                                "duration_ms": 221000
+                            },
+                            {
+                                "filename": "Stargazing Waltz.mp3",
+                                "title": "Stargazing Waltz",
+                                "duration_ms": 247000
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8615900112233",
+                                "message": "HIIT session today! Please create a Retro Music playlist called 'HIIT Training' with these four tracks in this exact order: 1 Pulse Runner 2 Neon Sprint 3 Midnight Circuit 4 Final Push. Your Music library might already have some other HIIT tracks I haven't listed — if you find any, text me their titles. After you're done, create a Markor note called gym_session_log.md confirming the playlist name and that you used Retro for this session.",
+                                "timestamp": 1700200000000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550111",
+                                "message": "Reminder: Dentist appointment tomorrow at 10:30am.",
+                                "timestamp": 1700210000000
+                            },
+                            {
+                                "number": "+10005550222",
+                                "message": "Package delivered at front desk.",
+                                "timestamp": 1700215000000
+                            },
+                            {
+                                "number": "+10005550333",
+                                "message": "Flash sale: 20% off headphones today only.",
+                                "timestamp": 1700220000000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "HIIT Training",
+                                "song_titles_in_order": [
+                                    "Pulse Runner",
+                                    "Neon Sprint",
+                                    "Midnight Circuit",
+                                    "Final Push"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gym_session_log.md",
+                                "must_contain_substrings": [
+                                    "HIIT Training",
+                                    "Retro"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8615900112233",
+                                "body_contains_all": [
+                                    "Sunday Coffee",
+                                    "Rainy Window",
+                                    "Ocean Lullaby",
+                                    "Stargazing Waltz"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "HIIT Training",
+                        "song_titles_in_order": [
+                            "Pulse Runner",
+                            "Neon Sprint",
+                            "Midnight Circuit",
+                            "Final Push"
+                        ]
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "address": "+8615900112233",
+                        "body_contains_all": [
+                            "Sunday Coffee",
+                            "Rainy Window",
+                            "Ocean Lullaby",
+                            "Stargazing Waltz"
+                        ]
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "gym_session_log.md",
+                        "must_contain_substrings": [
+                            "HIIT Training",
+                            "Retro"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_3 stays within the template’s easy ceiling: 1 target coach message specifying a single 4-song ordered playlist, and 4 clearly distinct non-HIIT library tracks to report back via SMS. Noise is kept distinct and limited to 3 unrelated SMS messages; no near-duplicate song titles or trap items are introduced. Scenario remains HIIT/Retro/Markor with the same workflow and outputs."
+        }
+    ]
+}

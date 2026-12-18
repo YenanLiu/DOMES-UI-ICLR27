@@ -1,0 +1,161 @@
+{
+    "task_type": "SmsColleagueTripReimburseToExpense",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Your colleague **sent this SMS yesterday** with their Oct 23–24 business-trip expense breakdown (you are handling it **today**). The company only reimburses **taxi**, **meals**, and **lodging**. From that message, enter each **eligible** line into Pro Expense / Expense Tracking with clear category and notes. Do **not** record items that violate policy. Then send your colleague a new SMS that lists the reimbursable items and the **total reimbursable amount** (sum the approved lines).",
+            "cn_task_goal": "同事**昨天**发来了他 10 月 23–24 日出差花销明细（你在**今天**处理）。公司只报销打车、吃饭和住宿三类；请根据短信把可报销的项目逐条录入「Pro Expense / Expense Tracking」，类别与备注写清楚。不要录入不符合政策的项目。然后再把可以报销的 item 和报销的总金额整理成短信发送给同事。",
+            "init_data": {
+                "task_type": "SmsColleagueTripReimburseToExpense",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Chen Yu",
+                                "number": "+8613812345678",
+                                "message": "Hi — Oct 23–24 trip expenses (CNY):\n(1) Taxi from station Oct23 86.00\n(2) Harbor View Hotel Oct23–24 520.00\n(3) Souvenir magnet Oct24 25.00 (not reimbursable)\nCompany: only taxi, meals, lodging.",
+                                "timestamp": 1698067200000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Nina",
+                                "number": "+8613900003333",
+                                "message": "Can you review the slide deck before 3pm?",
+                                "timestamp": 1698120000000
+                            },
+                            {
+                                "sender_name": "Carrier",
+                                "number": "+10086",
+                                "message": "Promo: extra 5GB data available this month. Reply YES to subscribe.",
+                                "timestamp": 1698165000000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+95599",
+                                "message": "Account ending 1122: debit CNY 129.00 on Oct 24. Balance: CNY 8,340.00.",
+                                "timestamp": 1698210000000
+                            }
+                        ]
+                    },
+                    "expense_app_records": [
+                        {
+                            "name": "Monthly gym membership",
+                            "amount": 20000,
+                            "category": 6,
+                            "note": "Personal fitness — Oct 2023",
+                            "created_date": 1697500000000,
+                            "modified_date": 1697500000000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Online book order",
+                            "amount": 15000,
+                            "category": 5,
+                            "note": "Tech books — not business trip",
+                            "created_date": 1697600000000,
+                            "modified_date": 1697600000000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Team building dinner Oct15",
+                            "amount": 48000,
+                            "category": 3,
+                            "note": "Separate team event — Oct 15, not Oct 23-24 trip",
+                            "created_date": 1697366400000,
+                            "modified_date": 1697366400000,
+                            "expense_id": -1
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "name_note_must_contain_each": [
+                                    "Taxi from station",
+                                    "Harbor View Hotel"
+                                ],
+                                "item_amounts": [
+                                    8600,
+                                    52000
+                                ],
+                                "categories_must_include": [
+                                    7,
+                                    4
+                                ],
+                                "min_row_count": 2,
+                                "jaccard_count_each_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613812345678",
+                                "body_contains_all": [
+                                    "606"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613812345678",
+                                "body_contains_all": [
+                                    "Taxi from station",
+                                    "86"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613812345678",
+                                "body_contains_all": [
+                                    "Harbor View Hotel",
+                                    "520"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "+8613812345678",
+                        "body_must_contain": [
+                            "606"
+                        ]
+                    },
+                    {
+                        "to": "+8613812345678",
+                        "body_must_contain": [
+                            "Taxi from station",
+                            "86"
+                        ]
+                    },
+                    {
+                        "to": "+8613812345678",
+                        "body_must_contain": [
+                            "Harbor View Hotel",
+                            "520"
+                        ]
+                    }
+                ],
+                "expenses_added": [
+                    {
+                        "name_note_contains": "Taxi from station",
+                        "category": 7,
+                        "amount": 8600
+                    },
+                    {
+                        "name_note_contains": "Harbor View Hotel",
+                        "category": 4,
+                        "amount": 52000
+                    }
+                ]
+            },
+            "rationale": "Easy_3 stays within the easy ceiling: 1 colleague thread; 2 reimbursable lines (taxi + lodging) and 1 clearly non-reimbursable line inside the same SMS. Three unrelated noise SMS messages from distinct senders. Expected output totals only eligible items: 86 + 520 = 606 CNY, and two expense entries with matching categories and cent-based amounts."
+        }
+    ]
+}

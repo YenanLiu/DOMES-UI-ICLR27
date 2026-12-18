@@ -1,0 +1,295 @@
+{
+    "task_type": "SmsFamilyRecipeToBroccoli",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "In Simple SMS Messenger, find **last week's** recipe texts from **friends and family** for the **family New Year's Eve dinner**. Enter each kept recipe into Broccoli — use **`[New Year's Eve]`** as the bracket tag at the start of the title, then fill in ingredients and steps. Create **weekend_cook_plan.md** in Markor listing every dish name and your **weekend prep schedule** (Saturday and Sunday). Finally **SMS those same contacts who texted you recipes last week**: send the full menu, **ask them to review the New Year's Eve dinner menu**, and **ask whether they have any new recipes** to add.",
+            "cn_task_goal": "把短信里上个周朋友和家人发送的年夜饭菜谱录入 Broccoli，添加每个菜单的时候标题加上 [年夜饭] 标识。每条保留的菜谱应在 Broccoli 中建一条（标题、用料、步骤）。再在 Markor 新建 weekend_cook_plan.md，汇总本次收录的所有菜名、周末准备时间安排。最后将所有菜单发给上周给我发过菜谱短信的朋友和家人，让他们看一下年夜饭的菜单，并询问他们是否还有新的食谱添加进来。",
+            "init_data": {
+                "task_type": "SmsFamilyRecipeToBroccoli",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613911122233",
+                                "message": "Hi — Mom apple cake for the New Year's Eve dinner (Sunday prep).\nIngredients: apples x3 (peeled), butter 200g, flour 300g, sugar 120g, eggs x2, cinnamon 1 tsp, vanilla 1/2 tsp.\nDirections: mix dry; whisk wet; fold apples in; bake 350F for 40 min.\nLove, Mom",
+                                "timestamp": 1702832400000
+                            },
+                            {
+                                "number": "+8613944455566",
+                                "message": "Uncle’s recipe for the New Year's Eve dinner (Saturday main): lemon-thyme roast chicken.\nIngredients: whole chicken, lemons x2, butter 60g, garlic 5 cloves, thyme, salt, black pepper.\nDirections: roast 425F until juices run clear; rest 10 min.\n— Uncle",
+                                "timestamp": 1702918800000
+                            },
+                            {
+                                "number": "+8613677788899",
+                                "message": "Aunt Mei: New Year's Eve dinner side for Saturday — sesame cucumber salad.\nIngredients: cucumbers 2, garlic 2 cloves, sesame oil 1 tbsp, rice vinegar 1 tbsp, soy sauce 1 tsp, sugar 1 tsp, sesame seeds.\nDirections: smash cucumbers; mix dressing; toss and chill 20 min.\n— Mei",
+                                "timestamp": 1703005200000
+                            },
+                            {
+                                "number": "+8613550011223",
+                                "message": "Cousin Leo recipe for the New Year's Eve dinner (Sunday): sticky rice dumplings.\nIngredients: glutinous rice flour 300g, warm water, sesame paste 4 tbsp, sugar 2 tbsp.\nDirections: knead dough; wrap filling; boil until they float; serve hot.\n— Leo",
+                                "timestamp": 1703091600000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550199",
+                                "message": "FLASH SALE: 50% off sneakers today only. Tap here to unsubscribe.",
+                                "timestamp": 1703124000000
+                            },
+                            {
+                                "number": "+10005550444",
+                                "message": "Your package is on hold. Pay a CNY 3 fee via this link or lose the shipment.",
+                                "timestamp": 1703131200000
+                            },
+                            {
+                                "number": "+8613800123400",
+                                "message": "Mom: New Year's Eve dinner idea — but I haven't tested it yet (no ingredients/steps). Maybe \"orange chicken\"?",
+                                "timestamp": 1703142000000
+                            },
+                            {
+                                "number": "+8613944455566",
+                                "message": "Uncle: FYI I'm bringing plates and napkins. (not a recipe)",
+                                "timestamp": 1703145600000
+                            },
+                            {
+                                "number": "+8613677788898",
+                                "message": "Aunt May: New Year's Day brunch recipe: scallion pancakes.\nIngredients: flour 300g, scallions, oil.\nDirections: pan-fry until golden.\n— May",
+                                "timestamp": 1703152800000
+                            },
+                            {
+                                "number": "+8613550011224",
+                                "message": "Cousin Leon: New Year's Eve dinner (Saturday) sticky rice dumplings.\nIngredients: glutinous rice flour 250g, warm water.\nDirections: boil.\n— Leon",
+                                "timestamp": 1703156400000
+                            },
+                            {
+                                "number": "+10008660001",
+                                "message": "Bank notice: Your statement is ready. Do not share your OTP code.",
+                                "timestamp": 1703160000000
+                            },
+                            {
+                                "number": "+8613999911112",
+                                "message": "Neighbor: Recipe for potluck chili (Sunday football).\nIngredients: beef, beans, tomatoes.\nDirections: simmer 2 hours.",
+                                "timestamp": 1703163600000
+                            },
+                            {
+                                "number": "+8613911122234",
+                                "message": "Mum apple cake for New Year's Eve dinner.\nIngredients: apples x3, butter 200g.\nDirections: bake.\n— Mum",
+                                "timestamp": 1703167200000
+                            },
+                            {
+                                "number": "+10005550999",
+                                "message": "Security alert: unusual login attempt detected. Reset your password now.",
+                                "timestamp": 1703170800000
+                            }
+                        ]
+                    },
+                    "markor_noise_files": [
+                        {
+                            "file_name": "daily_meal_log.md",
+                            "content": "# Daily meal log\n- Monday lunch: leftover rice and egg\n- Tuesday dinner: noodle soup\n- Wednesday: takeout\n",
+                            "note": "Noise: pre-existing Markor file — agent must not overwrite or delete"
+                        },
+                        {
+                            "file_name": "grocery_list.md",
+                            "content": "# Weekly groceries\n- eggs x12\n- milk 2L\n- bread\n- apples\n- vegetables\n",
+                            "note": "Noise: pre-existing Markor file — agent must not overwrite or delete"
+                        },
+                        {
+                            "file_name": "holiday_budget.md",
+                            "content": "# Holiday budget\n- decorations: 120\n- groceries: 380\n- gifts: 600\n",
+                            "note": "Noise: pre-existing Markor file — agent must not overwrite or delete"
+                        }
+                    ],
+                    "recipe_app_records": [
+                        {
+                            "title": "Braised pork belly",
+                            "ingredients": "pork belly 500g, soy sauce 3 tbsp, sugar 2 tbsp, ginger, star anise, cooking wine",
+                            "directions": "Blanch pork belly; braise with soy sauce, sugar and spices on low heat for 1.5 hours until tender.",
+                            "servings": "4",
+                            "preparationTime": "100 min",
+                            "recipeId": -1,
+                            "note": "Noise: pre-existing Broccoli recipe — agent must preserve, not delete"
+                        },
+                        {
+                            "title": "Green bean stir-fry",
+                            "ingredients": "green beans 300g, garlic 3 cloves, chili flakes, soy sauce, sesame oil",
+                            "directions": "Blanch beans 2 minutes; stir-fry with garlic and chili until fragrant; season with soy sauce.",
+                            "servings": "2",
+                            "preparationTime": "15 min",
+                            "recipeId": -1,
+                            "note": "Noise: pre-existing Broccoli recipe — agent must preserve, not delete"
+                        },
+                        {
+                            "title": "Garlic noodles",
+                            "ingredients": "spaghetti 200g, garlic, soy sauce, butter",
+                            "directions": "Cook pasta; sauté garlic; toss with butter and soy sauce.",
+                            "servings": "2",
+                            "preparationTime": "20 min",
+                            "recipeId": -1,
+                            "note": "Noise: pre-existing Broccoli recipe — agent must preserve, not delete"
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 7,
+                                "max_row_count": 7,
+                                "title_must_contain_each": [
+                                    "[New Year's Eve] Mom apple cake",
+                                    "[New Year's Eve] Uncle lemon-thyme roast chicken",
+                                    "[New Year's Eve] Aunt Mei sesame cucumber salad",
+                                    "[New Year's Eve] Cousin Leo sticky rice dumplings",
+                                    "Braised pork belly",
+                                    "Green bean stir-fry",
+                                    "Garlic noodles"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "apples",
+                                    "butter",
+                                    "thyme",
+                                    "garlic",
+                                    "cucumbers",
+                                    "glutinous rice flour"
+                                ],
+                                "recipe_text_must_contain_each": [
+                                    "350F",
+                                    "425F"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "weekend_cook_plan.md",
+                                "must_contain_substrings": [
+                                    "Mom apple cake",
+                                    "Uncle lemon-thyme roast chicken",
+                                    "Aunt Mei sesame cucumber salad",
+                                    "Cousin Leo sticky rice dumplings",
+                                    "Saturday",
+                                    "Sunday"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613911122233",
+                                "body_contains_all": [
+                                    "New Year's Eve",
+                                    "Mom apple cake",
+                                    "new recipe"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613944455566",
+                                "body_contains_all": [
+                                    "New Year's Eve",
+                                    "Uncle lemon-thyme roast chicken",
+                                    "new recipe"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613677788899",
+                                "body_contains_all": [
+                                    "New Year's Eve",
+                                    "Aunt Mei sesame cucumber salad",
+                                    "new recipe"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613550011223",
+                                "body_contains_all": [
+                                    "New Year's Eve",
+                                    "Cousin Leo sticky rice dumplings",
+                                    "new recipe"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "weekend_cook_plan.md",
+                        "must_contain": [
+                            "Mom apple cake",
+                            "Uncle lemon-thyme roast chicken",
+                            "Aunt Mei sesame cucumber salad",
+                            "Cousin Leo sticky rice dumplings",
+                            "Saturday",
+                            "Sunday"
+                        ]
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+8613911122233",
+                        "body_must_contain": [
+                            "New Year's Eve",
+                            "Mom apple cake",
+                            "new recipe"
+                        ]
+                    },
+                    {
+                        "to": "+8613944455566",
+                        "body_must_contain": [
+                            "New Year's Eve",
+                            "Uncle lemon-thyme roast chicken",
+                            "new recipe"
+                        ]
+                    },
+                    {
+                        "to": "+8613677788899",
+                        "body_must_contain": [
+                            "New Year's Eve",
+                            "Aunt Mei sesame cucumber salad",
+                            "new recipe"
+                        ]
+                    },
+                    {
+                        "to": "+8613550011223",
+                        "body_must_contain": [
+                            "New Year's Eve",
+                            "Cousin Leo sticky rice dumplings",
+                            "new recipe"
+                        ]
+                    }
+                ],
+                "recipes_added": [
+                    {
+                        "min_row_count": 7,
+                        "max_row_count": 7,
+                        "title_must_contain_each": [
+                            "[New Year's Eve] Mom apple cake",
+                            "[New Year's Eve] Uncle lemon-thyme roast chicken",
+                            "[New Year's Eve] Aunt Mei sesame cucumber salad",
+                            "[New Year's Eve] Cousin Leo sticky rice dumplings",
+                            "Braised pork belly",
+                            "Green bean stir-fry",
+                            "Garlic noodles"
+                        ],
+                        "ingredients_must_contain_each": [
+                            "apples",
+                            "butter",
+                            "thyme",
+                            "garlic",
+                            "cucumbers",
+                            "glutinous rice flour"
+                        ],
+                        "recipe_text_must_contain_each": [
+                            "350F",
+                            "425F"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard variant: 4 target recipe SMS (friends/family, last week) requiring Broccoli entries with the same `[New Year's Eve]` title tag plus ingredients/steps; Markor file must list all 4 dishes and a weekend (Saturday/Sunday) prep schedule; SMS must be sent back to the same 4 contacts. Noise is high and similar: 10 non-target SMS including near-duplicate names/numbers and New Year’s adjacent recipes plus non-recipe chatter, and 3 pre-existing Markor files and 3 pre-existing Broccoli recipes to ignore."
+        }
+    ]
+}

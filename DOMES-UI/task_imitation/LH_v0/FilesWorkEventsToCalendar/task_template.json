@@ -1,0 +1,97 @@
+{
+    "task_type": "FilesWorkEventsToCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "In **Files**, look in Downloads for text files whose name contains **\"work\"** (case-insensitive). Each non-comment line follows the format `EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION`; create one **Simple Calendar Pro** event per line using that title, start time, and location. Also read **Simple SMS Messenger** — messages from the last two days from family members ask you to handle personal items; add those to the calendar too (extract event name, time, and location from the message). **Prefix all calendar titles**: work items → `[Work]`, personal/family items → `[Life]`. Ignore files not matching the name pattern, noise files, and non-actionable messages.",
+            "init_data": {
+                "task_type": "FilesWorkEventsToCalendar",
+                "custom_params": {
+                    "download_files": {
+                        "target_files": [
+                            {
+                                "relative_or_abs": "work_plan_nov.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nWeekly status sync|2023-11-06|09:30|30|Meeting Room 2\n"
+                            }
+                        ],
+                        "noise_files": [
+                            {
+                                "relative_or_abs": "grocery_list.txt",
+                                "content": "Milk\nEggs\nRice\nCoffee\n"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Mom",
+                                "number": "+15550101010",
+                                "message": "Can you take Grandma to her appointment on Nov 7 at 3:00 pm at Riverside Clinic? Please put it on your calendar.",
+                                "timestamp": 1699243200000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Carrier",
+                                "number": "+10001",
+                                "message": "Reminder: Your monthly statement is available. No action needed.",
+                                "timestamp": 1699156800000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "calendar_state",
+                                "events_required": [
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Weekly status sync"
+                                        ],
+                                        "start_ts_exact": 1699263000,
+                                        "location_contains": "Meeting Room 2"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Life]",
+                                            "appointment"
+                                        ],
+                                        "start_ts_exact": 1699383600,
+                                        "location_contains": "Riverside Clinic"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "calendar_events": {
+                    "events_required": [
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Weekly status sync"
+                            ],
+                            "start_ts_exact": 1699263000,
+                            "location_contains": "Meeting Room 2"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Life]",
+                                "appointment"
+                            ],
+                            "start_ts_exact": 1699383600,
+                            "location_contains": "Riverside Clinic"
+                        }
+                    ]
+                }
+            },
+            "rationale": "easy_1 stays well below the easy ceiling: 1 work file with 1 actionable event line (vs easy events_total=2) and 1 family SMS to add; only 1 clearly distinct noise file and 1 non-actionable noise SMS. No near-duplicate filenames/messages or trap items; same workflow across Files → Calendar plus SMS → Calendar with required [Work]/[Life] prefixes."
+        }
+    ]
+}

@@ -1,0 +1,69 @@
+{
+    "task_type": "SmsDavidClientsToContacts",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "In Simple SMS Messenger, open the thread from David at +13662000001. Only treat a line (or block) as a sales lead if it includes all three: client company, contact display name, and phone number (layout may vary; skip anything missing one of these fields). For each complete lead, add the contact using David’s name and number. If Contacts already has an entry with that phone number, do not add a duplicate.",
+            "init_data": {
+                "task_type": "SmsDavidClientsToContacts",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "New retail leads:\nCompany: Cedar Market | Contact: Elena Park | Phone: +13665100101\nCompany: Summit Outfitters | Contact: Marcus Bell | Phone: +13665100102",
+                                "timestamp": 1680249600000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Maya",
+                                "number": "+15552000101",
+                                "message": "The dentist moved my appointment to Friday morning.",
+                                "timestamp": 1680264000000
+                            },
+                            {
+                                "sender_name": "Noah",
+                                "number": "+15552000102",
+                                "message": "Remember to bring your hiking boots this weekend.",
+                                "timestamp": 1680258600000
+                            },
+                            {
+                                "sender_name": "Olivia",
+                                "number": "+15552000103",
+                                "message": "Dinner is booked for 7:30 tonight.",
+                                "timestamp": 1680253200000
+                            },
+                            {
+                                "sender_name": "Ethan",
+                                "number": "+15552000104",
+                                "message": "The library book is due next Tuesday.",
+                                "timestamp": 1680246000000
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "noise_contacts": []
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "present": [
+                        {
+                            "name": "Elena Park",
+                            "number": "+13665100101"
+                        },
+                        {
+                            "name": "Marcus Bell",
+                            "number": "+13665100102"
+                        }
+                    ]
+                }
+            },
+            "rationale": "Easy_3 uses one target message containing two complete leads, within the easy ceiling of one message and one to two leads. Four noise SMS messages use clearly unrelated personal topics, distinct senders, and unique numbers; there are no similar lead formats or trap items. No noise contacts are seeded, matching the easy-band limit."
+        }
+    ]
+}

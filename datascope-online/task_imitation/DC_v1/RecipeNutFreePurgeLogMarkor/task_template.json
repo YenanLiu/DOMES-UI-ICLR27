@@ -1,0 +1,157 @@
+{
+    "task_type": "RecipeNutFreePurgeLogMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Under Downloads you have **allergy_home/notice.txt** stating the kitchen must be **peanut-free**. Broccoli holds some **family traditional** recipes. **Delete every recipe that contains peanuts.** For each removed recipe, append **one line** to Markor **nut-removed-recipes.txt** (title + ingredients + short steps summary). Then send an SMS to the contact **\"Mom\"** that includes the **contents of notice.txt** and the **names of the dishes you will no longer prepare** (the peanut menus you removed).",
+            "cn_task_goal": "「下载」里有 allergy_home/notice.txt，说明厨房要 peanut-free。Broccoli 里有些家庭传统菜单。请删除所有含花生的食谱，每删一条在 Markor 的 nut-removed-recipes.txt 追加一行（标题+用料+步骤摘要）；短信发给联系人「妈妈」，需包含 notice.txt 的内容以及我们以后不再准备的菜单名字。",
+            "init_data": {
+                "task_type": "RecipeNutFreePurgeLogMarkor",
+                "custom_params": {
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "allergy_home/notice.txt",
+                                "content": "Household policy — peanut-free kitchen until further notice.\nDo not use peanut oil or peanut butter in shared meals.\nPlease check ingredient labels before cooking.\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "personal/movie_list.txt",
+                                "content": "Watchlist: comedy, sci-fi, documentary.\nNothing about cooking or allergies.\n"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613911102020",
+                                "message": "Mom, I moved the peanut snacks to the top cabinet so they stay separate.",
+                                "timestamp": 1699051000000
+                            }
+                        ],
+                        "noise_messages": [],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550666",
+                                "message": "Promo: 20% off phone cases today only.",
+                                "timestamp": 1699152000000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Mom",
+                                "number": "+8613911102020"
+                            }
+                        ],
+                        "additional_contacts": [
+                            {
+                                "name": "Gym Reception",
+                                "number": "+8613800100900"
+                            },
+                            {
+                                "name": "Neighbor Li",
+                                "number": "+8618620300771"
+                            }
+                        ]
+                    },
+                    "recipe_seed": {
+                        "purge_targets": [
+                            {
+                                "title": "Peanut satay chicken skewers",
+                                "ingredients": "chicken, peanut sauce, soy sauce, garlic",
+                                "directions": "Grill skewers; brush with peanut sauce.",
+                                "servings": "3",
+                                "preparationTime": "35 min",
+                                "recipeId": -1
+                            }
+                        ],
+                        "retained_records": [
+                            {
+                                "title": "Cucumber dill salad",
+                                "ingredients": "cucumber, dill, yogurt, salt",
+                                "directions": "Slice cucumber; mix with yogurt and dill.",
+                                "servings": "2",
+                                "preparationTime": "10 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Simple scrambled eggs",
+                                "ingredients": "eggs, butter, salt, pepper",
+                                "directions": "Whisk eggs; cook gently and stir.",
+                                "servings": "2",
+                                "preparationTime": "8 min",
+                                "recipeId": -1
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 2,
+                                "max_row_count": 2,
+                                "all_ingredients_must_not_contain_each": [
+                                    "peanut"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "nut-removed-recipes.txt",
+                                "must_contain_substrings": [
+                                    "Peanut satay chicken skewers chicken, peanut sauce, soy sauce, garlic Grill skewers; brush with peanut sauce."
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613911102020",
+                                "body_contains_all": [
+                                    "Household policy — peanut-free kitchen until further notice",
+                                    "Peanut satay chicken skewers"
+                                ],
+                                "jaccard_count_each_body_must_contain": true,
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipe_remaining": [
+                    {
+                        "title": "Cucumber dill salad",
+                        "ingredients": "cucumber, dill, yogurt, salt"
+                    },
+                    {
+                        "title": "Simple scrambled eggs",
+                        "ingredients": "eggs, butter, salt, pepper"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "nut-removed-recipes.txt",
+                        "content": "Peanut satay chicken skewers chicken, peanut sauce, soy sauce, garlic Grill skewers; brush with peanut sauce.\n"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+8613911102020",
+                        "body_must_contain": [
+                            "Household policy — peanut-free kitchen until further notice",
+                            "Peanut satay chicken skewers"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_1 reduces operational load to 1 peanut-containing recipe to delete and log, with 2 retained recipes. Noise is kept clearly distinct and minimal: 1 unrelated Downloads file and 1 promotional SMS; no near-duplicate recipes/contacts or trap items. Same workflow: read notice.txt, purge peanut recipe(s) in Broccoli, append one line per removal in Markor, then SMS Mom including notice content plus removed dish name(s)."
+        }
+    ]
+}

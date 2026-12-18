@@ -1,0 +1,119 @@
+{
+    "task_type": "CalendarFocusTracksRetroPlaylist",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Prepare a **focus playlist** from a downloaded note. In **Downloads**, open `focus_session/2025-02-03/flowmix.txt`. In **Retro Music**, create a playlist whose **name is the setlist file's base name** (no extension)—here that is **`flowmix`**—and add **only** the tracks **in the order** listed; ignore every other MP3 on the phone. Promo SMS in the inbox aren't part of the music list. **Export** that playlist to **Downloads** as `focus_session/2025-02-03/flowmix.m3u` (same folder as the txt, filename matches the playlist). Finally, in **Markor**, create **`my favorite sons.md`** and write the **names of the playlists you finished organizing**, **one playlist name per line** (for this task, a single line `flowmix` is enough; if you ever curate several playlists, list each name on its own line).",
+            "init_data": {
+                "task_type": "CalendarFocusTracksRetroPlaylist",
+                "custom_params": {
+                    "sms_messages": {
+                        "noise_sms": [],
+                        "provider_threads": true
+                    },
+                    "download_nested_files": [
+                        {
+                            "relative_path": "focus_session/2025-02-03/flowmix.txt",
+                            "content": "# Focus block — keep it steady\nORDER:\n1. Clear Skies\n2. Quiet Engine\n3. Paper Lanterns\n# Note: playlist name = file name without .txt; export as <name>.m3u in this folder.\n"
+                        }
+                    ],
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Clear Skies.mp3",
+                                "title": "Clear Skies"
+                            },
+                            {
+                                "filename": "Quiet Engine.mp3",
+                                "title": "Quiet Engine"
+                            },
+                            {
+                                "filename": "Paper Lanterns.mp3",
+                                "title": "Paper Lanterns"
+                            }
+                        ],
+                        "noise_tracks": []
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "flowmix",
+                                "song_titles_in_order": [
+                                    "Clear Skies",
+                                    "Quiet Engine",
+                                    "Paper Lanterns"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "focus_session/2025-02-03/flowmix.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Clear Skies.mp3",
+                                    "/sdcard/Music/Quiet Engine.mp3",
+                                    "/sdcard/Music/Paper Lanterns.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "my favorite sons.md",
+                                "must_contain_substrings": [
+                                    "flowmix"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_file_rows": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "flowmix",
+                        "song_titles_in_order": [
+                            "Clear Skies",
+                            "Quiet Engine",
+                            "Paper Lanterns"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "relative_or_abs": "focus_session/2025-02-03/flowmix.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Clear Skies.mp3",
+                            "/sdcard/Music/Quiet Engine.mp3",
+                            "/sdcard/Music/Paper Lanterns.mp3"
+                        ]
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "my favorite sons.md",
+                        "must_contain_substrings": [
+                            "flowmix"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Contains target_n=3 ordered music tracks and noise_n=0 distractors. The workflow remains unchanged: open the setlist in Files, create and export the matching Retro Music playlist, then record its name in Markor."
+        }
+    ]
+}

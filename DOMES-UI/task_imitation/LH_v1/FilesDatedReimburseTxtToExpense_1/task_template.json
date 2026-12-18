@@ -1,0 +1,120 @@
+{
+    "task_type": "FilesDatedReimburseTxtToExpense",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Under Downloads, the last three calendar days of reimbursement drafts live in separate folders (folder name = date). Company policy: only taxi rides that start at or after 9:00 p.m., and lunch expenses, are reimbursable; other lines are not. Open those text files in Files, extract every eligible line, and add them to Pro Expense (Expense Tracking) with clear names and notes.",
+            "init_data": {
+                "task_type": "FilesDatedReimburseTxtToExpense",
+                "custom_params": {
+                    "_task_counts": {
+                        "draft_day_folders": 2,
+                        "primary_report_files": 2,
+                        "draft_dates_iso": [
+                            "2023-11-02",
+                            "2023-11-03"
+                        ],
+                        "additional_download_files": 3,
+                        "existing_expense_rows": 1
+                    },
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "reimburse_drafts/2023-11-02/report.txt",
+                                "content": "# Draft 2023-11-02\nTaxi to client 18:40 CNY 36 — skip (before 21:00)\n[ELIGIBLE] Night taxi 11/02  21:05  CNY 76  Transportation\n[ELIGIBLE] Lunch 11/02 noodle shop  CNY 49  Food\n"
+                            },
+                            {
+                                "relative_path": "reimburse_drafts/2023-11-03/report.txt",
+                                "content": "# Draft 2023-11-03\nCoffee 10:15 CNY 22 — skip (not lunch)\n[ELIGIBLE] Night taxi 11/03  22:25  CNY 91  Transportation\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "reimburse_drafts/2023-11-01/notes.txt",
+                                "content": "# Notes 2023-11-01\nGym membership CNY 199\n"
+                            },
+                            {
+                                "relative_path": "reimburse_drafts/2023-10-27/week_summary.txt",
+                                "content": "# Week summary\nTaxi 20:30 CNY 55\nLunch buffet CNY 88\n"
+                            },
+                            {
+                                "relative_path": "personal/reading_list.txt",
+                                "content": "Clean Architecture\nDesigning Data-Intensive Applications\n"
+                            }
+                        ]
+                    },
+                    "expense_seed": {
+                        "target_records": [],
+                        "existing_records": [
+                            {
+                                "name": "Phone bill Oct",
+                                "amount": 8600,
+                                "category": 6,
+                                "note": "carrier monthly fee",
+                                "created_date": 1698710400000,
+                                "modified_date": 1698710400000,
+                                "expense_id": -1
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "min_row_count": 3,
+                                "jaccard_count_each_must_contain": true,
+                                "name_note_must_contain_each": [
+                                    "Night taxi 11/02",
+                                    "Lunch 11/02 noodle shop",
+                                    "Night taxi 11/03"
+                                ],
+                                "item_amounts": [
+                                    7600,
+                                    4900,
+                                    9100
+                                ],
+                                "amounts_must_include": [
+                                    7600,
+                                    4900,
+                                    9100
+                                ],
+                                "categories_must_include": [
+                                    7,
+                                    3,
+                                    7
+                                ],
+                                "category_count_minimum": {
+                                    "7": 2,
+                                    "3": 1
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "expenses_added": [
+                    {
+                        "name_note_contains": "Night taxi 11/02",
+                        "category": 7,
+                        "amount": 7600
+                    },
+                    {
+                        "name_note_contains": "Lunch 11/02 noodle shop",
+                        "category": 3,
+                        "amount": 4900
+                    },
+                    {
+                        "name_note_contains": "Night taxi 11/03",
+                        "category": 7,
+                        "amount": 9100
+                    }
+                ]
+            },
+            "rationale": "easy_3 stays within the easy band by using 2 date folders and 2 primary report files, with 3 eligible lines total to add. Noise is kept clearly distinct via 3 additional files containing unrelated notes/weekly summary/personal list, without near-duplicate eligible formats. One existing expense row is present to ensure the agent preserves prior records while adding the derived eligible taxi (>=21:00) and lunch entries."
+        }
+    ]
+}

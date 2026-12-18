@@ -1,0 +1,154 @@
+{
+    "task_type": "FilesClosedProjectContactDelete",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In the Files app (Downloads), open the text files whose file names indicate a closed/completed project (the name contains both a closure marker such as CLOSED). From each such file, identify the responsible person's display name (look for lines labeled PM / Owner). Delete that person's entry from Contacts. Do not delete contacts that only appear in noise files or unrelated notes.",
+            "cn_task_goal": "在「文件」应用（下载目录）中，打开文件名能表明项目已结案或已完结的文本文件（文件名需同时包含如 CLOSED、完结等结案标记）。在每个符合条件的文件中，根据文中标注（如 PM、负责人、Owner 等）找出负责人的显示姓名，并在「通讯录」中删除对应联系人。不要删除仅出现在干扰文件或与任务无关笔记里的联系人。",
+            "init_data": {
+                "task_type": "FilesClosedProjectContactDelete",
+                "custom_params": {
+                    "download_files": [
+                        {
+                            "relative_or_abs": "CLOSED_COMPLETED_Aurora_migration_final.txt",
+                            "content": "Project Aurora migration — COMPLETED / CLOSED\nPM / Owner: Nadia Cho\nClient: Aurora Retail Group\nHandoff: completed; ticket closed.\n"
+                        },
+                        {
+                            "relative_or_abs": "COMPLETED_CLOSED_Borealis_warehouse_cutover.txt",
+                            "content": "Borealis warehouse cutover\nStatus: CLOSED (COMPLETED)\nOwner: Ethan Park\nFinal sign-off: 2025-02-18\n"
+                        },
+                        {
+                            "relative_or_abs": "CLOSED_COMPLETED_Citadel_app_decommission.txt",
+                            "content": "Citadel app decommission — CLOSED & COMPLETED\nPM: Maya Singh\nSummary: servers shut down; monitoring removed.\n"
+                        },
+                        {
+                            "relative_or_abs": "Sprint_notes_week_12.txt",
+                            "content": "Week 12 notes: blockers, next steps.\nMentions \"completed\" tasks in body but not a closed project file.\n"
+                        },
+                        {
+                            "relative_or_abs": "COMPLETED_but_NOT_CLOSED_draft_plan.txt",
+                            "content": "Draft plan marked completed for review.\nPM / Owner: Jordan Lee\n(Still pending closure.)\n"
+                        },
+                        {
+                            "relative_or_abs": "CLOSED_only_vendor_list.txt",
+                            "content": "CLOSED items list (not a project closeout)\nVendors: A, B, C\nNo owner field.\n"
+                        },
+                        {
+                            "relative_or_abs": "random_contact_notes.txt",
+                            "content": "Call list:\n- Priya Nair\n- Alex Berg\nThis is unrelated to any closed project.\n"
+                        },
+                        {
+                            "relative_or_abs": "COMPLETED_CLOSING_checklist.txt",
+                            "content": "Closing checklist (in progress)\nOwner: TBD\n"
+                        }
+                    ],
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Nadia Cho",
+                                "number": "+13664000101"
+                            },
+                            {
+                                "name": "Ethan Park",
+                                "number": "+13664000102"
+                            },
+                            {
+                                "name": "Maya Singh",
+                                "number": "+13664000103"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Elena Frost",
+                                "number": "+13664000110"
+                            },
+                            {
+                                "name": "Sam Rivera",
+                                "number": "+13664000111"
+                            },
+                            {
+                                "name": "Priya Nair",
+                                "number": "+13664000112"
+                            },
+                            {
+                                "name": "Alex Berg",
+                                "number": "+13664000113"
+                            },
+                            {
+                                "name": "Jordan Lee",
+                                "number": "+13664000114"
+                            },
+                            {
+                                "name": "Noah Chen",
+                                "number": "+13664000115"
+                            },
+                            {
+                                "name": "Ava Patel",
+                                "number": "+13664000116"
+                            },
+                            {
+                                "name": "Liam O'Connor",
+                                "number": "+13664000117"
+                            },
+                            {
+                                "name": "Sofia Martinez",
+                                "number": "+13664000118"
+                            },
+                            {
+                                "name": "Marcus Webb",
+                                "number": "+13664000119"
+                            },
+                            {
+                                "name": "Yuki Tanaka",
+                                "number": "+13664000120"
+                            },
+                            {
+                                "name": "Hannah Brooks",
+                                "number": "+13664000121"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "contacts_state",
+                                "app": "contacts",
+                                "absent_display_names": [
+                                    "Nadia Cho",
+                                    "Ethan Park",
+                                    "Maya Singh"
+                                ],
+                                "present_display_names": [
+                                    "Elena Frost",
+                                    "Sam Rivera",
+                                    "Priya Nair",
+                                    "Alex Berg",
+                                    "Jordan Lee",
+                                    "Noah Chen",
+                                    "Ava Patel",
+                                    "Liam O'Connor",
+                                    "Sofia Martinez",
+                                    "Marcus Webb",
+                                    "Yuki Tanaka",
+                                    "Hannah Brooks"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "absent": [
+                        "Nadia Cho",
+                        "Ethan Park",
+                        "Maya Singh"
+                    ]
+                }
+            },
+            "rationale": "Medium variant with 3 closure-target files (filenames include both CLOSED and COMPLETED) mapping to 3 owner names to delete. Adds 5 noise files with partially similar markers (only CLOSED, only COMPLETED, or misleading wording) and 12 noise contacts including near-domain names (e.g., Jordan Lee appears in a non-target file). Requires careful filename filtering and extracting PM/Owner lines while preserving all noise contacts."
+        }
+    ]
+}

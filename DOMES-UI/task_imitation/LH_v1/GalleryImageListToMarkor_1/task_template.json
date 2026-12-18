@@ -1,0 +1,74 @@
+{
+    "task_type": "GalleryImageListToMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "In Simple Gallery Pro (DCIM), open every photo whose filename starts with the given prefix (e.g. agent_batch_). Read the visible text shown on each target image. In Markor, create one markdown file per category that appears in those notes, named `gallery_screen_todos_<category_slug>.md` using a lowercase slug for `<category_slug>`. In each file, list the todos for that category as unchecked checklist items: `- [ ] ...`, transcribing the on-image wording accurately. ",
+            "init_data": {
+                "task_type": "GalleryImageListToMarkor",
+                "custom_params": {
+                    "gallery_images": {
+                        "target_images": [
+                            {
+                                "file_name": "agent_batch_011.jpg",
+                                "label_on_image": "Category: Home\nReplace HVAC air filter",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_012.jpg",
+                                "label_on_image": "Category: Home\nTighten loose cabinet handle",
+                                "font_size": 20
+                            }
+                        ],
+                        "noise_images": [
+                            {
+                                "file_name": "IMG_20240601_park.jpg",
+                                "label_on_image": "City park walk",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "receipt_groceries_may.png",
+                                "label_on_image": "Total: $38.42",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "wallpaper_sunset.jpg",
+                                "label_on_image": "Sunset gradient",
+                                "font_size": 20
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_home.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Replace HVAC air filter",
+                                    "- [ ] Tighten loose cabinet handle"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "gallery_screen_todos_home.md",
+                        "must_contain": [
+                            "- [ ] Replace HVAC air filter",
+                            "- [ ] Tighten loose cabinet handle"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_3 stays within the template easy ceiling (2 target images, 1 category). Targets: 2 images under the given prefix, both in a single clearly defined category (“Home”), requiring one Markor markdown file with two unchecked checklist lines. Noise: 3 non-matching filenames with clearly unrelated text (park photo, grocery receipt, wallpaper) to ensure prefix-based filtering without near-duplicate traps."
+        }
+    ]
+}

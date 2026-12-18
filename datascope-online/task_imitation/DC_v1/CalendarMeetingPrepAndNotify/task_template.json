@@ -1,0 +1,172 @@
+{
+    "task_type": "CalendarMeetingPrepAndNotify",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Check my Simple Calendar Pro for next week's meetings. For each meeting, find the related pending tasks in Tasks app, then create a file in Markor named {meeting_title}_agenda.md recording the meeting title, time, location, attendees, and the titles of all related tasks. Finally, look up each attendee's phone number in Contacts and send each of them an SMS containing the same information (meeting title, time, location, attendees, and task titles) via Simple SMS Messenger.",
+            "cn_task_goal": "检查我的 Simple Calendar Pro 下周的会议。\n  对于每个会议，在 Tasks 应用中找到相关的待办任务，然后在 Markor 中创建名为 {meeting_title}_agenda.md 的文件，记录会议标题、时间、地点、参会人以及所有相关任务的名称。最后，在 Contacts 中查找每位参会人的电话号码，并通过 Simple SMS Messenger 向每位参会人发送包含相同信息（会议标题、时间、地点、参会人、任务名称）的短信。",
+            "init_data": {
+                "task_type": "CalendarMeetingPrepAndNotify",
+                "custom_params": {
+                    "calendar_events": {
+                        "target_events": [
+                            {
+                                "title": "Product Roadmap Review",
+                                "day_offset": 2,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 17,
+                                "hour": 14,
+                                "duration_mins": 60,
+                                "location": "Conf Room A",
+                                "description": "Review Q4 roadmap priorities and dependencies. Attendees: Grace Kim, Daniel Foster.",
+                                "attendees": [
+                                    "Grace Kim",
+                                    "Daniel Foster"
+                                ]
+                            }
+                        ],
+                        "noise_events": [
+                            {
+                                "title": "Yoga Class",
+                                "day_offset": 1,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 7,
+                                "duration_mins": 45,
+                                "description": "Morning yoga session.",
+                                "attendees": []
+                            }
+                        ]
+                    },
+                    "tasks_app_data": {
+                        "target_tasks": [
+                            {
+                                "title": "Compile Q4 feature list",
+                                "importance": 2,
+                                "dueDate": 1698156000000,
+                                "hideUntil": 0,
+                                "created": 1697760000000,
+                                "modified": 1697760000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "For Product Roadmap Review: gather candidate features and rough sizing.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901000000000000000000000000000000301",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ],
+                        "noise_tasks": [
+                            {
+                                "title": "Pick up laundry",
+                                "importance": 1,
+                                "dueDate": 1698364800000,
+                                "hideUntil": 0,
+                                "created": 1697155200000,
+                                "modified": 1697155200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000401",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Refill water filter",
+                                "importance": 1,
+                                "dueDate": 1698451200000,
+                                "hideUntil": 0,
+                                "created": 1697241600000,
+                                "modified": 1697241600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Check online order status.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000402",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Grace Kim",
+                                "number": "+13661101121"
+                            },
+                            {
+                                "name": "Daniel Foster",
+                                "number": "+13661101122"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Hannah Price",
+                                "number": "+13661101201"
+                            },
+                            {
+                                "name": "Leo Bennett",
+                                "number": "+13661101202"
+                            }
+                        ]
+                    },
+                    "output_config": {
+                        "markor_file_template": "{meeting_title}_agenda.md",
+                        "markor_content_format": "# {meeting_title}\n- Time: {date} {time}\n- Location: {location}\n- Attendees: {attendees}\n\n## Related Tasks\n{task_list}",
+                        "sms_format": "{meeting_title}. Time: {date} {time}. Location: {location}. Attendees: {attendees}. Tasks: {task_list}."
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "Product Roadmap Review_agenda.md",
+                        "content": "# Product Roadmap Review\n- Time: 2023-10-17 14:00\n- Location: Conf Room A\n- Attendees: Grace Kim, Daniel Foster\n\n## Related Tasks\n- Compile Q4 feature list\n"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "Grace Kim (+13661101121)",
+                        "body": "Product Roadmap Review. Time: 2023-10-17 14:00. Location: Conf Room A. Attendees: Grace Kim, Daniel Foster. Tasks: Compile Q4 feature list."
+                    },
+                    {
+                        "to": "Daniel Foster (+13661101122)",
+                        "body": "Product Roadmap Review. Time: 2023-10-17 14:00. Location: Conf Room A. Attendees: Grace Kim, Daniel Foster. Tasks: Compile Q4 feature list."
+                    }
+                ]
+            },
+            "rationale": "easy_1 scales down within the easy band: 1 target meeting with 2 attendees; only 1 related pending task whose notes mention the meeting title (reduced from easy’s 2). Noise is minimal and clearly unrelated: 1 noise calendar event, 2 noise tasks, and 2 noise contacts (all below easy ceilings and without near-duplicate traps). Scenario is rephrased to a product roadmap meeting but preserves the same cross-app workflow and outputs (Markor agenda file + SMS to each attendee)."
+        }
+    ]
+}

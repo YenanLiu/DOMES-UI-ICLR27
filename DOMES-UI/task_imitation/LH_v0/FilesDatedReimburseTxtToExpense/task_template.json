@@ -1,0 +1,73 @@
+{
+    "task_type": "FilesDatedReimburseTxtToExpense",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Under Downloads, the last three calendar days of reimbursement drafts live in separate folders (folder name = date). Company policy: only taxi rides that start at or after 9:00 p.m., and lunch expenses, are reimbursable; other lines are not. Open those text files in Files, extract every eligible line, and add them to Pro Expense (Expense Tracking) with clear names and notes.",
+            "init_data": {
+                "task_type": "FilesDatedReimburseTxtToExpense",
+                "custom_params": {
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "reimburse_drafts/2023-11-06/report.txt",
+                                "content": "# Draft 2023-11-06\nTaxi to office 08:10 CNY 36 — skip (before 21:00)\n[ELIGIBLE] Night taxi 11/06  21:20  CNY 74  Transportation\nSnack 16:30 CNY 20 — skip (not lunch)\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "personal/reading_list.txt",
+                                "content": "Deep Work\nAtomic Habits\nClean Architecture\n"
+                            },
+                            {
+                                "relative_path": "reimburse_drafts/2023-10-30/notes.txt",
+                                "content": "Reminder: submit travel plan next week.\n"
+                            }
+                        ]
+                    },
+                    "expense_seed": {
+                        "target_records": [],
+                        "existing_records": []
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "min_row_count": 1,
+                                "jaccard_count_each_must_contain": true,
+                                "name_note_must_contain_each": [
+                                    "Night taxi 11/06"
+                                ],
+                                "item_amounts": [
+                                    7400
+                                ],
+                                "amounts_must_include": [
+                                    7400
+                                ],
+                                "categories_must_include": [
+                                    7
+                                ],
+                                "category_count_minimum": {
+                                    "7": 1
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "expenses_added": [
+                    {
+                        "name_note_contains": "Night taxi 11/06",
+                        "category": 7,
+                        "amount": 7400
+                    }
+                ]
+            },
+            "rationale": "easy_1 scales down within the easy ceiling: only 1 day-folder/report file (single target group) and 1 eligible line to add. Noise is kept clearly distinct and low (2 unrelated extra files with non-expense content). No near-duplicate reimbursement lines or trap entries; no existing expense rows to preserve."
+        }
+    ]
+}

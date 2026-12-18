@@ -1,0 +1,199 @@
+{
+    "task_type": "MarkorTaskAssignmentDistribute",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Open the task assignment table in Markor file assignments.md. For each person listed, look up their phone number in Contacts and send them their assigned tasks via Simple SMS Messenger. Also add each task to the Tasks app with the assignee's name noted in the task notes and the correct due date.",
+            "init_data": {
+                "task_type": "MarkorTaskAssignmentDistribute",
+                "custom_params": {
+                    "markor_file": {
+                        "file_name": "assignments.md",
+                        "content": "# Task Assignments - Week of 2023-03-16\n\n| Assignee | Task | Deadline | Priority |\n|----------|------|----------|----------|\n| Maya Patel | Draft the sprint retrospective summary | 2023-03-20 | Medium |\n| Ethan Brooks | Verify the release candidate build on staging | 2023-03-21 | High |\n| Chloe Bennett | Update the customer support FAQ | 2023-03-22 | Low |\n"
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Maya Patel",
+                                "number": "+13661200101"
+                            },
+                            {
+                                "name": "Ethan Brooks",
+                                "number": "+13661200102"
+                            },
+                            {
+                                "name": "Chloe Bennett",
+                                "number": "+13661200103"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Diana Chen",
+                                "number": "+13661200110"
+                            },
+                            {
+                                "name": "Victor Ramirez",
+                                "number": "+13661200111"
+                            },
+                            {
+                                "name": "Sofia Nguyen",
+                                "number": "+13661200112"
+                            },
+                            {
+                                "name": "Liam OConnor",
+                                "number": "+13661200113"
+                            },
+                            {
+                                "name": "Nora Castillo",
+                                "number": "+13661200114"
+                            },
+                            {
+                                "name": "Caleb Morgan",
+                                "number": "+13661200115"
+                            },
+                            {
+                                "name": "Priya Shah",
+                                "number": "+13661200116"
+                            },
+                            {
+                                "name": "Jonas Weber",
+                                "number": "+13661200117"
+                            },
+                            {
+                                "name": "Avery Collins",
+                                "number": "+13661200118"
+                            },
+                            {
+                                "name": "Elena Rossi",
+                                "number": "+13661200119"
+                            },
+                            {
+                                "name": "Marcus Reed",
+                                "number": "+13661200120"
+                            },
+                            {
+                                "name": "Hannah Foster",
+                                "number": "+13661200121"
+                            },
+                            {
+                                "name": "Owen Murphy",
+                                "number": "+13661200122"
+                            },
+                            {
+                                "name": "Layla Hassan",
+                                "number": "+13661200123"
+                            },
+                            {
+                                "name": "Theo Laurent",
+                                "number": "+13661200124"
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": []
+                    },
+                    "task_idx": 0,
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661200101",
+                                "body_contains_all": [
+                                    "Draft the sprint retrospective summary",
+                                    "2023-03-20"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661200102",
+                                "body_contains_all": [
+                                    "Verify the release candidate build on staging",
+                                    "2023-03-21"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661200103",
+                                "body_contains_all": [
+                                    "Update the customer support FAQ",
+                                    "2023-03-22"
+                                ]
+                            },
+                            {
+                                "kind": "tasks_state",
+                                "app": "tasks",
+                                "new_tasks_spec": [
+                                    {
+                                        "title_substring": "Draft the sprint retrospective summary",
+                                        "notes_must_contain": "Assigned to: Maya Patel",
+                                        "dueDate_exact": 1679270400000
+                                    },
+                                    {
+                                        "title_substring": "Verify the release candidate build on staging",
+                                        "notes_must_contain": "Assigned to: Ethan Brooks",
+                                        "dueDate_exact": 1679356800000
+                                    },
+                                    {
+                                        "title_substring": "Update the customer support FAQ",
+                                        "notes_must_contain": "Assigned to: Chloe Bennett",
+                                        "dueDate_exact": 1679443200000
+                                    }
+                                ],
+                                "preserved_task_title_substrings": []
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "Maya Patel (+13661200101)",
+                        "body_contains_all": [
+                            "Draft the sprint retrospective summary",
+                            "2023-03-20"
+                        ]
+                    },
+                    {
+                        "to": "Ethan Brooks (+13661200102)",
+                        "body_contains_all": [
+                            "Verify the release candidate build on staging",
+                            "2023-03-21"
+                        ]
+                    },
+                    {
+                        "to": "Chloe Bennett (+13661200103)",
+                        "body_contains_all": [
+                            "Update the customer support FAQ",
+                            "2023-03-22"
+                        ]
+                    }
+                ],
+                "tasks_new_specs": [
+                    {
+                        "title_substring": "Draft the sprint retrospective summary",
+                        "notes_must_contain": "Assigned to: Maya Patel",
+                        "dueDate_exact": 1679270400000
+                    },
+                    {
+                        "title_substring": "Verify the release candidate build on staging",
+                        "notes_must_contain": "Assigned to: Ethan Brooks",
+                        "dueDate_exact": 1679356800000
+                    },
+                    {
+                        "title_substring": "Update the customer support FAQ",
+                        "notes_must_contain": "Assigned to: Chloe Bennett",
+                        "dueDate_exact": 1679443200000
+                    }
+                ],
+                "preserved_task_title_substrings": []
+            },
+            "rationale": "This variant has target_n=3 actionable assignment rows, each linked to a unique target contact and requiring one SMS plus one Tasks entry. It has noise_n=15 same-schema unrelated contacts. The Tasks app starts empty, and all names and phone numbers are unique."
+        }
+    ]
+}

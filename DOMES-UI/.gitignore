@@ -1,0 +1,32 @@
+# Private settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+credentials*.json
+secrets*.json
+
+# Evaluation output
+logs/
+traj_logs*/
+*.log
+screenshots/
+marked_screenshots/
+results/
+
+# Build and local files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+dist/
+build/
+*.zip
+.DS_Store

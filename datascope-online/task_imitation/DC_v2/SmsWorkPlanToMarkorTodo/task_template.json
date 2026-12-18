@@ -1,0 +1,127 @@
+{
+    "task_type": "SmsWorkPlanToMarkorTodo",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "I received several work plan SMS messages from Mike. Please help me organize them into a Markor todo file named work_plan_todo.md, with each task item formatted as a markdown checkbox item (e.g. - [ ] task item).",
+            "cn_task_goal": "我收到了 Mike 发来的几条工作计划短信。请帮我把它们整理到一个名为 work_plan_todo.md 的 Markor 待办文件中，并将每个任务条目格式化为 Markdown 复选框条目（例如：- [ ] 任务内容）。",
+            "init_data": {
+                "task_type": "SmsWorkPlanToMarkorTodo",
+                "custom_params": {
+                    "file_name": "work_plan_todo.md",
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Mike",
+                                "number": "+13661234567",
+                                "message": "Work plan (Ops) for this morning:\n1) Finalize the Q2 staffing schedule and send it to HR\n2) Reconcile last week's vendor invoices and note discrepancies\n3) Prepare the agenda for Thursday's cross-team sync",
+                                "timestamp": 1774047600000
+                            },
+                            {
+                                "sender_name": "Mike",
+                                "number": "+13661234567",
+                                "message": "More items for today:\n4) Review the on-call handoff notes and update the runbook\n5) Draft a short status update for the leadership channel",
+                                "timestamp": 1774044000000
+                            },
+                            {
+                                "sender_name": "Mike",
+                                "number": "+13661234567",
+                                "message": "End-of-day follow-ups:\n6) Schedule a 30-min check-in with the support team lead\n7) Validate the KPI dashboard numbers for yesterday and flag anomalies\n8) Confirm next week's training session room booking",
+                                "timestamp": 1774040400000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110011",
+                                "message": "Are we still on for coffee tomorrow?",
+                                "timestamp": 1774047300000
+                            },
+                            {
+                                "sender_name": "Ben",
+                                "number": "+15551110012",
+                                "message": "The package arrived at the front desk.",
+                                "timestamp": 1774047200000
+                            },
+                            {
+                                "sender_name": "Carrier",
+                                "number": "611",
+                                "message": "Your plan renewal is coming up. Reply STOP to opt out.",
+                                "timestamp": 1774047100000
+                            },
+                            {
+                                "sender_name": "Nina",
+                                "number": "+15551110013",
+                                "message": "Can you review my resume when you have time?",
+                                "timestamp": 1774047000000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15551110014",
+                                "message": "Reminder: dentist appointment at 4pm.",
+                                "timestamp": 1774046900000
+                            },
+                            {
+                                "sender_name": "Mika",
+                                "number": "+15551110015",
+                                "message": "Hey! Long time no see—want to catch up this weekend?",
+                                "timestamp": 1774046800000
+                            },
+                            {
+                                "sender_name": "Mike Chen",
+                                "number": "+15551110016",
+                                "message": "Thanks for the quick turnaround on that doc!",
+                                "timestamp": 1774046700000
+                            },
+                            {
+                                "sender_name": "Sarah",
+                                "number": "+15551110017",
+                                "message": "FYI the building maintenance will test alarms at noon.",
+                                "timestamp": 1774046600000
+                            },
+                            {
+                                "sender_name": "Dana",
+                                "number": "+15551110018",
+                                "message": "Do you have the link to yesterday's recording?",
+                                "timestamp": 1774046500000
+                            },
+                            {
+                                "sender_name": "Mom",
+                                "number": "+15551110019",
+                                "message": "Call me when you get a chance.",
+                                "timestamp": 1774046400000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "work_plan_todo.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Finalize the Q2 staffing schedule and send it to HR",
+                                    "- [ ] Reconcile last week's vendor invoices and note discrepancies",
+                                    "- [ ] Prepare the agenda for Thursday's cross-team sync",
+                                    "- [ ] Review the on-call handoff notes and update the runbook",
+                                    "- [ ] Draft a short status update for the leadership channel",
+                                    "- [ ] Schedule a 30-min check-in with the support team lead",
+                                    "- [ ] Validate the KPI dashboard numbers for yesterday and flag anomalies",
+                                    "- [ ] Confirm next week's training session room booking"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "file_name": "work_plan_todo.md",
+                "expected_content": "- [ ] Finalize the Q2 staffing schedule and send it to HR\n- [ ] Reconcile last week's vendor invoices and note discrepancies\n- [ ] Prepare the agenda for Thursday's cross-team sync\n- [ ] Review the on-call handoff notes and update the runbook\n- [ ] Draft a short status update for the leadership channel\n- [ ] Schedule a 30-min check-in with the support team lead\n- [ ] Validate the KPI dashboard numbers for yesterday and flag anomalies\n- [ ] Confirm next week's training session room booking\n"
+            },
+            "rationale": "Medium tier uses 3 target SMS messages from Mike with 3/2/3 tasks respectively (8 total checklist lines). It includes 10 noise SMS messages from distinct senders; several are structurally similar to work chatter (e.g., “Mike Chen”, “Mika”) but do not match sender_name exactly “Mike” and should be ignored. expected_content lists one markdown checkbox per numbered item across Mike’s messages, in message order."
+        }
+    ]
+}

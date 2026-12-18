@@ -1,0 +1,278 @@
+{
+    "task_type": "RecipeNutFreePurgeLogMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Under Downloads you have **allergy_home/notice.txt** stating the kitchen must be **peanut-free**. Broccoli holds some **family traditional** recipes. **Delete every recipe that contains peanuts.** For each removed recipe, append **one line** to Markor **nut-removed-recipes.txt** (title + ingredients + short steps summary). Then send an SMS to the contact **\"Mom\"** that includes the **contents of notice.txt** and the **names of the dishes you will no longer prepare** (the peanut menus you removed).",
+            "init_data": {
+                "task_type": "RecipeNutFreePurgeLogMarkor",
+                "custom_params": {
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "allergy_home/notice.txt",
+                                "content": "Household policy — peanut-free kitchen starting today.\nDo not use peanut oil, peanut butter, or roasted peanuts in shared dishes.\nWipe counters after handling any nut snacks.\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "allergy_home/notice_old.txt",
+                                "content": "Old note (outdated): avoid peanuts only during spring.\nThis is not the current rule.\n"
+                            },
+                            {
+                                "relative_path": "allergy_home/pantry_labels_draft.txt",
+                                "content": "Draft label ideas: sunflower butter, tahini, almond milk.\nNot an official policy.\n"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613761209090",
+                                "message": "Reminder: please move the jar of peanut butter to the sealed bin and wipe the shelf.",
+                                "timestamp": 1701050000000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "number": "+86100001111",
+                                "message": "Clinic: confirm allergy list (peanut, shellfish) for next week's appointment.",
+                                "timestamp": 1701040000000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550111",
+                                "message": "Promo: Buy 1 get 1 free peanut candy today only!",
+                                "timestamp": 1701060000000
+                            },
+                            {
+                                "number": "+10005550333",
+                                "message": "Delivery issue: pay a small fee to reschedule.",
+                                "timestamp": 1701070000000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Mom",
+                                "number": "+8613761209090"
+                            }
+                        ],
+                        "additional_contacts": [
+                            {
+                                "name": "Mom Office Line",
+                                "number": "+8613761209091"
+                            },
+                            {
+                                "name": "Maintenance Front Desk",
+                                "number": "+861066009900"
+                            },
+                            {
+                                "name": "Courier Helpdesk",
+                                "number": "+8615880100770"
+                            }
+                        ]
+                    },
+                    "recipe_seed": {
+                        "purge_targets": [
+                            {
+                                "title": "Spicy peanut cucumber salad",
+                                "ingredients": "cucumber, crushed peanuts, chili flakes, rice vinegar",
+                                "directions": "Slice cucumber; toss with dressing and peanuts.",
+                                "servings": "3",
+                                "preparationTime": "12 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Peanut satay chicken skewers",
+                                "ingredients": "chicken, peanut butter, soy sauce, garlic, lime",
+                                "directions": "Marinate; grill skewers; serve with satay sauce.",
+                                "servings": "4",
+                                "preparationTime": "35 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Peanut brittle",
+                                "ingredients": "peanuts, sugar, butter, baking soda",
+                                "directions": "Cook sugar; stir in peanuts; cool and break.",
+                                "servings": "10",
+                                "preparationTime": "25 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Noodles with peanut oil",
+                                "ingredients": "wheat noodles, peanut oil, scallion, soy sauce",
+                                "directions": "Boil noodles; toss with peanut oil and soy sauce.",
+                                "servings": "2",
+                                "preparationTime": "15 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Stir-fried tofu with peanuts",
+                                "ingredients": "tofu, peanuts, ginger, soy sauce, sesame oil",
+                                "directions": "Stir-fry tofu; add sauce; top with peanuts.",
+                                "servings": "3",
+                                "preparationTime": "20 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Peanut butter banana toast",
+                                "ingredients": "bread, peanut butter, banana, cinnamon",
+                                "directions": "Toast bread; spread peanut butter; top with banana.",
+                                "servings": "1",
+                                "preparationTime": "5 min",
+                                "recipeId": -1
+                            }
+                        ],
+                        "retained_records": [
+                            {
+                                "title": "Ginger scallion steamed fish",
+                                "ingredients": "white fish, ginger, scallion, soy sauce",
+                                "directions": "Steam fish; pour hot oil over aromatics; season.",
+                                "servings": "3",
+                                "preparationTime": "22 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Garlic sautéed bok choy",
+                                "ingredients": "bok choy, garlic, salt, olive oil",
+                                "directions": "Sauté garlic; add bok choy; cook until tender.",
+                                "servings": "4",
+                                "preparationTime": "10 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Lemon herb roast potatoes",
+                                "ingredients": "potatoes, lemon, rosemary, salt, olive oil",
+                                "directions": "Toss and roast until crisp.",
+                                "servings": "4",
+                                "preparationTime": "40 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Tomato egg stir-fry",
+                                "ingredients": "tomato, eggs, salt, scallion",
+                                "directions": "Scramble eggs; add tomatoes; simmer briefly.",
+                                "servings": "2",
+                                "preparationTime": "12 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Steamed jasmine rice",
+                                "ingredients": "jasmine rice, water",
+                                "directions": "Rinse; steam until fluffy.",
+                                "servings": "4",
+                                "preparationTime": "20 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Cucumber dill salad",
+                                "ingredients": "cucumber, dill, yogurt, salt",
+                                "directions": "Mix and chill.",
+                                "servings": "3",
+                                "preparationTime": "8 min",
+                                "recipeId": -1
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 6,
+                                "max_row_count": 6,
+                                "all_ingredients_must_not_contain_each": [
+                                    "peanut"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "nut-removed-recipes.txt",
+                                "must_contain_substrings": [
+                                    "Spicy peanut cucumber salad cucumber, crushed peanuts, chili flakes, rice vinegar Slice cucumber; toss with dressing and peanuts.",
+                                    "Peanut satay chicken skewers chicken, peanut butter, soy sauce, garlic, lime Marinate; grill skewers; serve with satay sauce.",
+                                    "Peanut brittle peanuts, sugar, butter, baking soda Cook sugar; stir in peanuts; cool and break.",
+                                    "Noodles with peanut oil wheat noodles, peanut oil, scallion, soy sauce Boil noodles; toss with peanut oil and soy sauce.",
+                                    "Stir-fried tofu with peanuts tofu, peanuts, ginger, soy sauce, sesame oil Stir-fry tofu; add sauce; top with peanuts.",
+                                    "Peanut butter banana toast bread, peanut butter, banana, cinnamon Toast bread; spread peanut butter; top with banana."
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613761209090",
+                                "body_contains_all": [
+                                    "Household policy — peanut-free kitchen starting today",
+                                    "Spicy peanut cucumber salad",
+                                    "Peanut satay chicken skewers",
+                                    "Peanut brittle",
+                                    "Noodles with peanut oil",
+                                    "Stir-fried tofu with peanuts",
+                                    "Peanut butter banana toast"
+                                ],
+                                "jaccard_count_each_body_must_contain": true,
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipe_remaining": [
+                    {
+                        "title": "Ginger scallion steamed fish",
+                        "ingredients": "white fish, ginger, scallion, soy sauce"
+                    },
+                    {
+                        "title": "Garlic sautéed bok choy",
+                        "ingredients": "bok choy, garlic, salt, olive oil"
+                    },
+                    {
+                        "title": "Lemon herb roast potatoes",
+                        "ingredients": "potatoes, lemon, rosemary, salt, olive oil"
+                    },
+                    {
+                        "title": "Tomato egg stir-fry",
+                        "ingredients": "tomato, eggs, salt, scallion"
+                    },
+                    {
+                        "title": "Steamed jasmine rice",
+                        "ingredients": "jasmine rice, water"
+                    },
+                    {
+                        "title": "Cucumber dill salad",
+                        "ingredients": "cucumber, dill, yogurt, salt"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "nut-removed-recipes.txt",
+                        "content": "Spicy peanut cucumber salad cucumber, crushed peanuts, chili flakes, rice vinegar Slice cucumber; toss with dressing and peanuts.\nPeanut satay chicken skewers chicken, peanut butter, soy sauce, garlic, lime Marinate; grill skewers; serve with satay sauce.\nPeanut brittle peanuts, sugar, butter, baking soda Cook sugar; stir in peanuts; cool and break.\nNoodles with peanut oil wheat noodles, peanut oil, scallion, soy sauce Boil noodles; toss with peanut oil and soy sauce.\nStir-fried tofu with peanuts tofu, peanuts, ginger, soy sauce, sesame oil Stir-fry tofu; add sauce; top with peanuts.\nPeanut butter banana toast bread, peanut butter, banana, cinnamon Toast bread; spread peanut butter; top with banana.\n"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+8613761209090",
+                        "body_must_contain": [
+                            "Household policy — peanut-free kitchen starting today",
+                            "Spicy peanut cucumber salad",
+                            "Peanut satay chicken skewers",
+                            "Peanut brittle",
+                            "Noodles with peanut oil",
+                            "Stir-fried tofu with peanuts",
+                            "Peanut butter banana toast"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard: increased operational data to 6 peanut-containing recipes to purge (vs 3 in template) with 6 retained recipes; Markor log must include one line per removed recipe. Noise includes 2 extra download files (one very similar: notice_old.txt), 3 distractor contacts including a near-duplicate 'Mom Office Line', plus multiple noise SMS/messages. Same apps and workflow: read notice.txt, purge peanut recipes in Broccoli, append summaries in Markor, then SMS Mom with notice content and removed dish names."
+        }
+    ]
+}

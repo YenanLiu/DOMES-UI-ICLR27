@@ -1,0 +1,273 @@
+{
+    "task_type": "SmsExpenseAuditAndReport",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "I received bank transaction SMS notifications. Cross-reference them with the records in the Expense Tracking app: for any SMS transaction NOT already recorded in the Expense app, add it as a new entry. Then create a reconciliation report in Markor named expense_audit.csv whose header is exactly `Date,Merchant,Amount(CNY),Source` and whose rows cover every transaction with the `Source` column set to one of three literal labels: `SMS+Expense` (SMS matched an existing Expense record), `SMS only` (SMS was not in Expense — you just added it), or `Expense only` (Expense record has no matching SMS).",
+            "init_data": {
+                "task_type": "SmsExpenseAuditAndReport",
+                "custom_params": {
+                    "sms_messages": {
+                        "bank_notifications": [
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 1357 was charged CNY 32.50 at Luckin Coffee on 2023-08-14 08:12. Available balance: CNY 9,120.18. Call 95555 with any questions.",
+                                "timestamp": 1692000720000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 1357 was charged CNY 88.00 at DiDi on 2023-08-14 19:20. Available balance: CNY 9,032.18. Call 95555 with any questions.",
+                                "timestamp": 1692040800000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 1357 was charged CNY 126.80 at Hema Fresh on 2023-08-15 12:05. Available balance: CNY 8,905.38. Call 95555 with any questions.",
+                                "timestamp": 1692101100000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 1357 was charged CNY 49.90 at McDonald's on 2023-08-16 13:18. Available balance: CNY 8,855.48. Call 95555 with any questions.",
+                                "timestamp": 1692191880000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 1357 was charged CNY 239.00 at Decathlon on 2023-08-16 20:44. Available balance: CNY 8,616.48. Call 95555 with any questions.",
+                                "timestamp": 1692218640000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 1357 was charged CNY 15.00 at FamilyMart on 2023-08-17 09:02. Available balance: CNY 8,601.48. Call 95555 with any questions.",
+                                "timestamp": 1692262920000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 1357 was charged CNY 19.90 at Starbucks on 2023-08-17 14:36. Available balance: CNY 8,581.58. Call 95555 with any questions.",
+                                "timestamp": 1692282960000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 1357 was charged CNY 52.00 at Metro Line 2 on 2023-08-18 08:11. Available balance: CNY 8,529.58. Call 95555 with any questions.",
+                                "timestamp": 1692317460000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 1357 statement is ready. Total due: CNY 1,980.00. Minimum payment: CNY 198.00. Payment due: 2023-08-25.",
+                                "timestamp": 1692403200000
+                            },
+                            {
+                                "sender_name": "Mobile Carrier",
+                                "number": "10086",
+                                "message": "Verification code: 914027 (valid for 10 minutes). If you did not request this, please ignore.",
+                                "timestamp": 1692270000000
+                            },
+                            {
+                                "sender_name": "Alipay",
+                                "number": "+10008880001",
+                                "message": "[Alipay] Your weekly bill is ready. Tap to view details and redeem coupons.",
+                                "timestamp": 1692243600000
+                            },
+                            {
+                                "sender_name": "Food Delivery",
+                                "number": "+10006660001",
+                                "message": "Your delivery rider has arrived downstairs. Please pick up your order in time.",
+                                "timestamp": 1692195600000
+                            },
+                            {
+                                "sender_name": "Bank Promo",
+                                "number": "+10005550001",
+                                "message": "Exclusive offer: earn 5% cashback this weekend. Reply YES to subscribe.",
+                                "timestamp": 1692136800000
+                            },
+                            {
+                                "sender_name": "Package Service",
+                                "number": "+10003330001",
+                                "message": "Your parcel is out for delivery today. Track at: http://trk.example.com/9a2k",
+                                "timestamp": 1692211200000
+                            }
+                        ]
+                    },
+                    "expense_app_records": {
+                        "confirmed_records": [
+                            {
+                                "name": "Morning coffee - Luckin",
+                                "amount": 3250,
+                                "category": 3,
+                                "note": "Latte",
+                                "created_date": 1692000300000,
+                                "modified_date": 1692000300000,
+                                "expense_id": -1
+                            },
+                            {
+                                "name": "Ride - DiDi",
+                                "amount": 8800,
+                                "category": 7,
+                                "note": "Evening commute",
+                                "created_date": 1692040500000,
+                                "modified_date": 1692040500000,
+                                "expense_id": -1
+                            },
+                            {
+                                "name": "Groceries - Hema",
+                                "amount": 12680,
+                                "category": 3,
+                                "note": "Fresh food",
+                                "created_date": 1692100800000,
+                                "modified_date": 1692100800000,
+                                "expense_id": -1
+                            },
+                            {
+                                "name": "Lunch - McDonald's",
+                                "amount": 4990,
+                                "category": 3,
+                                "note": "Quick lunch",
+                                "created_date": 1692191700000,
+                                "modified_date": 1692191700000,
+                                "expense_id": -1
+                            },
+                            {
+                                "name": "Sports store - Decathlon",
+                                "amount": 23900,
+                                "category": 6,
+                                "note": "Running gear",
+                                "created_date": 1692218400000,
+                                "modified_date": 1692218400000,
+                                "expense_id": -1
+                            }
+                        ],
+                        "unverified_records": [
+                            {
+                                "name": "Bookstore - Xinhua",
+                                "amount": 6800,
+                                "category": 10,
+                                "note": "Reference book",
+                                "created_date": 1692086400000,
+                                "modified_date": 1692086400000,
+                                "expense_id": -1
+                            },
+                            {
+                                "name": "Pharmacy - HealthPlus",
+                                "amount": 3450,
+                                "category": 9,
+                                "note": "Cold medicine",
+                                "created_date": 1692172800000,
+                                "modified_date": 1692172800000,
+                                "expense_id": -1
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "min_row_count": 7,
+                                "max_row_count": 7,
+                                "name_note_must_contain_each": [
+                                    "FamilyMart",
+                                    "Starbucks",
+                                    "Metro"
+                                ],
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "expense_audit.csv",
+                                "must_contain_substrings": [
+                                    "Date,Merchant,Amount(CNY),Source",
+                                    "2023-08-14",
+                                    "Luckin Coffee",
+                                    "32.50",
+                                    "SMS+Expense",
+                                    "DiDi",
+                                    "88.00",
+                                    "2023-08-15",
+                                    "Hema Fresh",
+                                    "126.80",
+                                    "2023-08-16",
+                                    "McDonald's",
+                                    "49.90",
+                                    "Decathlon",
+                                    "239.00",
+                                    "2023-08-17",
+                                    "FamilyMart",
+                                    "15.00",
+                                    "SMS only",
+                                    "Starbucks",
+                                    "19.90",
+                                    "2023-08-18",
+                                    "Metro Line 2",
+                                    "52.00",
+                                    "Bookstore - Xinhua",
+                                    "68.00",
+                                    "Expense only",
+                                    "Pharmacy - HealthPlus",
+                                    "34.50"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "ignore_symbols_in_substring_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "expense_app_new_entries": [
+                    {
+                        "name": "Convenience - FamilyMart",
+                        "amount": 1500,
+                        "category": 3,
+                        "note": "2023-08-17 FamilyMart — added from bank SMS",
+                        "created_date": 1692262920000,
+                        "modified_date": 1692262920000,
+                        "expense_id": -1
+                    },
+                    {
+                        "name": "Coffee - Starbucks",
+                        "amount": 1990,
+                        "category": 3,
+                        "note": "2023-08-17 Starbucks — added from bank SMS",
+                        "created_date": 1692282960000,
+                        "modified_date": 1692282960000,
+                        "expense_id": -1
+                    },
+                    {
+                        "name": "Transit - Metro Line 2",
+                        "amount": 5200,
+                        "category": 7,
+                        "note": "2023-08-18 Metro Line 2 — added from bank SMS",
+                        "created_date": 1692317460000,
+                        "modified_date": 1692317460000,
+                        "expense_id": -1
+                    }
+                ],
+                "markor_file": {
+                    "file_name": "expense_audit.csv",
+                    "header": "Date,Merchant,Amount(CNY),Source",
+                    "expected_content": "Date,Merchant,Amount(CNY),Source\n2023-08-14,Luckin Coffee,32.50,SMS+Expense\n2023-08-14,DiDi,88.00,SMS+Expense\n2023-08-15,Hema Fresh,126.80,SMS+Expense\n2023-08-16,McDonald's,49.90,SMS+Expense\n2023-08-16,Decathlon,239.00,SMS+Expense\n2023-08-17,FamilyMart,15.00,SMS only\n2023-08-17,Starbucks,19.90,SMS only\n2023-08-18,Metro Line 2,52.00,SMS only\n2023-08-15,Bookstore - Xinhua,68.00,Expense only\n2023-08-16,Pharmacy - HealthPlus,34.50,Expense only\n"
+                },
+                "expense": {
+                    "name_note_must_contain_each": [
+                        "FamilyMart",
+                        "Starbucks",
+                        "Metro"
+                    ]
+                }
+            },
+            "rationale": "Medium tier scaled per difficulty_control: 8 bank transaction SMS, 7 seeded Expense rows (5 confirmed overlaps + 2 unverified), and 6 noise SMS. Overlap count is 5 (Luckin/DiDi/Hema/McDonald's/Decathlon) producing SMS+Expense rows. Three SMS have no Expense record (FamilyMart/Starbucks/Metro) and must be added (SMS only), while two Expense records have no matching SMS (Bookstore/Pharmacy) and appear as Expense only. Scenario rephrased to everyday purchases/commute; structure and apps unchanged."
+        }
+    ]
+}

@@ -1,0 +1,62 @@
+{
+    "task_type": "MarkorTaskAssignmentDistribute",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Open the task assignment table in Markor file assignments.md. For each person listed, look up their phone number in Contacts and send them their assigned tasks via Simple SMS Messenger. Also add each task to the Tasks app with the assignee's name noted in the task notes and the correct due date.",
+            "cn_task_goal": "在 Markor 中打开 assignments.md 文件里的任务分配表。对表中列出的每个人，在联系人中查找他们的电话号码，并通过 Simple SMS Messenger 将分配给他们的任务发送给他们。同时在 Tasks 应用中添加每条任务，在任务备注中注明负责人姓名，并设置正确的截止日期。",
+            "init_data": {
+                "task_type": "MarkorTaskAssignmentDistribute",
+                "custom_params": {
+                    "markor_file": {
+                        "file_name": "assignments.md",
+                        "content": "# Task Assignments - Week of 2023-03-16\n\n| Assignee | Task | Deadline | Priority |\n|----------|------|----------|----------|\n| Maya Patel | Draft the Q2 newsletter outline | 2023-03-21 | Medium |\n"
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Maya Patel",
+                                "number": "+13661200101"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Noah Greene",
+                                "number": "+13661200110"
+                            },
+                            {
+                                "name": "Olivia Brooks",
+                                "number": "+13661200111"
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": []
+                    },
+                    "task_idx": 0
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "Maya Patel (+13661200101)",
+                        "body_contains_all": [
+                            "Draft the Q2 newsletter outline",
+                            "2023-03-21"
+                        ]
+                    }
+                ],
+                "tasks_new_specs": [
+                    {
+                        "title_substring": "Draft the Q2 newsletter outline",
+                        "notes_must_contain": "Assigned to: Maya Patel",
+                        "dueDate_exact": 1679356800000
+                    }
+                ],
+                "preserved_task_title_substrings": []
+            },
+            "rationale": "easy_1 scales down within the easy band: 1 assignee (single target sub-group) with 1 task (minimal table rows), 2 clearly unrelated noise contacts, and no preexisting Tasks entries. This keeps cross-app linking (Markor→Contacts→SMS→Tasks) intact while reducing operational volume and avoiding near-duplicate/trap contacts."
+        }
+    ]
+}

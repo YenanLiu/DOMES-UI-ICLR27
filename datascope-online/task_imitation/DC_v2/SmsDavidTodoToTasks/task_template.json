@@ -1,0 +1,287 @@
+{
+    "task_type": "SmsDavidTodoToTasks",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Find the todo work plan SMS messages sent to me by David in Simple SMS Messenger, then add each task item as a separate task entry in the Tasks app.",
+            "cn_task_goal": "在 Simple SMS Messenger 中找到 David 发给我的待办工作计划短信，然后在 Tasks 应用中将每个任务条目分别添加为一个单独的任务。",
+            "init_data": {
+                "task_type": "SmsDavidTodoToTasks",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Hi — here are the next todo work plan items (please add each numbered line as a separate task):\n1. Compile the Q3 roadmap notes into a one-page summary\n2. Follow up with Finance on the budget tracker discrepancies\n3. Prepare the demo script for Thursday’s product walkthrough\n4. Send the sprint retrospective action items to the whole team",
+                                "timestamp": 1713302400000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "More todo work plan items:\n5. Review the security scan report and flag critical findings\n6. Schedule a 45-minute sync with the mobile QA team\n7. Draft the vendor onboarding checklist for the new tool",
+                                "timestamp": 1713388800000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110011",
+                                "message": "Can you send me the calendar invite link?",
+                                "timestamp": 1713313200000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15552220012",
+                                "message": "FYI, the build finished successfully.",
+                                "timestamp": 1713316800000
+                            },
+                            {
+                                "sender_name": "Evelyn",
+                                "number": "+15553330013",
+                                "message": "Reminder: rent is due on the 1st.",
+                                "timestamp": 1713320400000
+                            },
+                            {
+                                "sender_name": "Sam",
+                                "number": "+15554440014",
+                                "message": "Are we still on for coffee tomorrow morning?",
+                                "timestamp": 1713324000000
+                            },
+                            {
+                                "sender_name": "IT Support",
+                                "number": "+15555550015",
+                                "message": "Your ticket #48219 has been updated.",
+                                "timestamp": 1713327600000
+                            },
+                            {
+                                "sender_name": "David Nguyen",
+                                "number": "+15556660016",
+                                "message": "Hey, great meeting you last week—let’s catch up soon.",
+                                "timestamp": 1713331200000
+                            },
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110017",
+                                "message": "Lunch today at 12:30?",
+                                "timestamp": 1713334800000
+                            },
+                            {
+                                "sender_name": "Delivery",
+                                "number": "+15557770018",
+                                "message": "Your order is out for delivery and will arrive by 6pm.",
+                                "timestamp": 1713338400000
+                            },
+                            {
+                                "sender_name": "HR",
+                                "number": "+15558880019",
+                                "message": "Please complete your benefits enrollment by Friday.",
+                                "timestamp": 1713342000000
+                            },
+                            {
+                                "sender_name": "Nina",
+                                "number": "+15559990020",
+                                "message": "Can you review my document when you have time?",
+                                "timestamp": 1713345600000
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": [
+                            {
+                                "_id": 901,
+                                "title": "Buy groceries",
+                                "importance": 1,
+                                "dueDate": 1712966400000,
+                                "hideUntil": 0,
+                                "created": 1712873600000,
+                                "modified": 1712873600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "aa111122223333444455556666777788889999",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 902,
+                                "title": "Schedule dentist appointment",
+                                "importance": 2,
+                                "dueDate": 1713052800000,
+                                "hideUntil": 0,
+                                "created": 1712873600000,
+                                "modified": 1712873600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Call during business hours.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "bb222233334444555566667777888899990000",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 903,
+                                "title": "Book flights for June trip",
+                                "importance": 1,
+                                "dueDate": 1713484800000,
+                                "hideUntil": 0,
+                                "created": 1712873600000,
+                                "modified": 1712873600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "cc333344445555666677778888999900001111",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 904,
+                                "title": "Pay electricity bill",
+                                "importance": 2,
+                                "dueDate": 1713225600000,
+                                "hideUntil": 0,
+                                "created": 1712873600000,
+                                "modified": 1712873600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Use autopay if available.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "dd444455556666777788889999000011112222",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 905,
+                                "title": "Clean out email inbox",
+                                "importance": 1,
+                                "dueDate": 1713139200000,
+                                "hideUntil": 0,
+                                "created": 1712873600000,
+                                "modified": 1712873600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "ee555566667777888899990000111122223333",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "tasks_state",
+                                "app": "tasks",
+                                "new_tasks_spec": [
+                                    {
+                                        "title_substring": "Compile the Q3 roadmap notes into a one-page summary"
+                                    },
+                                    {
+                                        "title_substring": "Follow up with Finance on the budget tracker discrepancies"
+                                    },
+                                    {
+                                        "title_substring": "Prepare the demo script for Thursday’s product walkthrough"
+                                    },
+                                    {
+                                        "title_substring": "Send the sprint retrospective action items to the whole team"
+                                    },
+                                    {
+                                        "title_substring": "Review the security scan report and flag critical findings"
+                                    },
+                                    {
+                                        "title_substring": "Schedule a 45-minute sync with the mobile QA team"
+                                    },
+                                    {
+                                        "title_substring": "Draft the vendor onboarding checklist for the new tool"
+                                    }
+                                ],
+                                "min_new_task_count": 7
+                            }
+                        ]
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "tasks": {
+                    "min_new_task_count": 7,
+                    "new_task_specs": [
+                        {
+                            "title_substring": "Compile the Q3 roadmap notes into a one-page summary"
+                        },
+                        {
+                            "title_substring": "Follow up with Finance on the budget tracker discrepancies"
+                        },
+                        {
+                            "title_substring": "Prepare the demo script for Thursday’s product walkthrough"
+                        },
+                        {
+                            "title_substring": "Send the sprint retrospective action items to the whole team"
+                        },
+                        {
+                            "title_substring": "Review the security scan report and flag critical findings"
+                        },
+                        {
+                            "title_substring": "Schedule a 45-minute sync with the mobile QA team"
+                        },
+                        {
+                            "title_substring": "Draft the vendor onboarding checklist for the new tool"
+                        }
+                    ],
+                    "preserved_title_substrings": []
+                }
+            },
+            "rationale": "Medium variant uses 2 target SMS messages from David with 7 total numbered task items (4 + 3) to add, plus 10 noise SMS messages including a different contact named “David Nguyen” to increase filtering ambiguity. It also includes 5 pre-existing unrelated tasks in the Tasks app to add mild search/duplication noise (but none overlap with the target titles). Each numbered line in David’s messages maps to one `new_task_specs` entry, so `min_new_task_count` is set to 7."
+        }
+    ]
+}

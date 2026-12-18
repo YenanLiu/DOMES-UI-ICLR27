@@ -1,0 +1,64 @@
+{
+    "task_type": "SmsStockDataToMarkorCsv",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Help me organize the stock data from SMS messages received in the last 5 days into a Markor CSV file named stock_report.csv. The CSV must have exactly the header row Code,Stock,Price followed by one data row per stock (ticker code, company name, closing price), sorted in the same order as the SMS messages (most recent first).",
+            "init_data": {
+                "task_type": "SmsStockDataToMarkorCsv",
+                "custom_params": {
+                    "file_name": "stock_report.csv",
+                    "reference_date": "2026-06-18",
+                    "reference_timestamp": 1781740800000,
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-06-18] Stock report: NFLX (Netflix) closing price today $642.80",
+                                "timestamp": 1781740800000
+                            }
+                        ],
+                        "noise_messages_time_filter": [
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-06-10] Historical quote: NVDA (NVIDIA Corporation) $875.20",
+                                "timestamp": 1781049600000
+                            }
+                        ],
+                        "noise_messages_unrelated": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110001",
+                                "message": "Hi! Are you joining the dinner tonight?",
+                                "timestamp": 1781683200000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "stock_report.csv",
+                                "must_contain_substrings": [
+                                    "Code,Stock,Price",
+                                    "NFLX,Netflix,642.80"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "file_name": "stock_report.csv",
+                "expected_content": "Code,Stock,Price\nNFLX,Netflix,642.80\n"
+            },
+            "rationale": "easy_1 stays well within the template's easy ceiling by reducing operational data to 1 target stock SMS (single stock to extract) and keeping noise clearly distinct and low: 1 out-of-window historical stock quote for time filtering and 1 unrelated personal message for content filtering. The expected CSV contains the required header `Code,Stock,Price` and a single row for the only in-window target, ordered most recent first (only NFLX)."
+        }
+    ]
+}

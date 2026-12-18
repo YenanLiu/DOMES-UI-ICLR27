@@ -1,0 +1,256 @@
+{
+    "task_type": "FilesWorkEventsToCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In **Files**, look in Downloads for text files whose name contains **\"work\"** (case-insensitive). Each non-comment line follows the format `EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION`; create one **Simple Calendar Pro** event per line using that title, start time, and location. Also read **Simple SMS Messenger** — messages from the last two days from family members ask you to handle personal items; add those to the calendar too (extract event name, time, and location from the message). **Prefix all calendar titles**: work items → `[Work]`, personal/family items → `[Life]`. Ignore files not matching the name pattern, noise files, and non-actionable messages.",
+            "cn_task_goal": "在「文件」应用的下载目录中，找出文件名包含「work」（不区分大小写）的文本文件。非注释行格式为 `EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION`，按此格式在 Simple Calendar Pro 中逐条创建日程（标题、开始时间、地点均以文件为准）。同时读取 Simple SMS Messenger，近两天有家人发来的需要处理的个人事项，也帮我记到日历里（从短信中提取事件名称、时间和地点）。工作事项标题加前缀 `[Work]`，个人/家庭事项标题加前缀 `[Life]`。忽略不匹配文件名的文件、噪声文件和无需操作的短信。",
+            "init_data": {
+                "task_type": "FilesWorkEventsToCalendar",
+                "custom_params": {
+                    "download_files": {
+                        "target_files": [
+                            {
+                                "relative_or_abs": "work_schedule_oct.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nClient kickoff call|2023-10-22|09:30|45|Zoom\nReview OKRs|2023-10-22|15:00|30|Meeting Room 3\n"
+                            },
+                            {
+                                "relative_or_abs": "WORK_planning_notes.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nDesign sync|2023-10-23|11:00|60|Conference Room A\n"
+                            },
+                            {
+                                "relative_or_abs": "weekly_work_items.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nOn-call handoff|2023-10-24|17:30|20|Ops Bay\nRetrospective|2023-10-25|16:00|45|Conference Room C\n"
+                            }
+                        ],
+                        "noise_files": [
+                            {
+                                "relative_or_abs": "workout_plan.txt",
+                                "content": "Mon: easy run 30min\nTue: strength training\nWed: intervals\n"
+                            },
+                            {
+                                "relative_or_abs": "network_diagram.txt",
+                                "content": "Core router -> switch -> APs\nVLAN notes and IP ranges\n"
+                            },
+                            {
+                                "relative_or_abs": "project_notes.txt",
+                                "content": "Sprint retrospective notes\n- Reduce build times\n- Improve onboarding docs\n"
+                            },
+                            {
+                                "relative_or_abs": "readme_downloads.txt",
+                                "content": "Downloads folder contains various files.\nLook for files with specific naming patterns.\n"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Mom",
+                                "number": "+15550101010",
+                                "message": "Can you take Grandma to her checkup on Oct 23 at 8:15am at Lakeside Clinic?",
+                                "timestamp": 1697932800000
+                            },
+                            {
+                                "sender_name": "Dad",
+                                "number": "+15550202020",
+                                "message": "Please pick up the grocery order on Oct 24 at 6pm at GreenMart.",
+                                "timestamp": 1698019200000
+                            },
+                            {
+                                "sender_name": "Sister",
+                                "number": "+15550303030",
+                                "message": "Don't forget my school recital on Oct 25 at 7:30pm at Riverside Auditorium.",
+                                "timestamp": 1698105600000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Carrier",
+                                "number": "+10001",
+                                "message": "Your data usage summary is ready. No action needed.",
+                                "timestamp": 1697846400000
+                            },
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15550404040",
+                                "message": "Thanks again for the help yesterday!",
+                                "timestamp": 1697853600000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+15550505050",
+                                "message": "Deposit received. View details in your account.",
+                                "timestamp": 1697860800000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15550606060",
+                                "message": "FYI: build completed successfully.",
+                                "timestamp": 1697868000000
+                            },
+                            {
+                                "sender_name": "Gym",
+                                "number": "+15550707070",
+                                "message": "Your membership statement is available online.",
+                                "timestamp": 1697875200000
+                            },
+                            {
+                                "sender_name": "Delivery",
+                                "number": "+15550808080",
+                                "message": "Your package is out for delivery today.",
+                                "timestamp": 1697882400000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "calendar_state",
+                                "events_required": [
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Client kickoff call"
+                                        ],
+                                        "start_ts_exact": 1697967000,
+                                        "location_contains": "Zoom"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Review OKRs"
+                                        ],
+                                        "start_ts_exact": 1697986800,
+                                        "location_contains": "Meeting Room 3"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Design sync"
+                                        ],
+                                        "start_ts_exact": 1698058800,
+                                        "location_contains": "Conference Room A"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "On-call handoff"
+                                        ],
+                                        "start_ts_exact": 1698168600,
+                                        "location_contains": "Ops Bay"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Retrospective"
+                                        ],
+                                        "start_ts_exact": 1698259200,
+                                        "location_contains": "Conference Room C"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Life]",
+                                            "checkup"
+                                        ],
+                                        "start_ts_exact": 1698048900,
+                                        "location_contains": "Lakeside Clinic"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Life]",
+                                            "grocery"
+                                        ],
+                                        "start_ts_exact": 1698170400,
+                                        "location_contains": "GreenMart"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Life]",
+                                            "recital"
+                                        ],
+                                        "start_ts_exact": 1698262200,
+                                        "location_contains": "Riverside Auditorium"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "calendar_events": {
+                    "events_required": [
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Client kickoff call"
+                            ],
+                            "start_ts_exact": 1697967000,
+                            "location_contains": "Zoom"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Review OKRs"
+                            ],
+                            "start_ts_exact": 1697986800,
+                            "location_contains": "Meeting Room 3"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Design sync"
+                            ],
+                            "start_ts_exact": 1698058800,
+                            "location_contains": "Conference Room A"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "On-call handoff"
+                            ],
+                            "start_ts_exact": 1698168600,
+                            "location_contains": "Ops Bay"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Retrospective"
+                            ],
+                            "start_ts_exact": 1698259200,
+                            "location_contains": "Conference Room C"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Life]",
+                                "checkup"
+                            ],
+                            "start_ts_exact": 1698048900,
+                            "location_contains": "Lakeside Clinic"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Life]",
+                                "grocery"
+                            ],
+                            "start_ts_exact": 1698170400,
+                            "location_contains": "GreenMart"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Life]",
+                                "recital"
+                            ],
+                            "start_ts_exact": 1698262200,
+                            "location_contains": "Riverside Auditorium"
+                        }
+                    ]
+                }
+            },
+            "rationale": "Medium variant uses 3 target work files with 5 total event lines (matching medium control) and 4 noise files, including one deceptively similar filename (workout_plan.txt). SMS adds 3 actionable family items from the last two days plus 6 non-actionable/noise messages. Work vs life requires correct parsing of the pipe-delimited file format and extracting date/time/location from family SMS, then applying required title prefixes."
+        }
+    ]
+}

@@ -1,0 +1,68 @@
+{
+    "task_type": "FilesWorkMergeToMarkorCsv",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In Files → Downloads, find every text file whose **basename** matches exactly `work_ddmmyyyy` (eight-digit date in **ddmmyyyy** order, e.g. work_15102024.txt). Ignore noise files that look similar but do not match: extra suffixes (e.g. work_15102024_backup.txt), wrong date format such as yyyymmdd (e.g. work_20241015.txt), or a different prefix (e.g. meeting_notes.txt). Each matching file holds CSV-like rows. Merge **all data rows** into one CSV in Markor named work_merged.csv. The merged file must have **exactly one header row** at the top (field names consistent with data; typically `title,item`); **remove repeated header lines** inside each source file. If files use the same columns in different order, normalize to the canonical header. **Merge order**: sort by the **ddmmyyyy** date in the filename from earliest to latest, then append that file's data rows in file order. Skip blank lines.",
+            "init_data": {
+                "task_type": "FilesWorkMergeToMarkorCsv",
+                "custom_params": {
+                    "download_files": {
+                        "target_files": [
+                            {
+                                "relative_or_abs": "work_09022025.txt",
+                                "content": "title,item\nintake,5\nfollowup,8\n"
+                            },
+                            {
+                                "relative_or_abs": "work_10022025.txt",
+                                "content": "item,title\n13,shipping\n21,invoicing\n"
+                            },
+                            {
+                                "relative_or_abs": "work_12022025.txt",
+                                "content": "title,item\nqa,34\ntitle,item\nrelease,55\n"
+                            },
+                            {
+                                "relative_or_abs": "work_14022025.txt",
+                                "content": "title,item\nsupport,89\n\ntriage,144\n"
+                            }
+                        ],
+                        "noise_files": [
+                            {
+                                "relative_or_abs": "meeting_notes.txt",
+                                "content": "Sprint retro notes\n- what went well\n- blockers\n- action items\n"
+                            },
+                            {
+                                "relative_or_abs": "work_09022025_backup.txt",
+                                "content": "title,item\nshadow,999\n"
+                            },
+                            {
+                                "relative_or_abs": "work_20250210.txt",
+                                "content": "title,item\nwrongformat,10\n"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "work_merged.csv",
+                        "header": "title,item",
+                        "exact_data_rows": [
+                            "intake,5",
+                            "followup,8",
+                            "shipping,13",
+                            "invoicing,21",
+                            "qa,34",
+                            "release,55",
+                            "support,89",
+                            "triage,144"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium variant uses 4 target work_ddmmyyyy files (dates 09022025–14022025) and 3 noise files with similar-looking names (backup suffix, yyyymmdd format, different prefix). Targets include repeated headers, swapped column order, and blank lines; expected output normalizes to title,item, removes repeated headers, skips blanks, and merges in ascending filename date order."
+        }
+    ]
+}

@@ -1,0 +1,124 @@
+{
+    "task_type": "SmsAlbumQueueRetroMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Open **Simple SMS Messenger**, find the thread from producer **Li (+8618811003344)**, read which songs Li intends to use, and add those songs to **Retro Music**'s **current playback queue** **in the order written**. Then create **radio_show_notes.txt** in **Markor** listing **all** those song titles so Li can verify at a glance.",
+            "init_data": {
+                "task_type": "SmsAlbumQueueRetroMarkor",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Signal Fade.mp3",
+                                "title": "Signal Fade"
+                            },
+                            {
+                                "filename": "Neon Boulevard.mp3",
+                                "title": "Neon Boulevard"
+                            },
+                            {
+                                "filename": "Afterhours Cruise.mp3",
+                                "title": "Afterhours Cruise"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Morning Paper.mp3",
+                                "title": "Morning Paper"
+                            },
+                            {
+                                "filename": "Cloud Atlas.mp3",
+                                "title": "Cloud Atlas"
+                            },
+                            {
+                                "filename": "Side Street.mp3",
+                                "title": "Side Street"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] Heads up for today's segment — I'll send the final cue list next. Please don't queue anything until you see the FINAL text.",
+                                "timestamp": 1701195000000
+                            },
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] FINAL bumper queue for current playback (ONLY these 3, this order): 1) Signal Fade → 2) Neon Boulevard → 3) Afterhours Cruise. Ignore any earlier suggestions and do not add extra tracks.",
+                                "timestamp": 1701196500000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+8613900223344",
+                                "message": "Rina: can you play Morning Paper during the weather tease later?",
+                                "timestamp": 1701195800000
+                            },
+                            {
+                                "number": "+10005550333",
+                                "message": "Promo: Get 20% off accessories. Reply STOP to opt out.",
+                                "timestamp": 1701310000000
+                            },
+                            {
+                                "number": "+10005550444",
+                                "message": "Delivery update: your package is arriving tomorrow.",
+                                "timestamp": 1701320000000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_queue_state",
+                                "app": "retro music",
+                                "queue_titles_in_order": [
+                                    "Signal Fade",
+                                    "Neon Boulevard",
+                                    "Afterhours Cruise"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "radio_show_notes.txt",
+                                "must_contain_substrings": [
+                                    "Signal Fade",
+                                    "Neon Boulevard",
+                                    "Afterhours Cruise"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_queue": {
+                    "queue_titles_in_order": [
+                        "Signal Fade",
+                        "Neon Boulevard",
+                        "Afterhours Cruise"
+                    ]
+                },
+                "markor_files": [
+                    {
+                        "file_name": "radio_show_notes.txt",
+                        "must_contain_substrings": [
+                            "Signal Fade",
+                            "Neon Boulevard",
+                            "Afterhours Cruise"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_3 stays within the easy ceiling: one target thread (Li) with a final instruction listing 3 songs to queue in order, plus one preceding heads-up message. Noise is limited to 3 clearly distinct SMS messages from other numbers (promo/delivery/another person) with different content. Retro Music includes exactly the 3 target tracks plus 3 unrelated noise tracks, avoiding near-duplicate titles or trap formatting."
+        }
+    ]
+}

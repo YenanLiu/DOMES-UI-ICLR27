@@ -1,0 +1,153 @@
+{
+    "task_type": "RetroLightMusicPartyMarkorSms",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "In **Retro Music**, use **only playlists whose name contains \"light\"** (case-insensitive). In those playlists, put **only tracks strictly under 3:00 min** into your list. **Sort** rows by **playlist name A→Z**, then **original order inside each playlist**. Create **Markor** file **light_music.csv** with **no header**; column 1 = index from **1**, column 2 = duration as **m:ss**, column 3 = song title (must match the library). Send **all qualifying song titles** by SMS to **every contact in Contacts whose label is `player night`**. Ignore playlists that do **not** contain \"light\" in their name.",
+            "init_data": {
+                "task_type": "RetroLightMusicPartyMarkorSms",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Light Rain.mp3",
+                                "title": "Light Rain",
+                                "duration_ms": 150000
+                            },
+                            {
+                                "filename": "Calm Ocean.mp3",
+                                "title": "Calm Ocean",
+                                "duration_ms": 330000
+                            },
+                            {
+                                "filename": "Night Jazz Long.mp3",
+                                "title": "Night Jazz Long",
+                                "duration_ms": 240000
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Heavy Riff.mp3",
+                                "title": "Heavy Riff",
+                                "duration_ms": 300000
+                            }
+                        ]
+                    },
+                    "retro_playlists": [
+                        {
+                            "playlist_id": 201,
+                            "playlist_name": "Light jazz lounge [light music]",
+                            "songs": [
+                                {
+                                    "filename": "Light Rain.mp3",
+                                    "title": "Light Rain",
+                                    "duration_ms": 150000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Calm Ocean.mp3",
+                                    "title": "Calm Ocean",
+                                    "duration_ms": 330000,
+                                    "track_number": 2
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 202,
+                            "playlist_name": "Gym metal crush",
+                            "songs": [
+                                {
+                                    "filename": "Heavy Riff.mp3",
+                                    "title": "Heavy Riff",
+                                    "duration_ms": 300000,
+                                    "track_number": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Morgan Lee",
+                                "number": "+8613911110001",
+                                "note": "player night"
+                            },
+                            {
+                                "name": "Riley Park",
+                                "number": "+8613922220002",
+                                "note": "player night"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Casey Wu",
+                                "number": "+8613933330003",
+                                "note": "day shift only"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "light_music.csv",
+                                "must_contain_substrings": [
+                                    "Light Rain"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_file_rows": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+8613911110001",
+                                "body_contains_all": [
+                                    "Light Rain"
+                                ],
+                                "ignore_symbols_in_body_match": true,
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+8613922220002",
+                                "body_contains_all": [
+                                    "Light Rain"
+                                ],
+                                "ignore_symbols_in_body_match": true,
+                                "jaccard_count_each_body_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "light_music.csv",
+                        "content": "1,2:30,Light Rain"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+8613911110001",
+                        "body_must_contain": [
+                            "Light Rain"
+                        ]
+                    },
+                    {
+                        "to": "+8613922220002",
+                        "body_must_contain": [
+                            "Light Rain"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_1 scales down within the easy band: 1 tagged/\"light\" playlist with 1 qualifying (<3:00) track; includes 1 ≥3:00 distractor track in the same playlist. Noise is kept clearly distinct: 1 untagged playlist with 1 heavy track, plus 1 noise contact with a different label. Two target contacts with note `player night` remain, matching the required SMS-to-all-recipients workflow."
+        }
+    ]
+}

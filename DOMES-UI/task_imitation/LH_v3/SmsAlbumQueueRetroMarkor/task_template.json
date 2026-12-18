@@ -1,0 +1,214 @@
+{
+    "task_type": "SmsAlbumQueueRetroMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Open **Simple SMS Messenger**, find the thread from producer **Li (+8618811003344)**, read which songs Li intends to use, and add those songs to **Retro Music**'s **current playback queue** **in the order written**. Then create **radio_show_notes.txt** in **Markor** listing **all** those song titles so Li can verify at a glance.",
+            "init_data": {
+                "task_type": "SmsAlbumQueueRetroMarkor",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Neon Skyline.mp3",
+                                "title": "Neon Skyline"
+                            },
+                            {
+                                "filename": "Signal Fade.mp3",
+                                "title": "Signal Fade"
+                            },
+                            {
+                                "filename": "Midnight Circuit.mp3",
+                                "title": "Midnight Circuit"
+                            },
+                            {
+                                "filename": "Afterglow Avenue.mp3",
+                                "title": "Afterglow Avenue"
+                            },
+                            {
+                                "filename": "Static Heartbeat.mp3",
+                                "title": "Static Heartbeat"
+                            },
+                            {
+                                "filename": "Velvet Horizon.mp3",
+                                "title": "Velvet Horizon"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Neon Skyline (Live).mp3",
+                                "title": "Neon Skyline (Live)"
+                            },
+                            {
+                                "filename": "Neon Skies.mp3",
+                                "title": "Neon Skies"
+                            },
+                            {
+                                "filename": "Signal Fade (Radio Edit).mp3",
+                                "title": "Signal Fade (Radio Edit)"
+                            },
+                            {
+                                "filename": "Signal Fader.mp3",
+                                "title": "Signal Fader"
+                            },
+                            {
+                                "filename": "Midnight Circuits.mp3",
+                                "title": "Midnight Circuits"
+                            },
+                            {
+                                "filename": "Midnight Circuit (Instrumental).mp3",
+                                "title": "Midnight Circuit (Instrumental)"
+                            },
+                            {
+                                "filename": "Afterglow Ave.mp3",
+                                "title": "Afterglow Ave"
+                            },
+                            {
+                                "filename": "After Glow Avenue.mp3",
+                                "title": "After Glow Avenue"
+                            },
+                            {
+                                "filename": "Static Heart Beat.mp3",
+                                "title": "Static Heart Beat"
+                            },
+                            {
+                                "filename": "Static Heartbeats.mp3",
+                                "title": "Static Heartbeats"
+                            },
+                            {
+                                "filename": "Velvet Horizons.mp3",
+                                "title": "Velvet Horizons"
+                            },
+                            {
+                                "filename": "Velvet Horizon (Remix).mp3",
+                                "title": "Velvet Horizon (Remix)"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] Tonight's late-shift board op: standby—I'll send the confirmed current-playback bumper list next. Please don't queue from drafts or yesterday's notes.",
+                                "timestamp": 1701195000000
+                            },
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] FINAL bumper queue for current playback (ONLY these 6, this order): 1) Neon Skyline → 2) Signal Fade → 3) Midnight Circuit → 4) Afterglow Avenue → 5) Static Heartbeat → 6) Velvet Horizon. Ignore any Live/Radio Edit/Instrumental variants and anything from other threads—do not add extra tracks.",
+                                "timestamp": 1701196500000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+8613900112233",
+                                "message": "Sam (news): can you run \"Neon Skies\" under the weather tease? If not, \"Velvet Horizons\" is fine.",
+                                "timestamp": 1701195800000
+                            },
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] Archived: last week's filler bed was \"Neon Skyline (Live)\" — NOT for tonight.",
+                                "timestamp": 1701100000000
+                            },
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] Rough scratchpad (ignore): 1) Signal Fade (Radio Edit) 2) Midnight Circuit (Instrumental) 3) Afterglow Ave — this was a placeholder list.",
+                                "timestamp": 1701180000000
+                            },
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] typo check: \"Static Heart Beat\" spelling sometimes shows up—please use the official title if you see both.",
+                                "timestamp": 1701185000000
+                            },
+                            {
+                                "number": "+10005550111",
+                                "message": "LIMITED: Free ringtone pack — tap to download.",
+                                "timestamp": 1701300000000
+                            },
+                            {
+                                "number": "+10005550222",
+                                "message": "Your parcel is at locker 7. Reply STOP to opt out.",
+                                "timestamp": 1701310000000
+                            },
+                            {
+                                "number": "+8613700558899",
+                                "message": "Reminder: rehearsal moved to 19:30. Bring badges.",
+                                "timestamp": 1701192000000
+                            },
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] Old copy (do not use): 1) Signal Fader → 2) Midnight Circuits → 3) After Glow Avenue → 4) Static Heartbeats → 5) Velvet Horizon (Remix)",
+                                "timestamp": 1701170000000
+                            },
+                            {
+                                "number": "+8619912345678",
+                                "message": "Club: setlist idea includes \"Midnight Circuit\" but we might swap it. Not final.",
+                                "timestamp": 1701193000000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_queue_state",
+                                "app": "retro music",
+                                "queue_titles_in_order": [
+                                    "Neon Skyline",
+                                    "Signal Fade",
+                                    "Midnight Circuit",
+                                    "Afterglow Avenue",
+                                    "Static Heartbeat",
+                                    "Velvet Horizon"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "radio_show_notes.txt",
+                                "must_contain_substrings": [
+                                    "Neon Skyline",
+                                    "Signal Fade",
+                                    "Midnight Circuit",
+                                    "Afterglow Avenue",
+                                    "Static Heartbeat",
+                                    "Velvet Horizon"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_queue": {
+                    "queue_titles_in_order": [
+                        "Neon Skyline",
+                        "Signal Fade",
+                        "Midnight Circuit",
+                        "Afterglow Avenue",
+                        "Static Heartbeat",
+                        "Velvet Horizon"
+                    ]
+                },
+                "markor_files": [
+                    {
+                        "file_name": "radio_show_notes.txt",
+                        "must_contain_substrings": [
+                            "Neon Skyline",
+                            "Signal Fade",
+                            "Midnight Circuit",
+                            "Afterglow Avenue",
+                            "Static Heartbeat",
+                            "Velvet Horizon"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard variant increases operational data to a single target subgroup (Li thread) containing a finalized ordered list of 6 songs (about 2× the easy 3-song list). Noise is 9 SMS distractors, including several from Li with highly similar near-duplicate titles (Live/Radio Edit/Instrumental/typos) to force careful matching, and 12 near-duplicate library tracks to ignore while queueing only the exact final titles."
+        }
+    ]
+}

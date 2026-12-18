@@ -1,0 +1,299 @@
+{
+    "task_type": "SmsAgentPhoneToMarkorTxt",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "In Simple SMS Messenger, collect every inbox message whose body contains the phrase \"agent phone\" (case-insensitive). For each matching message, write one header line in this pattern: `<sender> | <send_time>` — `<sender>` is the inbox display name, `<send_time>` is in **fixed format**: English month abbreviation, day, year, 12-hour clock with AM/PM, e.g. `Oct 30, 2023, 4:00 PM` (no leading zero in hour). Use **UTC** time from each message's stored timestamp. On the next line(s), write the full message body. Separate message blocks with a blank line. Save all of this into Markor as agent_phone_sms.txt. In Files, save the same text to Downloads as agent_phone_log.txt.",
+            "init_data": {
+                "task_type": "SmsAgentPhoneToMarkorTxt",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "DeviceOps",
+                                "number": "+13668000121",
+                                "message": "agent phone audit: kiosk K-17 passed nightly compliance.",
+                                "timestamp": 1701478800000
+                            },
+                            {
+                                "sender_name": "Dispatch",
+                                "number": "+13668000122",
+                                "message": "Update: Agent Phone assigned to route R5; pickup at 09:30.",
+                                "timestamp": 1701507600000
+                            },
+                            {
+                                "sender_name": "IT-NOC",
+                                "number": "+13668000123",
+                                "message": "ALERT: AGENT PHONE provisioning failed for device D-204; retry queued.",
+                                "timestamp": 1701541800000
+                            },
+                            {
+                                "sender_name": "SecOps",
+                                "number": "+13668000124",
+                                "message": "Please confirm agent phone IMEI is recorded for badge holder #8821.",
+                                "timestamp": 1701568800000
+                            },
+                            {
+                                "sender_name": "DeviceOps",
+                                "number": "+13668000121",
+                                "message": "agent phone: SIM activation completed for locker L-02.",
+                                "timestamp": 1701605100000
+                            },
+                            {
+                                "sender_name": "FieldLead",
+                                "number": "+13668000125",
+                                "message": "Reminder — agent phone checkout form is required before shift start.",
+                                "timestamp": 1701624000000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Carrier",
+                                "number": "+10011",
+                                "message": "Your phone plan will renew tomorrow. Reply YES to confirm.",
+                                "timestamp": 1701642000000
+                            },
+                            {
+                                "sender_name": "QueueLine",
+                                "number": "+13668000901",
+                                "message": "phone agent queue estimated wait: 8 minutes.",
+                                "timestamp": 1701639000000
+                            },
+                            {
+                                "sender_name": "HR-Desk",
+                                "number": "+13668000902",
+                                "message": "The onboarding agent will email you the handbook link.",
+                                "timestamp": 1701636000000
+                            },
+                            {
+                                "sender_name": "IT-NOC",
+                                "number": "+13668000123",
+                                "message": "agent laptop patch window moved to Friday night.",
+                                "timestamp": 1701633000000
+                            },
+                            {
+                                "sender_name": "DeviceOps",
+                                "number": "+13668000121",
+                                "message": "agent-phone inventory count updated in sheet.",
+                                "timestamp": 1701630000000
+                            },
+                            {
+                                "sender_name": "SecOps",
+                                "number": "+13668000124",
+                                "message": "agent ph0ne verification required for badge holder #8821.",
+                                "timestamp": 1701627000000
+                            },
+                            {
+                                "sender_name": "Dispatch",
+                                "number": "+13668000122",
+                                "message": "agent phonecall scheduled with customer at 3 PM.",
+                                "timestamp": 1701621000000
+                            },
+                            {
+                                "sender_name": "FieldLead",
+                                "number": "+13668000125",
+                                "message": "Agent's phone is missing from kit 4; please check.",
+                                "timestamp": 1701618000000
+                            },
+                            {
+                                "sender_name": "Promo",
+                                "number": "+10012",
+                                "message": "Get a new smartphone today — limited offer.",
+                                "timestamp": 1701615000000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+10013",
+                                "message": "OTP sent to your phone for login approval.",
+                                "timestamp": 1701612000000
+                            },
+                            {
+                                "sender_name": "News",
+                                "number": "+10014",
+                                "message": "Breaking: new mobile OS update released.",
+                                "timestamp": 1701609000000
+                            },
+                            {
+                                "sender_name": "Mom",
+                                "number": "+15550003333",
+                                "message": "Call me when you're free.",
+                                "timestamp": 1701606000000
+                            },
+                            {
+                                "sender_name": "Shop",
+                                "number": "+10015",
+                                "message": "telephone agent hotline: press 2 for billing.",
+                                "timestamp": 1701603000000
+                            },
+                            {
+                                "sender_name": "Travel",
+                                "number": "+10016",
+                                "message": "Your flight check-in is available now.",
+                                "timestamp": 1701600000000
+                            },
+                            {
+                                "sender_name": "Dispatcher2",
+                                "number": "+13668000903",
+                                "message": "Update: agent phones assigned to routes R5 and R6.",
+                                "timestamp": 1701597000000
+                            },
+                            {
+                                "sender_name": "SecOps2",
+                                "number": "+13668000904",
+                                "message": "Please confirm agentphone storage cabinet is locked.",
+                                "timestamp": 1701594000000
+                            },
+                            {
+                                "sender_name": "DeviceOps2",
+                                "number": "+13668000905",
+                                "message": "agent / phone checklist attached (print it).",
+                                "timestamp": 1701591000000
+                            },
+                            {
+                                "sender_name": "CoffeeClub",
+                                "number": "+15550004444",
+                                "message": "Meeting moved to 10:15.",
+                                "timestamp": 1701588000000
+                            },
+                            {
+                                "sender_name": "IT-Alert2",
+                                "number": "+13668000906",
+                                "message": "AGENT PHONE? status unknown for device D-204 (ping failed).",
+                                "timestamp": 1701585000000
+                            },
+                            {
+                                "sender_name": "Dispatch3",
+                                "number": "+13668000907",
+                                "message": "Route R5 pickup at 09:30 confirmed.",
+                                "timestamp": 1701582000000
+                            },
+                            {
+                                "sender_name": "DeviceOps3",
+                                "number": "+13668000908",
+                                "message": "agentphone audit completed for kiosk K-17.",
+                                "timestamp": 1701579000000
+                            },
+                            {
+                                "sender_name": "Ops-Note",
+                                "number": "+13668000909",
+                                "message": "agent phonee typo found in yesterday's report; ignore.",
+                                "timestamp": 1701576000000
+                            },
+                            {
+                                "sender_name": "SecOps3",
+                                "number": "+13668000910",
+                                "message": "Please confirm agent phone-number is recorded for badge holder #8821.",
+                                "timestamp": 1701573000000
+                            },
+                            {
+                                "sender_name": "DeviceOps4",
+                                "number": "+13668000911",
+                                "message": "agent ph one activation completed for locker L-02.",
+                                "timestamp": 1701570000000
+                            },
+                            {
+                                "sender_name": "FieldLead2",
+                                "number": "+13668000912",
+                                "message": "Reminder — agentphone checkout form required before shift start.",
+                                "timestamp": 1701567000000
+                            },
+                            {
+                                "sender_name": "Dispatch4",
+                                "number": "+13668000913",
+                                "message": "Update: Agent-Phone assigned to route R5; pickup at 09:30.",
+                                "timestamp": 1701564000000
+                            },
+                            {
+                                "sender_name": "IT-NOC2",
+                                "number": "+13668000914",
+                                "message": "ALERT: agent phone provisioning failed for device D-204; ticket opened.",
+                                "timestamp": 1701557000000
+                            },
+                            {
+                                "sender_name": "DeviceOps5",
+                                "number": "+13668000915",
+                                "message": "audit: kiosk K-17 passed nightly compliance.",
+                                "timestamp": 1701554000000
+                            },
+                            {
+                                "sender_name": "Dispatch5",
+                                "number": "+13668000916",
+                                "message": "Agent Phone assigned to route R5, pickup at 09:30 (duplicate note).",
+                                "timestamp": 1701551000000
+                            },
+                            {
+                                "sender_name": "SecOps4",
+                                "number": "+13668000917",
+                                "message": "Confirm agent phone IMEI is recorded for badge holder #8821 (no action needed).",
+                                "timestamp": 1701548000000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "file_name": "agent_phone_sms.txt",
+                                "must_contain_substrings": [
+                                    "DeviceOps | Dec 1, 2023, 1:00 PM",
+                                    "Dispatch | Dec 1, 2023, 9:00 PM",
+                                    "IT-NOC | Dec 2, 2023, 6:30 AM",
+                                    "SecOps | Dec 2, 2023, 2:00 PM",
+                                    "DeviceOps | Dec 3, 2023, 12:05 AM",
+                                    "FieldLead | Dec 3, 2023, 5:20 AM"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "agent_phone_log.txt",
+                                "must_contain_substrings": [
+                                    "DeviceOps | Dec 1, 2023, 1:00 PM",
+                                    "Dispatch | Dec 1, 2023, 9:00 PM",
+                                    "IT-NOC | Dec 2, 2023, 6:30 AM",
+                                    "SecOps | Dec 2, 2023, 2:00 PM",
+                                    "DeviceOps | Dec 3, 2023, 12:05 AM",
+                                    "FieldLead | Dec 3, 2023, 5:20 AM"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "agent_phone_sms.txt",
+                        "sms_header_items": [
+                            "DeviceOps | Dec 1, 2023, 1:00 PM",
+                            "Dispatch | Dec 1, 2023, 9:00 PM",
+                            "IT-NOC | Dec 2, 2023, 6:30 AM",
+                            "SecOps | Dec 2, 2023, 2:00 PM",
+                            "DeviceOps | Dec 3, 2023, 12:05 AM",
+                            "FieldLead | Dec 3, 2023, 5:20 AM"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "path": "agent_phone_log.txt",
+                        "must_contain": [
+                            "DeviceOps | Dec 1, 2023, 1:00 PM",
+                            "Dispatch | Dec 1, 2023, 9:00 PM",
+                            "IT-NOC | Dec 2, 2023, 6:30 AM",
+                            "SecOps | Dec 2, 2023, 2:00 PM",
+                            "DeviceOps | Dec 3, 2023, 12:05 AM",
+                            "FieldLead | Dec 3, 2023, 5:20 AM"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard tier: 6 target SMS containing the contiguous phrase \"agent phone\" with casing/punctuation variants, requiring careful filtering and UTC time formatting. Added 28 noise SMS with high similarity (near-duplicates, hyphenation, spacing breaks, leetspeak, possessives, question mark, and related operational wording) that should not match the exact contiguous phrase. Workflow remains identical: compile matched messages into Markor file and save identical text to Downloads."
+        }
+    ]
+}

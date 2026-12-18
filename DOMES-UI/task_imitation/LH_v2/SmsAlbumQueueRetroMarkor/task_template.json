@@ -1,0 +1,170 @@
+{
+    "task_type": "SmsAlbumQueueRetroMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Open **Simple SMS Messenger**, find the thread from producer **Li (+8618811003344)**, read which songs Li intends to use, and add those songs to **Retro Music**'s **current playback queue** **in the order written**. Then create **radio_show_notes.txt** in **Markor** listing **all** those song titles so Li can verify at a glance.",
+            "init_data": {
+                "task_type": "SmsAlbumQueueRetroMarkor",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Paper Planes.mp3",
+                                "title": "Paper Planes"
+                            },
+                            {
+                                "filename": "Neon Skyline.mp3",
+                                "title": "Neon Skyline"
+                            },
+                            {
+                                "filename": "Midnight Signal.mp3",
+                                "title": "Midnight Signal"
+                            },
+                            {
+                                "filename": "Silver Lining.mp3",
+                                "title": "Silver Lining"
+                            },
+                            {
+                                "filename": "Afterglow Avenue.mp3",
+                                "title": "Afterglow Avenue"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Neon Skies.mp3",
+                                "title": "Neon Skies"
+                            },
+                            {
+                                "filename": "Midnight Signals.mp3",
+                                "title": "Midnight Signals"
+                            },
+                            {
+                                "filename": "Paper Plane.mp3",
+                                "title": "Paper Plane"
+                            },
+                            {
+                                "filename": "Silver Linings.mp3",
+                                "title": "Silver Linings"
+                            },
+                            {
+                                "filename": "Sunrise Detour.mp3",
+                                "title": "Sunrise Detour"
+                            },
+                            {
+                                "filename": "Afterglow Blvd.mp3",
+                                "title": "Afterglow Blvd"
+                            },
+                            {
+                                "filename": "Coffee Break Theme.mp3",
+                                "title": "Coffee Break Theme"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] Quick update: we may reshuffle the beds; I'm sending the final cue list next. Please wait for the final text before queuing anything.",
+                                "timestamp": 1701195000000
+                            },
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] FINAL bumper queue for current playback (ONLY these 5, this order): 1) Paper Planes → 2) Neon Skyline → 3) Midnight Signal → 4) Silver Lining → 5) Afterglow Avenue. Ignore any similar titles from earlier notes; do not add extra tracks.",
+                                "timestamp": 1701196500000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+8613922334455",
+                                "message": "Mina (traffic): can we use Neon Skies for the weather sting?",
+                                "timestamp": 1701195600000
+                            },
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] Archived note: yesterday we used Paper Plane (singular) as a short bed — NOT for today.",
+                                "timestamp": 1701100000000
+                            },
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] Draft (ignore): Paper Planes → Neon Skies → Midnight Signals (this was a rough draft).",
+                                "timestamp": 1701196000000
+                            },
+                            {
+                                "number": "+10005550111",
+                                "message": "Promo: claim your free gift card now.",
+                                "timestamp": 1701300000000
+                            },
+                            {
+                                "number": "+10005550222",
+                                "message": "Delivery notice: your package is ready for pickup.",
+                                "timestamp": 1701310000000
+                            },
+                            {
+                                "number": "+8613777889900",
+                                "message": "Studio: add Coffee Break Theme to tomorrow's playlist ideas.",
+                                "timestamp": 1701195900000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_queue_state",
+                                "app": "retro music",
+                                "queue_titles_in_order": [
+                                    "Paper Planes",
+                                    "Neon Skyline",
+                                    "Midnight Signal",
+                                    "Silver Lining",
+                                    "Afterglow Avenue"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "radio_show_notes.txt",
+                                "must_contain_substrings": [
+                                    "Paper Planes",
+                                    "Neon Skyline",
+                                    "Midnight Signal",
+                                    "Silver Lining",
+                                    "Afterglow Avenue"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_queue": {
+                    "queue_titles_in_order": [
+                        "Paper Planes",
+                        "Neon Skyline",
+                        "Midnight Signal",
+                        "Silver Lining",
+                        "Afterglow Avenue"
+                    ]
+                },
+                "markor_files": [
+                    {
+                        "file_name": "radio_show_notes.txt",
+                        "must_contain_substrings": [
+                            "Paper Planes",
+                            "Neon Skyline",
+                            "Midnight Signal",
+                            "Silver Lining",
+                            "Afterglow Avenue"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium variant increases operational data to a 5-song target queue (vs 3 in the template), requiring correct ordering from Li’s FINAL SMS. Noise is expanded to 6 SMS distractors including near-duplicate draft/archived messages from Li and similarly named tracks (e.g., Neon Skies vs Neon Skyline; Midnight Signals vs Midnight Signal). Retro Music library includes 7 noise tracks with close title variants to raise matching difficulty without changing the workflow."
+        }
+    ]
+}

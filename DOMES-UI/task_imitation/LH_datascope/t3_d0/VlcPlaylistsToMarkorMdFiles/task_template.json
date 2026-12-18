@@ -1,0 +1,104 @@
+{
+    "task_type": "VlcPlaylistsToMarkorMdFiles",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Internal Memory/VLCVideos already holds many clips; keep distractors out of every playlist. In VLC, create exactly two playlists whose titles and track order match the evaluation rules. The first playlist must contain the road_mile*.mp4 files; the second must contain the studio_take*.mp4 files, in the prescribed order. Name the playlists exactly as in the rules (same spelling as the matching contacts). Then send each matching contact an SMS that includes every video filename from that playlist and tells them the program has been confirmed. ",
+            "init_data": {
+                "task_type": "VlcPlaylistsToMarkorMdFiles",
+                "custom_params": {
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Lei Wang",
+                                "number": "+8613911100101"
+                            },
+                            {
+                                "name": "Ting Sun",
+                                "number": "+8613922200202"
+                            }
+                        ],
+                        "noise_contacts": []
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "road_mile01.mp4studio_take01.mp4"
+                            }
+                        ],
+                        "noise_tracks": []
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Lei Wang",
+                                "song_titles_in_order": [
+                                    "road_mile01.mp4studio_take01.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Ting Sun",
+                                "song_titles_in_order": [
+                                    "road_mile01.mp4studio_take01.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613911100101",
+                                "body_contains_all": [
+                                    "road_mile01.mp4studio_take01.mp4",
+                                    "confirmed"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613922200202",
+                                "body_contains_all": [
+                                    "road_mile01.mp4studio_take01.mp4",
+                                    "confirmed"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "+8613911100101",
+                        "body_must_contain": [
+                            "road_mile01.mp4studio_take01.mp4",
+                            "confirmed"
+                        ]
+                    },
+                    {
+                        "to": "+8613922200202",
+                        "body_must_contain": [
+                            "road_mile01.mp4studio_take01.mp4",
+                            "confirmed"
+                        ]
+                    }
+                ],
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Lei Wang",
+                        "items_in_order": [
+                            "road_mile01.mp4studio_take01.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Ting Sun",
+                        "items_in_order": [
+                            "road_mile01.mp4studio_take01.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "target_n=3: two matching contact records and one actionable video record shared by the two required non-empty playlists. noise_n=0: both same-schema distractor lists are empty. The expected output preserves the two-playlist, two-contact SMS workflow and gives each playlist a non-empty ordered item list."
+        }
+    ]
+}

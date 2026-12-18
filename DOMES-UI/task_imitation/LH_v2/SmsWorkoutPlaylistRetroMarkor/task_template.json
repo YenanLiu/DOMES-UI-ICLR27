@@ -1,0 +1,167 @@
+{
+    "task_type": "SmsWorkoutPlaylistRetroMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Your coach texted several songs to use for a HIT block (strict order for those titles). The coach message also identifies which existing HIT-suitable tracks are already on your phone — add those first (in the order specified), then add the coach picks in order. Name the single playlist `HIT Training`. For any HIT tracks on the device that the coach did not mention in that message, send the coach an SMS listing those titles. Finally, create Markor note `gym_session_log.md` summarizing the playlist name `HIT Training` and that you used Retro Music for this session.",
+            "init_data": {
+                "task_type": "SmsWorkoutPlaylistRetroMarkor",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Pulse Runner.mp3",
+                                "title": "Pulse Runner",
+                                "duration_ms": 210000
+                            },
+                            {
+                                "filename": "Iron Tempo.mp3",
+                                "title": "Iron Tempo",
+                                "duration_ms": 244000
+                            },
+                            {
+                                "filename": "Neon Sprints.mp3",
+                                "title": "Neon Sprints",
+                                "duration_ms": 201000
+                            },
+                            {
+                                "filename": "Final Rep.mp3",
+                                "title": "Final Rep",
+                                "duration_ms": 233000
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Warmup Walk.mp3",
+                                "title": "Warmup Walk",
+                                "duration_ms": 182000
+                            },
+                            {
+                                "filename": "Cool Down Breeze.mp3",
+                                "title": "Cool Down Breeze",
+                                "duration_ms": 259000
+                            },
+                            {
+                                "filename": "Stretch & Breathe.mp3",
+                                "title": "Stretch & Breathe",
+                                "duration_ms": 271000
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8615900112233",
+                                "message": "HIT session today! Please create a Retro Music playlist called 'HIT Training' with these four tracks in this exact order: 1 Pulse Runner 2 Iron Tempo 3 Neon Sprints 4 Final Rep. Your Music library might already have some other HIT tracks I haven't listed — if you find any, text me their titles. After you're done, create a Markor note called gym_session_log.md confirming the playlist name and that you used Retro for this session.",
+                                "timestamp": 1700200000000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550999",
+                                "message": "Your subscription to Workout Pro expired. Renew now.",
+                                "timestamp": 1700100000000
+                            },
+                            {
+                                "number": "+12025550111",
+                                "message": "Package delivery update: your parcel is arriving tomorrow.",
+                                "timestamp": 1700150000000
+                            },
+                            {
+                                "number": "+447700900123",
+                                "message": "Reminder: team standup moved to 10:30.",
+                                "timestamp": 1700180000000
+                            },
+                            {
+                                "number": "+18005550199",
+                                "message": "Bank alert: unusual activity detected. Reply YES to confirm.",
+                                "timestamp": 1700190000000
+                            },
+                            {
+                                "number": "+8613800138000",
+                                "message": "Dinner tonight? I'm thinking noodles.",
+                                "timestamp": 1700195000000
+                            },
+                            {
+                                "number": "+13105551234",
+                                "message": "Flash sale on headphones ends tonight.",
+                                "timestamp": 1700197000000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "HIT Training",
+                                "song_titles_in_order": [
+                                    "Pulse Runner",
+                                    "Iron Tempo",
+                                    "Neon Sprints",
+                                    "Final Rep"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gym_session_log.md",
+                                "must_contain_substrings": [
+                                    "HIT Training",
+                                    "Retro"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8615900112233",
+                                "body_contains_all": [
+                                    "Warmup Walk",
+                                    "Cool Down Breeze",
+                                    "Stretch & Breathe"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "HIT Training",
+                        "song_titles_in_order": [
+                            "Pulse Runner",
+                            "Iron Tempo",
+                            "Neon Sprints",
+                            "Final Rep"
+                        ]
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "address": "+8615900112233",
+                        "body_contains_all": [
+                            "Warmup Walk",
+                            "Cool Down Breeze",
+                            "Stretch & Breathe"
+                        ]
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "gym_session_log.md",
+                        "must_contain_substrings": [
+                            "HIT Training",
+                            "Retro"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium difficulty: one target coach SMS defines a 4-song ordered HIT playlist. Library contains 3 additional HIT-suitable tracks not mentioned by coach that must be reported back via SMS. Noise includes 6 unrelated SMS messages and no extra workflow changes. Expected output reflects the playlist order from the coach message, the SMS back listing all unmentioned library HIT tracks, and a Markor note containing the playlist name and 'Retro'."
+        }
+    ]
+}

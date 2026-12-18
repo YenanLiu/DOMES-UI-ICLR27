@@ -1,0 +1,110 @@
+{
+    "task_type": "MarkorTaskAssignmentDistribute",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Open the task assignment table in Markor file assignments.md. For each person listed, look up their phone number in Contacts and send them their assigned tasks via Simple SMS Messenger. Also add each task to the Tasks app with the assignee's name noted in the task notes and the correct due date.",
+            "cn_task_goal": "在 Markor 中打开 assignments.md 文件里的任务分配表。对表中列出的每个人，在联系人中查找他们的电话号码，并通过 Simple SMS Messenger 将分配给他们的任务发送给他们。同时在 Tasks 应用中添加每条任务，在任务备注中注明负责人姓名，并设置正确的截止日期。",
+            "init_data": {
+                "task_type": "MarkorTaskAssignmentDistribute",
+                "custom_params": {
+                    "markor_file": {
+                        "file_name": "assignments.md",
+                        "content": "# Task Assignments - Week of 2023-03-16\n\n| Assignee | Task | Deadline | Priority |\n|----------|------|----------|----------|\n| Maya Patel | Draft the sprint retrospective summary | 2023-03-20 | Medium |\n| Maya Patel | Update the team onboarding checklist | 2023-03-21 | Low |\n| Ethan Brooks | Verify the release candidate build on staging | 2023-03-19 | High |\n| Ethan Brooks | Triage critical crash reports from QA | 2023-03-22 | High |\n"
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Maya Patel",
+                                "number": "+13661200101"
+                            },
+                            {
+                                "name": "Ethan Brooks",
+                                "number": "+13661200102"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Diana Chen",
+                                "number": "+13661200110"
+                            },
+                            {
+                                "name": "Victor Ramirez",
+                                "number": "+13661200111"
+                            },
+                            {
+                                "name": "Sofia Nguyen",
+                                "number": "+13661200112"
+                            },
+                            {
+                                "name": "Liam OConnor",
+                                "number": "+13661200113"
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": []
+                    },
+                    "task_idx": 0
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "Maya Patel (+13661200101)",
+                        "body_contains_all": [
+                            "Draft the sprint retrospective summary",
+                            "2023-03-20"
+                        ]
+                    },
+                    {
+                        "to": "Maya Patel (+13661200101)",
+                        "body_contains_all": [
+                            "Update the team onboarding checklist",
+                            "2023-03-21"
+                        ]
+                    },
+                    {
+                        "to": "Ethan Brooks (+13661200102)",
+                        "body_contains_all": [
+                            "Verify the release candidate build on staging",
+                            "2023-03-19"
+                        ]
+                    },
+                    {
+                        "to": "Ethan Brooks (+13661200102)",
+                        "body_contains_all": [
+                            "Triage critical crash reports from QA",
+                            "2023-03-22"
+                        ]
+                    }
+                ],
+                "tasks_new_specs": [
+                    {
+                        "title_substring": "Draft the sprint retrospective summary",
+                        "notes_must_contain": "Assigned to: Maya Patel",
+                        "dueDate_exact": 1679270400000
+                    },
+                    {
+                        "title_substring": "Update the team onboarding checklist",
+                        "notes_must_contain": "Assigned to: Maya Patel",
+                        "dueDate_exact": 1679356800000
+                    },
+                    {
+                        "title_substring": "Verify the release candidate build on staging",
+                        "notes_must_contain": "Assigned to: Ethan Brooks",
+                        "dueDate_exact": 1679184000000
+                    },
+                    {
+                        "title_substring": "Triage critical crash reports from QA",
+                        "notes_must_contain": "Assigned to: Ethan Brooks",
+                        "dueDate_exact": 1679443200000
+                    }
+                ],
+                "preserved_task_title_substrings": []
+            },
+            "rationale": "easy_3 stays within the easy band: 2 assignees (two target sub-groups) with 2 tasks each (4 total rows, within the 1–2 per assignee easy range) and 4 clearly unrelated noise contacts (no near-duplicate traps). Tasks app starts empty to avoid ambiguity with existing titles. expected_output is derived from the Markor table + Contacts: one sms_sent entry per task row (same recipient per assignee, body includes that task title and its deadline) and one tasks_new_specs entry per row with notes 'Assigned to: <assignee>' and dueDate_exact at UTC midnight for 2023-03-19/20/21/22."
+        }
+    ]
+}

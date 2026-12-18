@@ -1,0 +1,102 @@
+{
+    "task_type": "SmsAlbumQueueRetroMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Open **Simple SMS Messenger**, find the thread from producer **Li (+8618811003344)**, read which songs Li intends to use, and add those songs to **Retro Music**'s **current playback queue** **in the order written**. Then create **radio_show_notes.txt** in **Markor** listing **all** those song titles so Li can verify at a glance.",
+            "init_data": {
+                "task_type": "SmsAlbumQueueRetroMarkor",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "City Neon.mp3",
+                                "title": "City Neon"
+                            },
+                            {
+                                "filename": "After Midnight.mp3",
+                                "title": "After Midnight"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Kitchen Timer.mp3",
+                                "title": "Kitchen Timer"
+                            },
+                            {
+                                "filename": "Sunny Weekend.mp3",
+                                "title": "Sunny Weekend"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] FINAL queue for current playback (ONLY these 2, this order): 1) City Neon → 2) After Midnight.",
+                                "timestamp": 1700196500000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550333",
+                                "message": "Promo: 20% off earbuds this week only. Reply STOP to opt out.",
+                                "timestamp": 1700311000000
+                            },
+                            {
+                                "number": "+8613700998877",
+                                "message": "Alex: are you free for lunch tomorrow?",
+                                "timestamp": 1700195800000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_queue_state",
+                                "app": "retro music",
+                                "queue_titles_in_order": [
+                                    "City Neon",
+                                    "After Midnight"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "radio_show_notes.txt",
+                                "must_contain_substrings": [
+                                    "City Neon",
+                                    "After Midnight"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_queue": {
+                    "queue_titles_in_order": [
+                        "City Neon",
+                        "After Midnight"
+                    ]
+                },
+                "markor_files": [
+                    {
+                        "file_name": "radio_show_notes.txt",
+                        "must_contain_substrings": [
+                            "City Neon",
+                            "After Midnight"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_1 reduces operational data to a single target SMS containing a 2-song ordered queue, and Retro Music includes only those 2 target tracks. Noise is kept clearly distinct with only 2 irrelevant SMS messages and 2 unrelated library tracks, avoiding near-duplicate titles or trap-like partial matches."
+        }
+    ]
+}

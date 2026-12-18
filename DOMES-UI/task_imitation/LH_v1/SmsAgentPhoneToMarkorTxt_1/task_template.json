@@ -1,0 +1,102 @@
+{
+    "task_type": "SmsAgentPhoneToMarkorTxt",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "In Simple SMS Messenger, collect every inbox message whose body contains the phrase \"agent phone\" (case-insensitive). For each matching message, write one header line in this pattern: `<sender> | <send_time>` — `<sender>` is the inbox display name, `<send_time>` is in **fixed format**: English month abbreviation, day, year, 12-hour clock with AM/PM, e.g. `Oct 30, 2023, 4:00 PM` (no leading zero in hour). Use **UTC** time from each message's stored timestamp. On the next line(s), write the full message body. Separate message blocks with a blank line. Save all of this into Markor as agent_phone_sms.txt. In Files, save the same text to Downloads as agent_phone_log.txt.",
+            "init_data": {
+                "task_type": "SmsAgentPhoneToMarkorTxt",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "FleetDesk",
+                                "number": "+13668000211",
+                                "message": "agent phone inventory: unit C4 is ready for pickup.",
+                                "timestamp": 1698681600000
+                            },
+                            {
+                                "sender_name": "SupportOps",
+                                "number": "+13668000212",
+                                "message": "Please review the AGENT PHONE setup guide before your shift.",
+                                "timestamp": 1698720000000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Bakery",
+                                "number": "+15550003101",
+                                "message": "Your bread order will be ready at noon.",
+                                "timestamp": 1698800000000
+                            },
+                            {
+                                "sender_name": "Library",
+                                "number": "+15550003102",
+                                "message": "The novel you reserved is available for collection.",
+                                "timestamp": 1698790000000
+                            },
+                            {
+                                "sender_name": "Weather",
+                                "number": "+15550003103",
+                                "message": "Light rain is expected after sunset.",
+                                "timestamp": 1698780000000
+                            },
+                            {
+                                "sender_name": "GymClub",
+                                "number": "+15550003104",
+                                "message": "Tomorrow's yoga class begins at 8 AM.",
+                                "timestamp": 1698770000000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "file_name": "agent_phone_sms.txt",
+                                "must_contain_substrings": [
+                                    "FleetDesk | Oct 30, 2023, 4:00 PM",
+                                    "SupportOps | Oct 31, 2023, 2:40 AM"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "agent_phone_log.txt",
+                                "must_contain_substrings": [
+                                    "FleetDesk | Oct 30, 2023, 4:00 PM",
+                                    "SupportOps | Oct 31, 2023, 2:40 AM"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "agent_phone_sms.txt",
+                        "sms_header_items": [
+                            "FleetDesk | Oct 30, 2023, 4:00 PM",
+                            "SupportOps | Oct 31, 2023, 2:40 AM"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "path": "agent_phone_log.txt",
+                        "must_contain": [
+                            "FleetDesk | Oct 30, 2023, 4:00 PM",
+                            "SupportOps | Oct 31, 2023, 2:40 AM"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_3 uses the easy-band ceiling of two target SMS and four clearly distinct noise SMS. The distractors concern unrelated everyday topics and contain no close keyword variants or traps. Both target timestamps are converted to UTC headers in the expected output."
+        }
+    ]
+}

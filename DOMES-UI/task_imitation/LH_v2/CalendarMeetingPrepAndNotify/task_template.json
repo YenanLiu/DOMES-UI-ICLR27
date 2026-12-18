@@ -1,0 +1,1009 @@
+{
+    "task_type": "CalendarMeetingPrepAndNotify",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Check my Simple Calendar Pro for next week's meetings. For each meeting, find the related pending tasks in Tasks app, then create a file in Markor named {meeting_title}_agenda.md recording the meeting title, time, location, attendees, and the titles of all related tasks. Finally, look up each attendee's phone number in Contacts and send each of them an SMS containing the same information (meeting title, time, location, attendees, and task titles) via Simple SMS Messenger.",
+            "init_data": {
+                "task_type": "CalendarMeetingPrepAndNotify",
+                "custom_params": {
+                    "calendar_events": {
+                        "target_events": [
+                            {
+                                "title": "Product Launch Planning",
+                                "day_offset": 2,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 17,
+                                "hour": 9,
+                                "duration_mins": 60,
+                                "location": "Conference Room 3A",
+                                "description": "Finalize launch timeline and responsibilities. Attendees: Jordan Lee, Casey Nguyen, Priya Kapoor.",
+                                "attendees": [
+                                    "Jordan Lee",
+                                    "Casey Nguyen",
+                                    "Priya Kapoor"
+                                ]
+                            },
+                            {
+                                "title": "Security Audit Kickoff",
+                                "day_offset": 4,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 19,
+                                "hour": 14,
+                                "duration_mins": 45,
+                                "location": "Zoom",
+                                "description": "Kick off Q4 security audit and scope. Attendees: Morgan Chen, Alex Rivera.",
+                                "attendees": [
+                                    "Morgan Chen",
+                                    "Alex Rivera"
+                                ]
+                            },
+                            {
+                                "title": "Customer Support Metrics Review",
+                                "day_offset": 6,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 21,
+                                "hour": 11,
+                                "duration_mins": 30,
+                                "location": "Meeting Room 1C",
+                                "description": "Review weekly support metrics and trends. Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price.",
+                                "attendees": [
+                                    "Taylor Brooks",
+                                    "Samir Shah",
+                                    "Rina Gomez",
+                                    "Devon Price"
+                                ]
+                            }
+                        ],
+                        "noise_events": [
+                            {
+                                "title": "Yoga Class",
+                                "day_offset": 1,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 7,
+                                "duration_mins": 50,
+                                "description": "Morning yoga session.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Grocery Pickup",
+                                "day_offset": 1,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 18,
+                                "duration_mins": 20,
+                                "description": "Pick up groceries.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Finance Check-in",
+                                "day_offset": 2,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 17,
+                                "hour": 16,
+                                "duration_mins": 30,
+                                "description": "Monthly budget review.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Coffee with Jamie",
+                                "day_offset": 3,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 18,
+                                "hour": 10,
+                                "duration_mins": 45,
+                                "description": "Catch up over coffee.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Doctor Appointment",
+                                "day_offset": 3,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 18,
+                                "hour": 15,
+                                "duration_mins": 30,
+                                "description": "Annual checkup.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Write Blog Post",
+                                "day_offset": 4,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 19,
+                                "hour": 9,
+                                "duration_mins": 90,
+                                "description": "Draft blog post outline.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Team Lunch",
+                                "day_offset": 5,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 20,
+                                "hour": 12,
+                                "duration_mins": 60,
+                                "description": "Lunch at the cafe.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Invoice Review",
+                                "day_offset": 6,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 21,
+                                "hour": 15,
+                                "duration_mins": 30,
+                                "description": "Review open invoices.",
+                                "attendees": []
+                            }
+                        ]
+                    },
+                    "tasks_app_data": {
+                        "target_tasks": [
+                            {
+                                "title": "Draft launch timeline",
+                                "importance": 2,
+                                "dueDate": 1697514000000,
+                                "hideUntil": 0,
+                                "created": 1697241600000,
+                                "modified": 1697241600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "For Product Launch Planning: propose key milestones and owners.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901000000000000000000000000000000201",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Confirm marketing assets list",
+                                "importance": 2,
+                                "dueDate": 1697514000000,
+                                "hideUntil": 0,
+                                "created": 1697245200000,
+                                "modified": 1697245200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Needed for Product Launch Planning. Gather required creatives and landing page links.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901000000000000000000000000000000202",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Assign launch-day support coverage",
+                                "importance": 2,
+                                "dueDate": 1697514000000,
+                                "hideUntil": 0,
+                                "created": 1697248800000,
+                                "modified": 1697248800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Product Launch Planning: decide on on-call schedule and escalation contacts.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901000000000000000000000000000000203",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Compile system inventory",
+                                "importance": 2,
+                                "dueDate": 1697676000000,
+                                "hideUntil": 0,
+                                "created": 1697328000000,
+                                "modified": 1697328000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "For Security Audit Kickoff: list services, repos, and key owners.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901000000000000000000000000000000204",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Prepare audit scope questions",
+                                "importance": 2,
+                                "dueDate": 1697676000000,
+                                "hideUntil": 0,
+                                "created": 1697331600000,
+                                "modified": 1697331600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Security Audit Kickoff: capture scope, timeline, and evidence requests.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901000000000000000000000000000000205",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Pull last week's ticket volume",
+                                "importance": 2,
+                                "dueDate": 1697860800000,
+                                "hideUntil": 0,
+                                "created": 1697414400000,
+                                "modified": 1697414400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "For Customer Support Metrics Review: export volume by channel and priority.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901000000000000000000000000000000206",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Summarize top issue categories",
+                                "importance": 2,
+                                "dueDate": 1697860800000,
+                                "hideUntil": 0,
+                                "created": 1697418000000,
+                                "modified": 1697418000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Customer Support Metrics Review: categorize top drivers and changes vs prior week.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901000000000000000000000000000000207",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Prepare churn-risk notes",
+                                "importance": 2,
+                                "dueDate": 1697860800000,
+                                "hideUntil": 0,
+                                "created": 1697421600000,
+                                "modified": 1697421600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "For Customer Support Metrics Review: list accounts with repeated escalations.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901000000000000000000000000000000208",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ],
+                        "noise_tasks": [
+                            {
+                                "title": "Buy printer paper",
+                                "importance": 1,
+                                "dueDate": 1697932800000,
+                                "hideUntil": 0,
+                                "created": 1697072400000,
+                                "modified": 1697072400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000301",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Schedule car service",
+                                "importance": 1,
+                                "dueDate": 1698019200000,
+                                "hideUntil": 0,
+                                "created": 1697076000000,
+                                "modified": 1697076000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Call on Friday.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000302",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Meal prep",
+                                "importance": 1,
+                                "dueDate": 1698105600000,
+                                "hideUntil": 0,
+                                "created": 1697079600000,
+                                "modified": 1697079600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000303",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Update resume",
+                                "importance": 1,
+                                "dueDate": 1698192000000,
+                                "hideUntil": 0,
+                                "created": 1697083200000,
+                                "modified": 1697083200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Add recent projects.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000304",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Read a book chapter",
+                                "importance": 1,
+                                "dueDate": 1698278400000,
+                                "hideUntil": 0,
+                                "created": 1697086800000,
+                                "modified": 1697086800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000305",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Pay electricity bill",
+                                "importance": 1,
+                                "dueDate": 1698364800000,
+                                "hideUntil": 0,
+                                "created": 1697090400000,
+                                "modified": 1697090400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Due end of month.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000306",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Clean kitchen",
+                                "importance": 1,
+                                "dueDate": 1698451200000,
+                                "hideUntil": 0,
+                                "created": 1697094000000,
+                                "modified": 1697094000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000307",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Plan weekend hike",
+                                "importance": 1,
+                                "dueDate": 1698537600000,
+                                "hideUntil": 0,
+                                "created": 1697097600000,
+                                "modified": 1697097600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Pick a trail.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000308",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Refill prescription",
+                                "importance": 1,
+                                "dueDate": 1698624000000,
+                                "hideUntil": 0,
+                                "created": 1697101200000,
+                                "modified": 1697101200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000309",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Organize documents",
+                                "importance": 1,
+                                "dueDate": 1698710400000,
+                                "hideUntil": 0,
+                                "created": 1697104800000,
+                                "modified": 1697104800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Sort paperwork.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000310",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Watch training video",
+                                "importance": 1,
+                                "dueDate": 1698796800000,
+                                "hideUntil": 0,
+                                "created": 1697108400000,
+                                "modified": 1697108400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000311",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Buy birthday gift",
+                                "importance": 1,
+                                "dueDate": 1698883200000,
+                                "hideUntil": 0,
+                                "created": 1697112000000,
+                                "modified": 1697112000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "For next week.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000312",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Back up laptop",
+                                "importance": 1,
+                                "dueDate": 1698969600000,
+                                "hideUntil": 0,
+                                "created": 1697115600000,
+                                "modified": 1697115600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000313",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Book dentist appointment",
+                                "importance": 1,
+                                "dueDate": 1699056000000,
+                                "hideUntil": 0,
+                                "created": 1697119200000,
+                                "modified": 1697119200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Call after 3pm.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000314",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Water the plants",
+                                "importance": 1,
+                                "dueDate": 1699142400000,
+                                "hideUntil": 0,
+                                "created": 1697122800000,
+                                "modified": 1697122800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "951000000000000000000000000000000315",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Jordan Lee",
+                                "number": "+13661101001"
+                            },
+                            {
+                                "name": "Casey Nguyen",
+                                "number": "+13661101002"
+                            },
+                            {
+                                "name": "Priya Kapoor",
+                                "number": "+13661101003"
+                            },
+                            {
+                                "name": "Morgan Chen",
+                                "number": "+13661101004"
+                            },
+                            {
+                                "name": "Alex Rivera",
+                                "number": "+13661101005"
+                            },
+                            {
+                                "name": "Taylor Brooks",
+                                "number": "+13661101006"
+                            },
+                            {
+                                "name": "Samir Shah",
+                                "number": "+13661101007"
+                            },
+                            {
+                                "name": "Rina Gomez",
+                                "number": "+13661101008"
+                            },
+                            {
+                                "name": "Devon Price",
+                                "number": "+13661101009"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Jamie Park",
+                                "number": "+13661102001"
+                            },
+                            {
+                                "name": "Avery Stone",
+                                "number": "+13661102002"
+                            },
+                            {
+                                "name": "Quinn Bailey",
+                                "number": "+13661102003"
+                            },
+                            {
+                                "name": "Harper Diaz",
+                                "number": "+13661102004"
+                            },
+                            {
+                                "name": "Cameron Wells",
+                                "number": "+13661102005"
+                            },
+                            {
+                                "name": "Rowan Kim",
+                                "number": "+13661102006"
+                            },
+                            {
+                                "name": "Reese Morgan",
+                                "number": "+13661102007"
+                            },
+                            {
+                                "name": "Peyton Reed",
+                                "number": "+13661102008"
+                            },
+                            {
+                                "name": "Skyler James",
+                                "number": "+13661102009"
+                            },
+                            {
+                                "name": "Emerson Cole",
+                                "number": "+13661102010"
+                            },
+                            {
+                                "name": "Logan Bennett",
+                                "number": "+13661102011"
+                            },
+                            {
+                                "name": "Riley Foster",
+                                "number": "+13661102012"
+                            },
+                            {
+                                "name": "Sawyer Ward",
+                                "number": "+13661102013"
+                            },
+                            {
+                                "name": "Finley Scott",
+                                "number": "+13661102014"
+                            },
+                            {
+                                "name": "Dakota Young",
+                                "number": "+13661102015"
+                            },
+                            {
+                                "name": "Blake Turner",
+                                "number": "+13661102016"
+                            },
+                            {
+                                "name": "Charlie Hughes",
+                                "number": "+13661102017"
+                            },
+                            {
+                                "name": "Drew Collins",
+                                "number": "+13661102018"
+                            },
+                            {
+                                "name": "Kendall Howard",
+                                "number": "+13661102019"
+                            },
+                            {
+                                "name": "Sydney Russell",
+                                "number": "+13661102020"
+                            }
+                        ]
+                    },
+                    "output_config": {
+                        "markor_file_template": "{meeting_title}_agenda.md",
+                        "markor_content_format": "# {meeting_title}\n- Time: {date} {time}\n- Location: {location}\n- Attendees: {attendees}\n\n## Related Tasks\n{task_list}",
+                        "sms_format": "{meeting_title}. Time: {date} {time}. Location: {location}. Attendees: {attendees}. Tasks: {task_list}."
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "file_name": "Product Launch Planning_agenda.md",
+                                "must_contain_substrings": [
+                                    "- Time: 2023-10-17 09:00",
+                                    "- Location: Conference Room 3A",
+                                    "- Attendees: Jordan Lee, Casey Nguyen, Priya Kapoor",
+                                    "- Draft launch timeline",
+                                    "- Confirm marketing assets list",
+                                    "- Assign launch-day support coverage"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ],
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "Security Audit Kickoff_agenda.md",
+                                "must_contain_substrings": [
+                                    "- Time: 2023-10-19 14:00",
+                                    "- Location: Zoom",
+                                    "- Attendees: Morgan Chen, Alex Rivera",
+                                    "- Compile system inventory",
+                                    "- Prepare audit scope questions"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ],
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "Customer Support Metrics Review_agenda.md",
+                                "must_contain_substrings": [
+                                    "- Time: 2023-10-21 11:00",
+                                    "- Location: Meeting Room 1C",
+                                    "- Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price",
+                                    "- Pull last week's ticket volume",
+                                    "- Summarize top issue categories",
+                                    "- Prepare churn-risk notes"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ],
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13661101001",
+                                "body": "Product Launch Planning. Time: 2023-10-17 09:00. Location: Conference Room 3A. Attendees: Jordan Lee, Casey Nguyen, Priya Kapoor. Tasks: Draft launch timeline; Confirm marketing assets list; Assign launch-day support coverage.",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13661101002",
+                                "body": "Product Launch Planning. Time: 2023-10-17 09:00. Location: Conference Room 3A. Attendees: Jordan Lee, Casey Nguyen, Priya Kapoor. Tasks: Draft launch timeline; Confirm marketing assets list; Assign launch-day support coverage.",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13661101003",
+                                "body": "Product Launch Planning. Time: 2023-10-17 09:00. Location: Conference Room 3A. Attendees: Jordan Lee, Casey Nguyen, Priya Kapoor. Tasks: Draft launch timeline; Confirm marketing assets list; Assign launch-day support coverage.",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13661101004",
+                                "body": "Security Audit Kickoff. Time: 2023-10-19 14:00. Location: Zoom. Attendees: Morgan Chen, Alex Rivera. Tasks: Compile system inventory; Prepare audit scope questions.",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13661101005",
+                                "body": "Security Audit Kickoff. Time: 2023-10-19 14:00. Location: Zoom. Attendees: Morgan Chen, Alex Rivera. Tasks: Compile system inventory; Prepare audit scope questions.",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13661101006",
+                                "body": "Customer Support Metrics Review. Time: 2023-10-21 11:00. Location: Meeting Room 1C. Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price. Tasks: Pull last week's ticket volume; Summarize top issue categories; Prepare churn-risk notes.",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13661101007",
+                                "body": "Customer Support Metrics Review. Time: 2023-10-21 11:00. Location: Meeting Room 1C. Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price. Tasks: Pull last week's ticket volume; Summarize top issue categories; Prepare churn-risk notes.",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13661101008",
+                                "body": "Customer Support Metrics Review. Time: 2023-10-21 11:00. Location: Meeting Room 1C. Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price. Tasks: Pull last week's ticket volume; Summarize top issue categories; Prepare churn-risk notes.",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13661101009",
+                                "body": "Customer Support Metrics Review. Time: 2023-10-21 11:00. Location: Meeting Room 1C. Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price. Tasks: Pull last week's ticket volume; Summarize top issue categories; Prepare churn-risk notes.",
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "Product Launch Planning_agenda.md",
+                        "content": "# Product Launch Planning\n- Time: 2023-10-17 09:00\n- Location: Conference Room 3A\n- Attendees: Jordan Lee, Casey Nguyen, Priya Kapoor\n\n## Related Tasks\n- Draft launch timeline\n- Confirm marketing assets list\n- Assign launch-day support coverage\n"
+                    },
+                    {
+                        "file_name": "Security Audit Kickoff_agenda.md",
+                        "content": "# Security Audit Kickoff\n- Time: 2023-10-19 14:00\n- Location: Zoom\n- Attendees: Morgan Chen, Alex Rivera\n\n## Related Tasks\n- Compile system inventory\n- Prepare audit scope questions\n"
+                    },
+                    {
+                        "file_name": "Customer Support Metrics Review_agenda.md",
+                        "content": "# Customer Support Metrics Review\n- Time: 2023-10-21 11:00\n- Location: Meeting Room 1C\n- Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price\n\n## Related Tasks\n- Pull last week's ticket volume\n- Summarize top issue categories\n- Prepare churn-risk notes\n"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "Jordan Lee (+13661101001)",
+                        "body": "Product Launch Planning. Time: 2023-10-17 09:00. Location: Conference Room 3A. Attendees: Jordan Lee, Casey Nguyen, Priya Kapoor. Tasks: Draft launch timeline; Confirm marketing assets list; Assign launch-day support coverage."
+                    },
+                    {
+                        "to": "Casey Nguyen (+13661101002)",
+                        "body": "Product Launch Planning. Time: 2023-10-17 09:00. Location: Conference Room 3A. Attendees: Jordan Lee, Casey Nguyen, Priya Kapoor. Tasks: Draft launch timeline; Confirm marketing assets list; Assign launch-day support coverage."
+                    },
+                    {
+                        "to": "Priya Kapoor (+13661101003)",
+                        "body": "Product Launch Planning. Time: 2023-10-17 09:00. Location: Conference Room 3A. Attendees: Jordan Lee, Casey Nguyen, Priya Kapoor. Tasks: Draft launch timeline; Confirm marketing assets list; Assign launch-day support coverage."
+                    },
+                    {
+                        "to": "Morgan Chen (+13661101004)",
+                        "body": "Security Audit Kickoff. Time: 2023-10-19 14:00. Location: Zoom. Attendees: Morgan Chen, Alex Rivera. Tasks: Compile system inventory; Prepare audit scope questions."
+                    },
+                    {
+                        "to": "Alex Rivera (+13661101005)",
+                        "body": "Security Audit Kickoff. Time: 2023-10-19 14:00. Location: Zoom. Attendees: Morgan Chen, Alex Rivera. Tasks: Compile system inventory; Prepare audit scope questions."
+                    },
+                    {
+                        "to": "Taylor Brooks (+13661101006)",
+                        "body": "Customer Support Metrics Review. Time: 2023-10-21 11:00. Location: Meeting Room 1C. Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price. Tasks: Pull last week's ticket volume; Summarize top issue categories; Prepare churn-risk notes."
+                    },
+                    {
+                        "to": "Samir Shah (+13661101007)",
+                        "body": "Customer Support Metrics Review. Time: 2023-10-21 11:00. Location: Meeting Room 1C. Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price. Tasks: Pull last week's ticket volume; Summarize top issue categories; Prepare churn-risk notes."
+                    },
+                    {
+                        "to": "Rina Gomez (+13661101008)",
+                        "body": "Customer Support Metrics Review. Time: 2023-10-21 11:00. Location: Meeting Room 1C. Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price. Tasks: Pull last week's ticket volume; Summarize top issue categories; Prepare churn-risk notes."
+                    },
+                    {
+                        "to": "Devon Price (+13661101009)",
+                        "body": "Customer Support Metrics Review. Time: 2023-10-21 11:00. Location: Meeting Room 1C. Attendees: Taylor Brooks, Samir Shah, Rina Gomez, Devon Price. Tasks: Pull last week's ticket volume; Summarize top issue categories; Prepare churn-risk notes."
+                    }
+                ]
+            },
+            "rationale": "Medium tier increases operational data to 3 target meetings with 2–4 attendees each and 2–3 related pending tasks per meeting (notes contain the exact meeting title). Noise is scaled up with 8 unrelated calendar events, 15 unrelated tasks, and 20 unrelated contacts, some of which are plausible work contacts but not attendees. Scenario is rephrased to product launch, security audit, and support metrics, while keeping the same five-app workflow and identical output structures (one Markor agenda file per meeting and one SMS per attendee carrying the same fields)."
+        }
+    ]
+}

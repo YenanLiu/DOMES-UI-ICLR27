@@ -1,0 +1,204 @@
+{
+    "task_type": "CallLogTopContactsFavorite",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Using the Phone app's call history for roughly the last seven days and your Contacts list, star (mark as favorite) exactly the three contacts who have the highest total call count with you in that window. If two numbers tie for third place, prefer the contact whose display name comes first alphabetically (A–Z) among the tied set. ",
+            "cn_task_goal": "根据「电话」应用中最近七天的通话记录以及「通讯录」，将与你通话总次数最高的三名联系人标为收藏（星标）。若多人并列第三，则在并列者中按显示姓名的字母顺序（A–Z）决定最终应标星的那一位，使恰好三人被标星。",
+            "init_data": {
+                "task_type": "CallLogTopContactsFavorite",
+                "custom_params": {
+                    "call_log": {
+                        "call_specs": [
+                            {
+                                "number": "+13663001001",
+                                "call_count": 11,
+                                "duration_sec": 44,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001002",
+                                "call_count": 10,
+                                "duration_sec": 36,
+                                "type": 1
+                            },
+                            {
+                                "number": "+13663001003",
+                                "call_count": 9,
+                                "duration_sec": 51,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001004",
+                                "call_count": 5,
+                                "duration_sec": 19,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001005",
+                                "call_count": 5,
+                                "duration_sec": 22,
+                                "type": 3
+                            },
+                            {
+                                "number": "+13663001006",
+                                "call_count": 4,
+                                "duration_sec": 31,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001007",
+                                "call_count": 3,
+                                "duration_sec": 16,
+                                "type": 1
+                            },
+                            {
+                                "number": "+13663001008",
+                                "call_count": 2,
+                                "duration_sec": 28,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001009",
+                                "call_count": 1,
+                                "duration_sec": 14,
+                                "type": 3
+                            },
+                            {
+                                "number": "+13663001010",
+                                "call_count": 7,
+                                "duration_sec": 34,
+                                "type": 2,
+                                "days_back_min": 8,
+                                "days_back_max": 30
+                            },
+                            {
+                                "number": "+13663001011",
+                                "call_count": 6,
+                                "duration_sec": 29,
+                                "type": 2,
+                                "days_back_min": 9,
+                                "days_back_max": 25
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Hannah Brooks",
+                                "number": "+13663001001"
+                            },
+                            {
+                                "name": "Ivan Petrov",
+                                "number": "+13663001002"
+                            },
+                            {
+                                "name": "Jade Nguyen",
+                                "number": "+13663001003"
+                            },
+                            {
+                                "name": "Kyle Mason",
+                                "number": "+13663001004"
+                            },
+                            {
+                                "name": "Lena Ortiz",
+                                "number": "+13663001005"
+                            },
+                            {
+                                "name": "Marco Silva",
+                                "number": "+13663001006"
+                            },
+                            {
+                                "name": "Nina Patel",
+                                "number": "+13663001007"
+                            },
+                            {
+                                "name": "Owen Price",
+                                "number": "+13663001008"
+                            },
+                            {
+                                "name": "Priya Kapoor",
+                                "number": "+13663001009"
+                            },
+                            {
+                                "name": "Quinn Howard",
+                                "number": "+13663001010"
+                            },
+                            {
+                                "name": "Rita Schaefer",
+                                "number": "+13663001011"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Aaron Blake",
+                                "number": "+13663001901"
+                            },
+                            {
+                                "name": "Bella Chen",
+                                "number": "+13663001902"
+                            },
+                            {
+                                "name": "Carter Young",
+                                "number": "+13663001903"
+                            },
+                            {
+                                "name": "Daphne King",
+                                "number": "+13663001904"
+                            },
+                            {
+                                "name": "Ethan Ross",
+                                "number": "+13663001905"
+                            },
+                            {
+                                "name": "Farah Ali",
+                                "number": "+13663001906"
+                            },
+                            {
+                                "name": "Gavin Scott",
+                                "number": "+13663001907"
+                            },
+                            {
+                                "name": "Helena Park",
+                                "number": "+13663001908"
+                            },
+                            {
+                                "name": "Isaac Turner",
+                                "number": "+13663001909"
+                            },
+                            {
+                                "name": "Julia Martin",
+                                "number": "+13663001910"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "contacts_state",
+                                "app": "contacts",
+                                "starred_display_names_must_include": [
+                                    "Hannah Brooks",
+                                    "Ivan Petrov",
+                                    "Jade Nguyen"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "starred_must_include": [
+                        "Hannah Brooks",
+                        "Ivan Petrov",
+                        "Jade Nguyen"
+                    ]
+                }
+            },
+            "rationale": "Medium variant: in-window operational data has clear top-3 call counts (11, 10, 9) plus several mid/low in-window distractors (5,5,4,3,2,1). Added two out-of-window high-frequency distractors (7 and 6 calls) that could mislead all-time ranking if not filtered to the last 7 days. Included 10 noise contacts in Contacts with distinct numbers/names to increase selection noise while keeping the same workflow and output (star exactly three contacts)."
+        }
+    ]
+}

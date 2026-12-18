@@ -1,0 +1,307 @@
+{
+    "task_type": "CalendarMeetingPrepAndNotify",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Check my Simple Calendar Pro for next week's meetings. For each meeting, find the related pending tasks in Tasks app, then create a file in Markor named {meeting_title}_agenda.md recording the meeting title, time, location, attendees, and the titles of all related tasks. Finally, look up each attendee's phone number in Contacts and send each of them an SMS containing the same information (meeting title, time, location, attendees, and task titles) via Simple SMS Messenger.",
+            "init_data": {
+                "task_type": "CalendarMeetingPrepAndNotify",
+                "custom_params": {
+                    "calendar_events": {
+                        "target_events": [
+                            {
+                                "title": "Community Garden Briefing",
+                                "day_offset": 3,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 18,
+                                "hour": 14,
+                                "duration_mins": 60,
+                                "location": "Greenhouse Meeting Room",
+                                "description": "Review the community garden schedule and volunteer assignments. Attendees: Maya Ortiz, Noah Bennett.",
+                                "attendees": [
+                                    "Maya Ortiz",
+                                    "Noah Bennett"
+                                ]
+                            }
+                        ],
+                        "noise_events": [
+                            {
+                                "title": "Morning Swim",
+                                "day_offset": 1,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 7,
+                                "duration_mins": 45,
+                                "description": "Swim laps at the recreation center.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Pharmacy Pickup",
+                                "day_offset": 2,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 17,
+                                "hour": 17,
+                                "duration_mins": 20,
+                                "description": "Collect the prepared prescription.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Laundry Evening",
+                                "day_offset": 4,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 19,
+                                "hour": 18,
+                                "duration_mins": 60,
+                                "description": "Wash and fold weekly laundry.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Park Walk",
+                                "day_offset": 5,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 20,
+                                "hour": 8,
+                                "duration_mins": 40,
+                                "description": "Walk the lakeside trail.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Grocery Run",
+                                "day_offset": 6,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 21,
+                                "hour": 10,
+                                "duration_mins": 45,
+                                "description": "Buy produce and household supplies.",
+                                "attendees": []
+                            }
+                        ]
+                    },
+                    "tasks_app_data": {
+                        "target_tasks": [],
+                        "noise_tasks": [
+                            {
+                                "title": "Replace hallway batteries",
+                                "importance": 1,
+                                "dueDate": 1697846400000,
+                                "hideUntil": 0,
+                                "created": 1697025600000,
+                                "modified": 1697025600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Use two AA batteries.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "953000000000000000000000000000000501",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Return hiking boots",
+                                "importance": 1,
+                                "dueDate": 1697932800000,
+                                "hideUntil": 0,
+                                "created": 1697112000000,
+                                "modified": 1697112000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Bring the store receipt.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "953000000000000000000000000000000502",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Clean refrigerator shelves",
+                                "importance": 1,
+                                "dueDate": 1698019200000,
+                                "hideUntil": 0,
+                                "created": 1697198400000,
+                                "modified": 1697198400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "953000000000000000000000000000000503",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Renew magazine subscription",
+                                "importance": 1,
+                                "dueDate": 1698105600000,
+                                "hideUntil": 0,
+                                "created": 1697284800000,
+                                "modified": 1697284800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Use the renewal notice code.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "953000000000000000000000000000000504",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Donate old blankets",
+                                "importance": 1,
+                                "dueDate": 1698192000000,
+                                "hideUntil": 0,
+                                "created": 1697371200000,
+                                "modified": 1697371200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Drop them at the neighborhood shelter.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "953000000000000000000000000000000505",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Maya Ortiz",
+                                "number": "+13663300131"
+                            },
+                            {
+                                "name": "Noah Bennett",
+                                "number": "+13663300132"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Chloe Ramsey",
+                                "number": "+13663300241"
+                            },
+                            {
+                                "name": "Ethan Wallace",
+                                "number": "+13663300242"
+                            },
+                            {
+                                "name": "Leila Hassan",
+                                "number": "+13663300243"
+                            },
+                            {
+                                "name": "Marcus Reed",
+                                "number": "+13663300244"
+                            },
+                            {
+                                "name": "Tessa Nguyen",
+                                "number": "+13663300245"
+                            }
+                        ]
+                    },
+                    "output_config": {
+                        "markor_file_template": "{meeting_title}_agenda.md",
+                        "markor_content_format": "# {meeting_title}\n- Time: {date} {time}\n- Location: {location}\n- Attendees: {attendees}\n\n## Related Tasks\n{task_list}",
+                        "sms_format": "{meeting_title}. Time: {date} {time}. Location: {location}. Attendees: {attendees}. Tasks: {task_list}."
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "file_name": "Community Garden Briefing_agenda.md",
+                                "must_contain_substrings": [
+                                    "- Time: 2023-10-18 14:00",
+                                    "- Location: Greenhouse Meeting Room",
+                                    "- Attendees: Maya Ortiz, Noah Bennett"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ],
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13663300131",
+                                "body": "Community Garden Briefing. Time: 2023-10-18 14:00. Location: Greenhouse Meeting Room. Attendees: Maya Ortiz, Noah Bennett. Tasks: .",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13663300132",
+                                "body": "Community Garden Briefing. Time: 2023-10-18 14:00. Location: Greenhouse Meeting Room. Attendees: Maya Ortiz, Noah Bennett. Tasks: .",
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "Community Garden Briefing_agenda.md",
+                        "content": "# Community Garden Briefing\n- Time: 2023-10-18 14:00\n- Location: Greenhouse Meeting Room\n- Attendees: Maya Ortiz, Noah Bennett\n\n## Related Tasks\n"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "Maya Ortiz (+13663300131)",
+                        "body": "Community Garden Briefing. Time: 2023-10-18 14:00. Location: Greenhouse Meeting Room. Attendees: Maya Ortiz, Noah Bennett. Tasks: ."
+                    },
+                    {
+                        "to": "Noah Bennett (+13663300132)",
+                        "body": "Community Garden Briefing. Time: 2023-10-18 14:00. Location: Greenhouse Meeting Room. Attendees: Maya Ortiz, Noah Bennett. Tasks: ."
+                    }
+                ]
+            },
+            "rationale": "This easy variant has target_n=3: one target meeting and two attendee contacts, producing exactly one agenda file and two SMS messages. No pending task mentions the meeting, so the related-task section is empty. The noise_n=15 distractors comprise five unrelated calendar events, five unrelated tasks, and five unrelated contacts while preserving the same five-app workflow."
+        }
+    ]
+}

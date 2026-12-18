@@ -1,0 +1,225 @@
+{
+    "task_type": "RetroLightMusicPartyMarkorSms",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "In **Retro Music**, use **only playlists whose name contains \"light\"** (case-insensitive). In those playlists, put **only tracks strictly under 3:00 min** into your list. **Sort** rows by **playlist name A→Z**, then **original order inside each playlist**. Create **Markor** file **light_music.csv** with **no header**; column 1 = index from **1**, column 2 = duration as **m:ss**, column 3 = song title (must match the library). Send **all qualifying song titles** by SMS to **every contact in Contacts whose label is `player night`**. Ignore playlists that do **not** contain \"light\" in their name.",
+            "init_data": {
+                "task_type": "RetroLightMusicPartyMarkorSms",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Amber Window.mp3",
+                                "title": "Amber Window",
+                                "duration_ms": 142000
+                            },
+                            {
+                                "filename": "Quiet Lantern.mp3",
+                                "title": "Quiet Lantern",
+                                "duration_ms": 195000
+                            },
+                            {
+                                "filename": "Evening Breeze.mp3",
+                                "title": "Evening Breeze",
+                                "duration_ms": 168000
+                            },
+                            {
+                                "filename": "River Reflection.mp3",
+                                "title": "River Reflection",
+                                "duration_ms": 214000
+                            },
+                            {
+                                "filename": "Morning Strings.mp3",
+                                "title": "Morning Strings",
+                                "duration_ms": 186000
+                            },
+                            {
+                                "filename": "Paper Moon.mp3",
+                                "title": "Paper Moon",
+                                "duration_ms": 155000
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Stadium Drums.mp3",
+                                "title": "Stadium Drums",
+                                "duration_ms": 124000
+                            },
+                            {
+                                "filename": "Mountain Podcast.mp3",
+                                "title": "Mountain Podcast",
+                                "duration_ms": 420000
+                            }
+                        ]
+                    },
+                    "retro_playlists": [
+                        {
+                            "playlist_id": 201,
+                            "playlist_name": "Light Acoustic Mornings",
+                            "songs": [
+                                {
+                                    "filename": "Morning Strings.mp3",
+                                    "title": "Morning Strings",
+                                    "duration_ms": 186000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Paper Moon.mp3",
+                                    "title": "Paper Moon",
+                                    "duration_ms": 155000,
+                                    "track_number": 2
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 202,
+                            "playlist_name": "Evening Light Piano",
+                            "songs": [
+                                {
+                                    "filename": "Amber Window.mp3",
+                                    "title": "Amber Window",
+                                    "duration_ms": 142000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Quiet Lantern.mp3",
+                                    "title": "Quiet Lantern",
+                                    "duration_ms": 195000,
+                                    "track_number": 2
+                                },
+                                {
+                                    "filename": "Evening Breeze.mp3",
+                                    "title": "Evening Breeze",
+                                    "duration_ms": 168000,
+                                    "track_number": 3
+                                },
+                                {
+                                    "filename": "River Reflection.mp3",
+                                    "title": "River Reflection",
+                                    "duration_ms": 214000,
+                                    "track_number": 4
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 203,
+                            "playlist_name": "Arena Workout",
+                            "songs": [
+                                {
+                                    "filename": "Stadium Drums.mp3",
+                                    "title": "Stadium Drums",
+                                    "duration_ms": 124000,
+                                    "track_number": 1
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 204,
+                            "playlist_name": "Spoken Travel Stories",
+                            "songs": [
+                                {
+                                    "filename": "Mountain Podcast.mp3",
+                                    "title": "Mountain Podcast",
+                                    "duration_ms": 420000,
+                                    "track_number": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Avery Chen",
+                                "number": "+8613954101001",
+                                "note": "player night"
+                            },
+                            {
+                                "name": "Jordan Xu",
+                                "number": "+8613954101002",
+                                "note": "player night"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Taylor Guo",
+                                "number": "+8613954101003",
+                                "note": "weekend hiking"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "light_music.csv",
+                                "must_contain_substrings": [
+                                    "Amber Window",
+                                    "Evening Breeze",
+                                    "Paper Moon"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_file_rows": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+8613954101001",
+                                "body_contains_all": [
+                                    "Amber Window",
+                                    "Evening Breeze",
+                                    "Paper Moon"
+                                ],
+                                "ignore_symbols_in_body_match": true,
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+8613954101002",
+                                "body_contains_all": [
+                                    "Amber Window",
+                                    "Evening Breeze",
+                                    "Paper Moon"
+                                ],
+                                "ignore_symbols_in_body_match": true,
+                                "jaccard_count_each_body_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "light_music.csv",
+                        "content": "1,2:22,Amber Window\n2,2:48,Evening Breeze\n3,2:35,Paper Moon"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+8613954101001",
+                        "body_must_contain": [
+                            "Amber Window",
+                            "Evening Breeze",
+                            "Paper Moon"
+                        ]
+                    },
+                    {
+                        "to": "+8613954101002",
+                        "body_must_contain": [
+                            "Amber Window",
+                            "Evening Breeze",
+                            "Paper Moon"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_3 uses two target playlists, three qualifying tracks, and two target contacts, remaining within the easy ceiling. Three over-limit tracks inside target playlists test duration filtering. Two clearly unrelated playlists and one differently labeled contact provide distinct noise without near-duplicate traps. CSV rows follow playlist-name order and then each playlist's original track order."
+        }
+    ]
+}

@@ -1,0 +1,92 @@
+{
+    "task_type": "GalleryVlcArtistPlaylistsFromImages",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "In Simple Gallery Pro (DCIM), open every photo whose filename starts with the prefix 'artist_'. Each image shows an artist name and the list of video filenames belonging to that artist. For each artist, create a VLC playlist named after the artist containing exactly those video files in the listed order. Then create one Markor markdown file per artist, named `artist_playlist_<artist_slug>.md` (lowercase slug of the artist name, spaces replaced with underscores), listing each video filename on its own line.",
+            "init_data": {
+                "task_type": "GalleryVlcArtistPlaylistsFromImages",
+                "custom_params": {
+                    "gallery_images": {
+                        "target_images": [
+                            {
+                                "file_name": "artist_014.jpg",
+                                "label_on_image": "Artist: Nina Lopez\n1. artist_nina_01.mp4\n2. artist_nina_02.mp4",
+                                "font_size": 20
+                            }
+                        ],
+                        "noise_images": [
+                            {
+                                "file_name": "groceries_list.jpg",
+                                "label_on_image": "Buy: milk, bread, apples"
+                            }
+                        ]
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "artist_nina_01.mp4"
+                            },
+                            {
+                                "filename": "artist_nina_02.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "noise_trailer_01.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "artist_playlist_nina_lopez.md",
+                                "must_contain_substrings": [
+                                    "artist_nina_01.mp4",
+                                    "artist_nina_02.mp4"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Nina Lopez",
+                                "song_titles_in_order": [
+                                    "artist_nina_01.mp4",
+                                    "artist_nina_02.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "artist_playlist_nina_lopez.md",
+                        "must_contain": [
+                            "artist_nina_01.mp4",
+                            "artist_nina_02.mp4"
+                        ]
+                    }
+                ],
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Nina Lopez",
+                        "items_in_order": [
+                            "artist_nina_01.mp4",
+                            "artist_nina_02.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_1 variant scaled down within the easy band: 1 target artist (single artist_ image) with 2 required videos in a clear numbered order. Minimal, clearly distinct noise: 1 non-artist gallery image and 1 unrelated VLC noise track, avoiding near-duplicate filenames or trap items."
+        }
+    ]
+}

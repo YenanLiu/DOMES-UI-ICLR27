@@ -1,0 +1,5 @@
+DataScope Online Benchmark
+
+The adapted portions of the device setup and scoring utilities in server/
+and tests/test_scoring.py retain the following attribution under Apache 2.0.
+Copyright 2025 The android_world Authors.

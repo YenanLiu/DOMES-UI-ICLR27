@@ -1,0 +1,87 @@
+{
+    "task_type": "FilesWorkEventsToCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "In **Files**, look in Downloads for text files whose name contains **\"work\"** (case-insensitive). Each non-comment line follows the format `EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION`; create one **Simple Calendar Pro** event per line using that title, start time, and location. Also read **Simple SMS Messenger** — messages from the last two days from family members ask you to handle personal items; add those to the calendar too (extract event name, time, and location from the message). **Prefix all calendar titles**: work items → `[Work]`, personal/family items → `[Life]`. Ignore files not matching the name pattern, noise files, and non-actionable messages.",
+            "init_data": {
+                "task_type": "FilesWorkEventsToCalendar",
+                "custom_params": {
+                    "download_files": {
+                        "target_files": [
+                            {
+                                "relative_or_abs": "WORK_vendor_review.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nVendor contract review|2023-10-23|13:00|45|Conference Room B\n"
+                            }
+                        ],
+                        "noise_files": [
+                            {
+                                "relative_or_abs": "garden_notes.txt",
+                                "content": "Garden notes:\nWater the herbs twice weekly.\nMove the fern away from direct sunlight.\n"
+                            },
+                            {
+                                "relative_or_abs": "travel_checklist.txt",
+                                "content": "Travel checklist:\n- passport\n- charger\n- headphones\n"
+                            },
+                            {
+                                "relative_or_abs": "downloads_readme.txt",
+                                "content": "Downloads folder information.\nCalendar schedules are stored in files with 'work' in the filename.\n"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Carrier Support",
+                                "number": "+15550101001",
+                                "message": "Your monthly account statement is now available. No action is required.",
+                                "timestamp": 1698019200000
+                            },
+                            {
+                                "sender_name": "Nora Blake",
+                                "number": "+15550101002",
+                                "message": "Thanks for sharing those photos yesterday! They turned out great.",
+                                "timestamp": 1698062400000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "calendar_state",
+                                "events_required": [
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Vendor contract review"
+                                        ],
+                                        "start_ts_exact": 1698066000,
+                                        "location_contains": "Conference Room B"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "calendar_events": {
+                    "events_required": [
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Vendor contract review"
+                            ],
+                            "start_ts_exact": 1698066000,
+                            "location_contains": "Conference Room B"
+                        }
+                    ]
+                }
+            },
+            "rationale": "Seeds target_n=1 as one actionable work-file record containing one event line. Seeds noise_n=5 as three unrelated download files and two non-actionable SMS records. The workflow, parsing format, calendar output, and required title prefixes remain unchanged."
+        }
+    ]
+}

@@ -1,0 +1,176 @@
+{
+    "task_type": "SmsDavidClientsToContacts",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In Simple SMS Messenger, open the thread from David at +13662000001. Only treat a line (or block) as a sales lead if it includes all three: client company, contact display name, and phone number (layout may vary; skip anything missing one of these fields). For each complete lead, add the contact using David’s name and number. If Contacts already has an entry with that phone number, do not add a duplicate.",
+            "cn_task_goal": "在 Simple SMS Messenger 中，打开号码为 +13662000001 的 David 发来的消息。只根据**同时写全**「客户公司、联系人显示姓名、电话号码」的线索行（或线索块）操作；缺任一要素的句子不必记入通讯录。每条合格线索在「通讯录」中对应一名联系人，姓名与号码与短信一致。若该号码（或该联系人）**已在通讯录中存在，则不要重复添加**。",
+            "init_data": {
+                "task_type": "SmsDavidClientsToContacts",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "New leads (save full entries only):\n1) Company: Redwood Analytics | Contact: Megan Holt | Phone: +13665000111\n2) Company: Brightlane Foods | Contact: Tomas Ibarra | Phone: +13665000112",
+                                "timestamp": 1678838400000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Batch two:\nClient: Silver Pine Realty — Laila Morgan — +13665000113\nClient: Emberline Health — Jonah Patel — +13665000114",
+                                "timestamp": 1678752000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Third batch (mixed format):\n• Co: Harborlight Motors | Person: Keiko Tanaka | Tel +13665000115\n• Co: Atlas Paper Co. | Person: Marco Velez | Tel +13665000116\n• Co: Vantage Aeronautics | Person: Rowan Beck | Tel +13665000117",
+                                "timestamp": 1678680000000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Coffee later? No rush on these.",
+                                "timestamp": 1678900000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "WIP — Company: Redwood Analytics | Contact: Megan Holt | Phone: TBD (waiting on their number)",
+                                "timestamp": 1678885000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "FYI Brightlane Foods may push the kickoff—this is not a new contact.",
+                                "timestamp": 1678872000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Client: Silver Pine Realty — Laila Morgan — (missing phone, will send later)",
+                                "timestamp": 1678870000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Phone only: +13665000999 (no name/company yet)",
+                                "timestamp": 1678869000000
+                            },
+                            {
+                                "sender_name": "Nora",
+                                "number": "+15551110021",
+                                "message": "Can you review the draft by EOD?",
+                                "timestamp": 1678890000000
+                            },
+                            {
+                                "sender_name": "David Chen",
+                                "number": "+15551110005",
+                                "message": "Ping me about the weekend hike.",
+                                "timestamp": 1678800000000
+                            },
+                            {
+                                "sender_name": "Support",
+                                "number": "+18005550123",
+                                "message": "Your ticket #18422 has been updated.",
+                                "timestamp": 1678799000000
+                            },
+                            {
+                                "sender_name": "Megan Holt",
+                                "number": "+13665000111",
+                                "message": "Thanks—got it!",
+                                "timestamp": 1678798000000
+                            },
+                            {
+                                "sender_name": "Delivery",
+                                "number": "+18885550111",
+                                "message": "Package arriving tomorrow between 2-4pm.",
+                                "timestamp": 1678797000000
+                            },
+                            {
+                                "sender_name": "Bank Alerts",
+                                "number": "+19995550001",
+                                "message": "Alert: A charge of $12.49 was posted.",
+                                "timestamp": 1678796000000
+                            },
+                            {
+                                "sender_name": "Kai",
+                                "number": "+15551110044",
+                                "message": "See you at practice.",
+                                "timestamp": 1678795000000
+                            }
+                        ],
+                        "provider_threads": true
+                    },
+                    "contacts_data": {
+                        "noise_contacts": [
+                            {
+                                "name": "Quinn Harper",
+                                "number": "+13665000991"
+                            },
+                            {
+                                "name": "Sienna Brooks",
+                                "number": "+13665000992"
+                            },
+                            {
+                                "name": "Marco Velez (Old)",
+                                "number": "+13665000993"
+                            },
+                            {
+                                "name": "Brightlane Catering",
+                                "number": "+13665000994"
+                            },
+                            {
+                                "name": "Jonah P.",
+                                "number": "+13665000995"
+                            },
+                            {
+                                "name": "Keiko T.",
+                                "number": "+13665000996"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "present": [
+                        {
+                            "name": "Megan Holt",
+                            "number": "+13665000111"
+                        },
+                        {
+                            "name": "Tomas Ibarra",
+                            "number": "+13665000112"
+                        },
+                        {
+                            "name": "Laila Morgan",
+                            "number": "+13665000113"
+                        },
+                        {
+                            "name": "Jonah Patel",
+                            "number": "+13665000114"
+                        },
+                        {
+                            "name": "Keiko Tanaka",
+                            "number": "+13665000115"
+                        },
+                        {
+                            "name": "Marco Velez",
+                            "number": "+13665000116"
+                        },
+                        {
+                            "name": "Rowan Beck",
+                            "number": "+13665000117"
+                        }
+                    ]
+                }
+            },
+            "rationale": "Medium variant: 3 David lead messages with 7 complete leads total (2 + 2 + 3) across mixed layouts. Noise includes 12 SMS (some from David with partial/trap lead-like lines missing a required field; plus other senders), and 6 pre-seeded Contacts entries that are similar but use different numbers so they should not be deduplicated against the targets."
+        }
+    ]
+}

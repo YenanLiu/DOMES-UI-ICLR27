@@ -1,0 +1,6 @@
+Pillow
+numpy>=1.26,<3
+requests>=2.31
+openai>=1,<4
+backoff
+google-api-core

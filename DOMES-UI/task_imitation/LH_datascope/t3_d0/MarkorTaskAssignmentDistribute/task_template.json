@@ -1,0 +1,138 @@
+{
+    "task_type": "MarkorTaskAssignmentDistribute",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Open the task assignment table in Markor file assignments.md. For each person listed, look up their phone number in Contacts and send them their assigned tasks via Simple SMS Messenger. Also add each task to the Tasks app with the assignee's name noted in the task notes and the correct due date.",
+            "init_data": {
+                "task_type": "MarkorTaskAssignmentDistribute",
+                "custom_params": {
+                    "markor_file": {
+                        "file_name": "assignments.md",
+                        "content": "# Task Assignments - Week of 2023-03-16\n\n| Assignee | Task | Deadline | Priority |\n|----------|------|----------|----------|\n| Maya Patel | Draft the sprint retrospective summary | 2023-03-20 | Medium |\n| Ethan Brooks | Verify the release candidate build on staging | 2023-03-19 | High |\n| Nora Kim | Update the customer support escalation guide | 2023-03-22 | Low |\n"
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Maya Patel",
+                                "number": "+13661200101"
+                            },
+                            {
+                                "name": "Ethan Brooks",
+                                "number": "+13661200102"
+                            },
+                            {
+                                "name": "Nora Kim",
+                                "number": "+13661200103"
+                            }
+                        ],
+                        "noise_contacts": []
+                    },
+                    "existing_tasks_in_app": {
+                        "database": []
+                    },
+                    "task_idx": 0,
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661200101",
+                                "body_contains_all": [
+                                    "Draft the sprint retrospective summary",
+                                    "2023-03-20"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661200102",
+                                "body_contains_all": [
+                                    "Verify the release candidate build on staging",
+                                    "2023-03-19"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661200103",
+                                "body_contains_all": [
+                                    "Update the customer support escalation guide",
+                                    "2023-03-22"
+                                ]
+                            },
+                            {
+                                "kind": "tasks_state",
+                                "app": "tasks",
+                                "new_tasks_spec": [
+                                    {
+                                        "title_substring": "Draft the sprint retrospective summary",
+                                        "notes_must_contain": "Assigned to: Maya Patel",
+                                        "dueDate_exact": 1679270400000
+                                    },
+                                    {
+                                        "title_substring": "Verify the release candidate build on staging",
+                                        "notes_must_contain": "Assigned to: Ethan Brooks",
+                                        "dueDate_exact": 1679184000000
+                                    },
+                                    {
+                                        "title_substring": "Update the customer support escalation guide",
+                                        "notes_must_contain": "Assigned to: Nora Kim",
+                                        "dueDate_exact": 1679443200000
+                                    }
+                                ],
+                                "preserved_task_title_substrings": []
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "Maya Patel (+13661200101)",
+                        "body_contains_all": [
+                            "Draft the sprint retrospective summary",
+                            "2023-03-20"
+                        ]
+                    },
+                    {
+                        "to": "Ethan Brooks (+13661200102)",
+                        "body_contains_all": [
+                            "Verify the release candidate build on staging",
+                            "2023-03-19"
+                        ]
+                    },
+                    {
+                        "to": "Nora Kim (+13661200103)",
+                        "body_contains_all": [
+                            "Update the customer support escalation guide",
+                            "2023-03-22"
+                        ]
+                    }
+                ],
+                "tasks_new_specs": [
+                    {
+                        "title_substring": "Draft the sprint retrospective summary",
+                        "notes_must_contain": "Assigned to: Maya Patel",
+                        "dueDate_exact": 1679270400000
+                    },
+                    {
+                        "title_substring": "Verify the release candidate build on staging",
+                        "notes_must_contain": "Assigned to: Ethan Brooks",
+                        "dueDate_exact": 1679184000000
+                    },
+                    {
+                        "title_substring": "Update the customer support escalation guide",
+                        "notes_must_contain": "Assigned to: Nora Kim",
+                        "dueDate_exact": 1679443200000
+                    }
+                ],
+                "preserved_task_title_substrings": []
+            },
+            "rationale": "target_n=3 and noise_n=0. Three uniquely named target contacts correspond to three assignment rows, each requiring one SMS and one independently created task with the correct assignee note and due date. No distractor contacts or preexisting tasks are seeded."
+        }
+    ]
+}

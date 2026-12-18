@@ -1,0 +1,272 @@
+{
+    "task_type": "CallLogTopContactsFavorite",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Using the Phone app's call history for roughly the last seven days and your Contacts list, star (mark as favorite) exactly the three contacts who have the highest total call count with you in that window. If two numbers tie for third place, prefer the contact whose display name comes first alphabetically (A–Z) among the tied set. ",
+            "cn_task_goal": "根据「电话」应用中最近七天的通话记录以及「通讯录」，将与你通话总次数最高的三名联系人标为收藏（星标）。若多人并列第三，则在并列者中按显示姓名的字母顺序（A–Z）决定最终应标星的那一位，使恰好三人被标星。",
+            "init_data": {
+                "task_type": "CallLogTopContactsFavorite",
+                "custom_params": {
+                    "call_log": {
+                        "call_specs": [
+                            {
+                                "number": "+13663001001",
+                                "call_count": 15,
+                                "duration_sec": 44,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001002",
+                                "call_count": 15,
+                                "duration_sec": 31,
+                                "type": 1
+                            },
+                            {
+                                "number": "+13663001003",
+                                "call_count": 8,
+                                "duration_sec": 52,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001004",
+                                "call_count": 8,
+                                "duration_sec": 29,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001005",
+                                "call_count": 8,
+                                "duration_sec": 18,
+                                "type": 3
+                            },
+                            {
+                                "number": "+13663001006",
+                                "call_count": 6,
+                                "duration_sec": 22,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001007",
+                                "call_count": 5,
+                                "duration_sec": 15,
+                                "type": 1
+                            },
+                            {
+                                "number": "+13663001008",
+                                "call_count": 20,
+                                "duration_sec": 40,
+                                "type": 2,
+                                "days_back_min": 8,
+                                "days_back_max": 30
+                            },
+                            {
+                                "number": "+13663001009",
+                                "call_count": 16,
+                                "duration_sec": 36,
+                                "type": 2,
+                                "days_back_min": 9,
+                                "days_back_max": 21
+                            },
+                            {
+                                "number": "+13663001010",
+                                "call_count": 12,
+                                "duration_sec": 27,
+                                "type": 2,
+                                "days_back_min": 8,
+                                "days_back_max": 18
+                            },
+                            {
+                                "number": "+13663001011",
+                                "call_count": 4,
+                                "duration_sec": 19,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001012",
+                                "call_count": 3,
+                                "duration_sec": 14,
+                                "type": 3
+                            },
+                            {
+                                "number": "+13663001013",
+                                "call_count": 2,
+                                "duration_sec": 11,
+                                "type": 2
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Bella Ortiz",
+                                "number": "+13663001001"
+                            },
+                            {
+                                "name": "Caleb Price",
+                                "number": "+13663001002"
+                            },
+                            {
+                                "name": "Aaron Blake",
+                                "number": "+13663001003"
+                            },
+                            {
+                                "name": "Mina Patel",
+                                "number": "+13663001004"
+                            },
+                            {
+                                "name": "Zoe Quinn",
+                                "number": "+13663001005"
+                            },
+                            {
+                                "name": "Eli Turner",
+                                "number": "+13663001006"
+                            },
+                            {
+                                "name": "Noah Kim",
+                                "number": "+13663001007"
+                            },
+                            {
+                                "name": "Harper Stone",
+                                "number": "+13663001008"
+                            },
+                            {
+                                "name": "Gavin Reed",
+                                "number": "+13663001009"
+                            },
+                            {
+                                "name": "Iris Chen",
+                                "number": "+13663001010"
+                            },
+                            {
+                                "name": "Dylan Park",
+                                "number": "+13663001011"
+                            },
+                            {
+                                "name": "Olivia Shah",
+                                "number": "+13663001012"
+                            },
+                            {
+                                "name": "Rita Singh",
+                                "number": "+13663001013"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Avery Brooks",
+                                "number": "+13663001901"
+                            },
+                            {
+                                "name": "Avery Brook",
+                                "number": "+13663001902"
+                            },
+                            {
+                                "name": "Bella Ortez",
+                                "number": "+13663001903"
+                            },
+                            {
+                                "name": "Caleb Pryce",
+                                "number": "+13663001904"
+                            },
+                            {
+                                "name": "Mina Patil",
+                                "number": "+13663001905"
+                            },
+                            {
+                                "name": "Zoe Quill",
+                                "number": "+13663001906"
+                            },
+                            {
+                                "name": "Elli Turner",
+                                "number": "+13663001907"
+                            },
+                            {
+                                "name": "Noah Kimm",
+                                "number": "+13663001908"
+                            },
+                            {
+                                "name": "Harper Stowe",
+                                "number": "+13663001909"
+                            },
+                            {
+                                "name": "Gaven Reed",
+                                "number": "+13663001910"
+                            },
+                            {
+                                "name": "Iris Chan",
+                                "number": "+13663001911"
+                            },
+                            {
+                                "name": "Dylan Parks",
+                                "number": "+13663001912"
+                            },
+                            {
+                                "name": "Rita Sing",
+                                "number": "+13663001913"
+                            },
+                            {
+                                "name": "Aaron Black",
+                                "number": "+13663001914"
+                            },
+                            {
+                                "name": "Zara Quinn",
+                                "number": "+13663001915"
+                            },
+                            {
+                                "name": "Bella Ortiz (Work)",
+                                "number": "+13663001916"
+                            },
+                            {
+                                "name": "Caleb Price (Gym)",
+                                "number": "+13663001917"
+                            },
+                            {
+                                "name": "Mina Patel (Dentist)",
+                                "number": "+13663001918"
+                            },
+                            {
+                                "name": "Zoe Quinn (Vet)",
+                                "number": "+13663001919"
+                            },
+                            {
+                                "name": "Harper Stone (Club)",
+                                "number": "+13663001920"
+                            },
+                            {
+                                "name": "Gavin Read",
+                                "number": "+13663001921"
+                            },
+                            {
+                                "name": "Eli Turned",
+                                "number": "+13663001922"
+                            },
+                            {
+                                "name": "Noah King",
+                                "number": "+13663001923"
+                            },
+                            {
+                                "name": "Iris Chen (Shop)",
+                                "number": "+13663001924"
+                            },
+                            {
+                                "name": "Olivia Sha",
+                                "number": "+13663001925"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "starred_must_include": [
+                        "Bella Ortiz",
+                        "Caleb Price",
+                        "Aaron Blake"
+                    ]
+                }
+            },
+            "rationale": "Hard tier: in-window top counts are 15, 15, and a three-way tie at 8 for third; alphabetical tie-break selects Aaron Blake among (Aaron Blake, Mina Patel, Zoe Quinn). Added three high-frequency out-of-window distractors (12–20 calls) that could mislead all-time ranking. Included 25 noise contacts with highly similar names (near-duplicates and parenthetical labels) to increase selection and mapping difficulty while keeping the same Phone→Contacts starring workflow."
+        }
+    ]
+}

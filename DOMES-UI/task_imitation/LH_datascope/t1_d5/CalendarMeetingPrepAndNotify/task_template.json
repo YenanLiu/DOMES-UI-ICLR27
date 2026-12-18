@@ -1,0 +1,132 @@
+{
+    "task_type": "CalendarMeetingPrepAndNotify",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Check my Simple Calendar Pro for next week's meetings. For each meeting, find the related pending tasks in Tasks app, then create a file in Markor named {meeting_title}_agenda.md recording the meeting title, time, location, attendees, and the titles of all related tasks. Finally, look up each attendee's phone number in Contacts and send each of them an SMS containing the same information (meeting title, time, location, attendees, and task titles) via Simple SMS Messenger.",
+            "init_data": {
+                "task_type": "CalendarMeetingPrepAndNotify",
+                "custom_params": {
+                    "calendar_events": {
+                        "target_events": [
+                            {
+                                "title": "Archive Policy Review",
+                                "day_offset": 3,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 18,
+                                "hour": 14,
+                                "duration_mins": 45,
+                                "location": "Records Room",
+                                "description": "Review the updated archive retention policy.",
+                                "attendees": []
+                            }
+                        ],
+                        "noise_events": [
+                            {
+                                "title": "Morning Stretch",
+                                "day_offset": 1,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 7,
+                                "duration_mins": 20,
+                                "description": "Daily stretching routine.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Grocery Pickup",
+                                "day_offset": 2,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 17,
+                                "hour": 18,
+                                "duration_mins": 30,
+                                "description": "Collect the weekly grocery order.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Dentist Checkup",
+                                "day_offset": 4,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 19,
+                                "hour": 9,
+                                "duration_mins": 45,
+                                "description": "Routine dental appointment.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Library Visit",
+                                "day_offset": 5,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 20,
+                                "hour": 16,
+                                "duration_mins": 30,
+                                "description": "Return borrowed books.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Riverside Walk",
+                                "day_offset": 6,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 21,
+                                "hour": 10,
+                                "duration_mins": 60,
+                                "description": "Weekend walk by the river.",
+                                "attendees": []
+                            }
+                        ]
+                    },
+                    "tasks_app_data": {
+                        "target_tasks": [],
+                        "noise_tasks": []
+                    },
+                    "contacts_data": {
+                        "target_contacts": [],
+                        "noise_contacts": []
+                    },
+                    "output_config": {
+                        "markor_file_template": "{meeting_title}_agenda.md",
+                        "markor_content_format": "# {meeting_title}\n- Time: {date} {time}\n- Location: {location}\n- Attendees: {attendees}\n\n## Related Tasks\n{task_list}",
+                        "sms_format": "{meeting_title}. Time: {date} {time}. Location: {location}. Attendees: {attendees}. Tasks: {task_list}."
+                    },
+                    "task_idx": 0,
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "file_name": "Archive Policy Review_agenda.md",
+                                "must_contain_substrings": [
+                                    "- Time: 2023-10-18 14:00",
+                                    "- Location: Records Room",
+                                    "- Attendees:"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ],
+                                "ignore_symbols_in_substring_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "Archive Policy Review_agenda.md",
+                        "content": "# Archive Policy Review\n- Time: 2023-10-18 14:00\n- Location: Records Room\n- Attendees: \n\n## Related Tasks\n"
+                    }
+                ],
+                "sms_sent": []
+            },
+            "rationale": "target_n=1 and noise_n=5. The single actionable meeting produces exactly one agenda file. Five unrelated calendar events are same-schema distractors. Empty task and contact lists preserve the workflow while requiring no related-task entries or attendee messages."
+        }
+    ]
+}

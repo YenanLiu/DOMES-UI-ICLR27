@@ -1,0 +1,145 @@
+{
+    "task_type": "SmsStockDataToMarkorCsv",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Help me organize the stock data from SMS messages received in the last 5 days into a Markor CSV file named stock_report.csv. The CSV must have exactly the header row Code,Stock,Price followed by one data row per stock (ticker code, company name, closing price), sorted in the same order as the SMS messages (most recent first).",
+            "init_data": {
+                "task_type": "SmsStockDataToMarkorCsv",
+                "custom_params": {
+                    "file_name": "stock_report.csv",
+                    "reference_date": "2026-06-20",
+                    "reference_timestamp": 1781913600000,
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-06-20] Stock report: AAPL (Apple Inc.) closing price today $227.15",
+                                "timestamp": 1781913600000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-06-19] Stock report: TSLA (Tesla) closing price today $176.40",
+                                "timestamp": 1781827200000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-06-18] Stock report: BABA (Alibaba Group) closing price today $84.90",
+                                "timestamp": 1781740800000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-06-16] Stock report: NVDA (NVIDIA) closing price today $921.55",
+                                "timestamp": 1781568000000
+                            }
+                        ],
+                        "noise_messages_time_filter": [
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-06-14] Historical quote: AMZN (Amazon) $189.20",
+                                "timestamp": 1781395200000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-06-13] Historical quote: META (Meta Platforms) $533.80",
+                                "timestamp": 1781308800000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-06-12] Historical quote: MSFT (Microsoft) $426.10",
+                                "timestamp": 1781222400000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-06-10] Historical quote: GOOGL (Alphabet) $171.35",
+                                "timestamp": 1781049600000
+                            }
+                        ],
+                        "noise_messages_unrelated": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110011",
+                                "message": "Are we still on for brunch this weekend?",
+                                "timestamp": 1781810000000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15551110012",
+                                "message": "Can you review the draft when you get a chance?",
+                                "timestamp": 1781705000000
+                            },
+                            {
+                                "sender_name": "Delivery",
+                                "number": "+15552220002",
+                                "message": "Your parcel is out for delivery today.",
+                                "timestamp": 1781650000000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+10006660002",
+                                "message": "Reminder: your statement is ready to view in the app.",
+                                "timestamp": 1781745000000
+                            },
+                            {
+                                "sender_name": "Gym",
+                                "number": "+15553330001",
+                                "message": "Your membership renews on 06/25. Reply STOP to cancel.",
+                                "timestamp": 1781580000000
+                            },
+                            {
+                                "sender_name": "MallPromo",
+                                "number": "+10009999002",
+                                "message": "Limited-time deal: Apple Watch price $199.99 today only!",
+                                "timestamp": 1781820000000
+                            },
+                            {
+                                "sender_name": "News",
+                                "number": "+15554440001",
+                                "message": "Breaking: markets volatile today, stay tuned for updates.",
+                                "timestamp": 1781750000000
+                            },
+                            {
+                                "sender_name": "Sarah",
+                                "number": "+15551110013",
+                                "message": "I'm running 10 minutes late.",
+                                "timestamp": 1781569000000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "stock_report.csv",
+                                "must_contain_substrings": [
+                                    "Code,Stock,Price",
+                                    "AAPL,Apple Inc.,227.15",
+                                    "TSLA,Tesla,176.40",
+                                    "BABA,Alibaba Group,84.90",
+                                    "NVDA,NVIDIA,921.55"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "file_name": "stock_report.csv",
+                "expected_content": "Code,Stock,Price\nAAPL,Apple Inc.,227.15\nTSLA,Tesla,176.40\nBABA,Alibaba Group,84.90\nNVDA,NVIDIA,921.55\n"
+            },
+            "rationale": "Medium variant increases operational data to 4 in-window target stock SMS (AAPL, TSLA, BABA, NVDA) that must be extracted into the CSV, ordered most recent first. Noise is scaled up with 4 out-of-window stock quotes (time-filter distractors) and 8 unrelated messages (content distractors, including a price-like promo). Values are rephrased but the workflow is unchanged: read last-5-days SMS, ignore old/unrelated messages, and write Markor CSV stock_report.csv with the exact header and one row per target message."
+        }
+    ]
+}

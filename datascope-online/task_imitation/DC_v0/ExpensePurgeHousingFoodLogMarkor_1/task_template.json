@@ -1,0 +1,118 @@
+{
+    "task_type": "ExpensePurgeHousingFoodLogMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "In Pro Expense / Expense Tracking, delete all expenses in categories Housing and Food. For each deleted item, use a new Markor file named delete-{category}-item.txt (e.g. delete-house-item.txt for Housing, delete-food-item.txt for Food) and append one line per deletion with that item's name, amount, and note.",
+            "cn_task_goal": "在「Pro Expense / Expense Tracking」中删除所有「住宿(Housing)」类与「餐饮(Food)」类记录。新建文件 delete-{类别}-item.txt（如 delete-house-item.txt、delete-food-item.txt），记录每条被删记录的名称、金额、备注，每条一行。",
+            "init_data": {
+                "task_type": "ExpensePurgeHousingFoodLogMarkor",
+                "custom_params": {
+                    "expense_app_records": [
+                        {
+                            "name": "Serviced apartment",
+                            "amount": 62000,
+                            "category": 4,
+                            "note": "site survey",
+                            "created_date": 1698604800000,
+                            "modified_date": 1698604800000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Lunch bowl",
+                            "amount": 1450,
+                            "category": 3,
+                            "note": "Tue lunch",
+                            "created_date": 1698691200000,
+                            "modified_date": 1698691200000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Metro card top-up",
+                            "amount": 2500,
+                            "category": 7,
+                            "note": "commute",
+                            "created_date": 1698777600000,
+                            "modified_date": 1698777600000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Taxi ride",
+                            "amount": 1800,
+                            "category": 7,
+                            "note": "late meeting",
+                            "created_date": 1698864000000,
+                            "modified_date": 1698864000000,
+                            "expense_id": -1
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "min_row_count": 2,
+                                "max_row_count": 2,
+                                "name_note_must_contain_each": [
+                                    "Metro card top-up",
+                                    "Taxi ride"
+                                ],
+                                "categories_must_not_include": [
+                                    3,
+                                    4
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "delete-house-item.txt",
+                                "must_contain_substrings": [
+                                    "Serviced apartment $620.00 site survey"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "delete-food-item.txt",
+                                "must_contain_substrings": [
+                                    "Lunch bowl $14.50 Tue lunch"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "expense_remaining": [
+                    {
+                        "name": "Metro card top-up",
+                        "amount": 2500,
+                        "category": 7,
+                        "note": "commute"
+                    },
+                    {
+                        "name": "Taxi ride",
+                        "amount": 1800,
+                        "category": 7,
+                        "note": "late meeting"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "delete-house-item.txt",
+                        "content": "Serviced apartment $620.00 site survey"
+                    },
+                    {
+                        "file_name": "delete-food-item.txt",
+                        "content": "Lunch bowl $14.50 Tue lunch"
+                    }
+                ]
+            },
+            "rationale": "easy_3 stays within the easy ceiling: 2 Housing/Food rows to delete total (reduced from easy=2 but still requires both categories), plus 2 clearly distinct noise rows in Transportation to remain. No near-duplicate names or trap entries; Markor logging requires one line per deletion with name, formatted amount, and note."
+        }
+    ]
+}

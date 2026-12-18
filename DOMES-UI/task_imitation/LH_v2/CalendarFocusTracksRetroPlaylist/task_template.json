@@ -1,0 +1,196 @@
+{
+    "task_type": "CalendarFocusTracksRetroPlaylist",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Prepare a **focus playlist** from a downloaded note. In **Downloads**, open `focus_session/2025-03-08/deep_work_set.txt`. In **Retro Music**, create a playlist whose **name is the setlist file's base name** (no extension)—here that is **`deep_work_set`**—and add **only** the tracks **in the order** listed; ignore every other MP3 on the phone. Promo SMS in the inbox aren't part of the music list. **Export** that playlist to **Downloads** as `focus_session/2025-03-08/deep_work_set.m3u` (same folder as the txt, filename matches the playlist). Finally, in **Markor**, create **`my favorite sons.md`** and write the **names of the playlists you finished organizing**, **one playlist name per line** (for this task, a single line `deep_work_set` is enough; if you ever curate several playlists, list each name on its own line).",
+            "init_data": {
+                "task_type": "CalendarFocusTracksRetroPlaylist",
+                "custom_params": {
+                    "sms_messages": {
+                        "noise_sms": [
+                            {
+                                "number": "+10005550111",
+                                "message": "FLASH SALE: 80% off standing desk mats. Today only.",
+                                "timestamp": 1709900000000
+                            },
+                            {
+                                "number": "+10005550222",
+                                "message": "Your package is waiting. Confirm delivery address via link.",
+                                "timestamp": 1709903600000
+                            },
+                            {
+                                "number": "+10005550333",
+                                "message": "Win a free phone! Reply YES to claim your prize.",
+                                "timestamp": 1709907200000
+                            },
+                            {
+                                "number": "+10005550444",
+                                "message": "Bank alert: unusual activity detected. Call this number immediately.",
+                                "timestamp": 1709910800000
+                            },
+                            {
+                                "number": "+10005550555",
+                                "message": "Promo: Buy 1 get 1 coffee capsules. Limited stock.",
+                                "timestamp": 1709914400000
+                            },
+                            {
+                                "number": "+10005550667",
+                                "message": "Subscription renewal failed. Update payment details now.",
+                                "timestamp": 1709918000000
+                            },
+                            {
+                                "number": "+10005550788",
+                                "message": "Lucky draw: You were selected for a gift card. Tap to redeem.",
+                                "timestamp": 1709921600000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "download_nested_files": [
+                        {
+                            "relative_path": "focus_session/2025-03-08/deep_work_set.txt",
+                            "content": "# Deep work — minimal lyrics\nORDER:\n1. Quiet Circuit\n2. Flow State\n3. Low Tide\n4. Paper Lanterns\n5. Horizon Lines\n# End — stretch break.\n# Tip: Retro playlist name = this file's name without .txt; export as <that name>.m3u in this folder.\n"
+                        }
+                    ],
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Quiet Circuit.mp3",
+                                "title": "Quiet Circuit"
+                            },
+                            {
+                                "filename": "Flow State.mp3",
+                                "title": "Flow State"
+                            },
+                            {
+                                "filename": "Low Tide.mp3",
+                                "title": "Low Tide"
+                            },
+                            {
+                                "filename": "Paper Lanterns.mp3",
+                                "title": "Paper Lanterns"
+                            },
+                            {
+                                "filename": "Horizon Lines.mp3",
+                                "title": "Horizon Lines"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Flow States.mp3",
+                                "title": "Flow States"
+                            },
+                            {
+                                "filename": "Low Tide (Live).mp3",
+                                "title": "Low Tide (Live)"
+                            },
+                            {
+                                "filename": "Quiet Circuits.mp3",
+                                "title": "Quiet Circuits"
+                            },
+                            {
+                                "filename": "Paper Lantern.mp3",
+                                "title": "Paper Lantern"
+                            },
+                            {
+                                "filename": "Horizons Line.mp3",
+                                "title": "Horizons Line"
+                            },
+                            {
+                                "filename": "Night Drive.mp3",
+                                "title": "Night Drive"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "deep_work_set",
+                                "song_titles_in_order": [
+                                    "Quiet Circuit",
+                                    "Flow State",
+                                    "Low Tide",
+                                    "Paper Lanterns",
+                                    "Horizon Lines"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "focus_session/2025-03-08/deep_work_set.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Quiet Circuit.mp3",
+                                    "/sdcard/Music/Flow State.mp3",
+                                    "/sdcard/Music/Low Tide.mp3",
+                                    "/sdcard/Music/Paper Lanterns.mp3",
+                                    "/sdcard/Music/Horizon Lines.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "my favorite sons.md",
+                                "must_contain_substrings": [
+                                    "deep_work_set"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_file_rows": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "deep_work_set",
+                        "song_titles_in_order": [
+                            "Quiet Circuit",
+                            "Flow State",
+                            "Low Tide",
+                            "Paper Lanterns",
+                            "Horizon Lines"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "relative_or_abs": "focus_session/2025-03-08/deep_work_set.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Quiet Circuit.mp3",
+                            "/sdcard/Music/Flow State.mp3",
+                            "/sdcard/Music/Low Tide.mp3",
+                            "/sdcard/Music/Paper Lanterns.mp3",
+                            "/sdcard/Music/Horizon Lines.mp3"
+                        ]
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "my favorite sons.md",
+                        "must_contain_substrings": [
+                            "deep_work_set"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium tier: 1 target setlist (single playlist) but increased operational volume to 5 required tracks (vs 3). Noise increased to 7 promo SMS and 6 noise tracks; several noise tracks are near-duplicates (pluralization, live version, minor typos) to require careful title matching while keeping the same workflow and outputs."
+        }
+    ]
+}

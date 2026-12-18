@@ -1,0 +1,239 @@
+{
+    "task_type": "SmsDavidBugfixToCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "In Simple SMS Messenger, read David's (+13662000001) messages about bug fixes: treat each relevant engineering item as one triage entry. For each such item, create a separate event in Simple Calendar Pro—the title should reflect the bug fix or module, and you should parse the date/time from the message body. Read the text to infer how many bugs that item involves; use that count to set the event's priority (more bugs in that item ⇒ higher priority for that event). In each event's notes/description, briefly record the count you inferred and the priority you assigned so the rationale is auditable.",
+            "cn_task_goal": "在 Simple SMS Messenger 中阅读 David（+13662000001）关于 bug 修复的短信：将每条相关的工程项视为一条排查条目。为每条相关项在 Simple Calendar Pro 中单独建日程，标题体现 bug 修复或模块名，并从正文解析日期与时间。根据短信内容自行判断该条涉及多少个 bug，并据此设置该日程的优先级（该条涉及的 bug 越多，该日程优先级应越高）。在每个日程的备注中简要写出你推断的数量与所定优先级，便于核对。",
+            "init_data": {
+                "task_type": "SmsDavidBugfixToCalendar",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: search indexing — 2 critical bugs. Triage on Oct 21, 2023 at 11:15 UTC (45m).",
+                                "timestamp": 1697886900000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: notifications — 5 regressions. Deep dive Oct 22, 2023 16:00 UTC.",
+                                "timestamp": 1697990400000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: billing portal — 8 blocking issues. War room Oct 23, 2023 at 09:30 UTC (1h).",
+                                "timestamp": 1698053400000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: profile settings — 3 open bugs. Review Oct 24, 2023 14:20 UTC.",
+                                "timestamp": 1698157200000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: analytics dashboard — 4 UI bugs. Fix plan Oct 25, 2023 at 10:05 UTC.",
+                                "timestamp": 1698228300000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: mobile login — 6 auth-related bugs. Hotfix sync Oct 26, 2023 18:10 UTC.",
+                                "timestamp": 1698343800000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Lunch today?",
+                                "timestamp": 1697890500000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Do you have the new office badge code?",
+                                "timestamp": 1697894100000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Thanks for jumping on that call earlier.",
+                                "timestamp": 1697897700000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "What time is the team dinner on Friday?",
+                                "timestamp": 1697901300000
+                            },
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110011",
+                                "message": "Reminder: submit your timesheet by EOD.",
+                                "timestamp": 1697904900000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15551110012",
+                                "message": "The nightly build is green again.",
+                                "timestamp": 1697908500000
+                            },
+                            {
+                                "sender_name": "Sara",
+                                "number": "+15551110013",
+                                "message": "Can you review the doc when you get a chance?",
+                                "timestamp": 1697912100000
+                            },
+                            {
+                                "sender_name": "Davis",
+                                "number": "+15551110014",
+                                "message": "Bug fix discussion tomorrow?",
+                                "timestamp": 1697915700000
+                            },
+                            {
+                                "sender_name": "David Chen",
+                                "number": "+15551110015",
+                                "message": "Following up on our coffee chat—still interested?",
+                                "timestamp": 1697919300000
+                            },
+                            {
+                                "sender_name": "Helena",
+                                "number": "+15551110016",
+                                "message": "Your package arrived at reception.",
+                                "timestamp": 1697922900000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "calendar_state",
+                                "min_event_count": 6,
+                                "titles_must_contain": [
+                                    "fix",
+                                    "search",
+                                    "notifications",
+                                    "billing",
+                                    "profile",
+                                    "analytics",
+                                    "login"
+                                ],
+                                "events_required": [
+                                    {
+                                        "title_contains": "search",
+                                        "description_contains_all": [
+                                            "2 critical",
+                                            "low"
+                                        ]
+                                    },
+                                    {
+                                        "title_contains": "notifications",
+                                        "description_contains_all": [
+                                            "5 regressions",
+                                            "medium"
+                                        ]
+                                    },
+                                    {
+                                        "title_contains": "billing",
+                                        "description_contains_all": [
+                                            "8 blocking",
+                                            "high"
+                                        ]
+                                    },
+                                    {
+                                        "title_contains": "profile",
+                                        "description_contains_all": [
+                                            "3 open",
+                                            "low"
+                                        ]
+                                    },
+                                    {
+                                        "title_contains": "analytics",
+                                        "description_contains_all": [
+                                            "4 UI",
+                                            "medium"
+                                        ]
+                                    },
+                                    {
+                                        "title_contains": "login",
+                                        "description_contains_all": [
+                                            "6 auth-related",
+                                            "high"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "calendar_events": {
+                    "min_event_count": 6,
+                    "titles_must_contain": [
+                        "fix",
+                        "search",
+                        "notifications",
+                        "billing",
+                        "profile",
+                        "analytics",
+                        "login"
+                    ],
+                    "events_required": [
+                        {
+                            "title_contains": "search",
+                            "description_contains_all": [
+                                "2 critical",
+                                "low"
+                            ]
+                        },
+                        {
+                            "title_contains": "notifications",
+                            "description_contains_all": [
+                                "5 regressions",
+                                "medium"
+                            ]
+                        },
+                        {
+                            "title_contains": "billing",
+                            "description_contains_all": [
+                                "8 blocking",
+                                "high"
+                            ]
+                        },
+                        {
+                            "title_contains": "profile",
+                            "description_contains_all": [
+                                "3 open",
+                                "low"
+                            ]
+                        },
+                        {
+                            "title_contains": "analytics",
+                            "description_contains_all": [
+                                "4 UI",
+                                "medium"
+                            ]
+                        },
+                        {
+                            "title_contains": "login",
+                            "description_contains_all": [
+                                "6 auth-related",
+                                "high"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "rationale": "Hard tier uses 6 target bug-fix SMS from David, each requiring parsing a distinct module and date/time into separate calendar events. Noise includes 10 distractor messages, several from David and near-name senders (Davis, David Chen) and one that mentions “Bug fix” but is from a different sender, increasing similarity-based filtering difficulty without adding extra steps."
+        }
+    ]
+}

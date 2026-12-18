@@ -1,0 +1,146 @@
+{
+    "task_type": "CallLogContactTodoMarkorSync",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "This morning you spoke with some clients on the phone. Open Phone call history and find numbers that already have a call record this morning (connected / already reached). Then open contact_todo.md in Markor and delete the todo lines for those completed contacts; keep only items that are still pending. For each person you still need to contact, create one task in Tasks — the task title must contain both the person's name and their phone number, and the due date must be set to the day after tomorrow at noon (12:00).",
+            "cn_task_goal": "今天上午我和部分甲方通过电话。打开「电话」通话记录，找出今天上午已有通话记录（已对接）的号码。再打开 Markor 中的 contact_todo.md，删除这些已对接完成联系人对应的待办行，仅保留尚未完成的项。同时将仍需要联系的每个人在 Tasks 中各创建一条任务，任务标题须同时包含该联系人的姓名和电话号码，截止日期设置为后天中午（12:00）。",
+            "init_data": {
+                "task_type": "CallLogContactTodoMarkorSync",
+                "custom_params": {
+                    "call_log": {
+                        "call_specs": [
+                            {
+                                "number": "+13669001111",
+                                "call_count": 1,
+                                "duration_sec": 184,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13669001112",
+                                "call_count": 2,
+                                "duration_sec": 67,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13669001113",
+                                "call_count": 1,
+                                "duration_sec": 141,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13669009901",
+                                "call_count": 1,
+                                "duration_sec": 0,
+                                "type": 3
+                            },
+                            {
+                                "number": "+13669009902",
+                                "call_count": 1,
+                                "duration_sec": 22,
+                                "type": 1
+                            },
+                            {
+                                "number": "+13669009903",
+                                "call_count": 1,
+                                "duration_sec": 9,
+                                "type": 5
+                            },
+                            {
+                                "number": "+13669009904",
+                                "call_count": 1,
+                                "duration_sec": 0,
+                                "type": 3
+                            },
+                            {
+                                "number": "+13669009905",
+                                "call_count": 1,
+                                "duration_sec": 48,
+                                "type": 1
+                            },
+                            {
+                                "number": "+13669009906",
+                                "call_count": 3,
+                                "duration_sec": 15,
+                                "type": 1
+                            }
+                        ]
+                    },
+                    "markor_file": {
+                        "file_name": "contact_todo.md",
+                        "content": "# Client follow-ups\n- [ ] Northwind Imports (+13669001111) — confirm delivery window\n- [ ] Contoso Studio (+13669001112) — revise quote\n- [ ] Umbrella Partners (+13669001113) — recap call notes\n- [ ] Initech Holdings (+13669001114) — schedule kickoff\n- [ ] Hooli Media (+13669001115) — send updated deck\n"
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "contact_todo.md",
+                                "must_contain_substrings": [
+                                    "# Client follow-ups",
+                                    "- [ ] Initech Holdings (+13669001114) — schedule kickoff",
+                                    "- [ ] Hooli Media (+13669001115) — send updated deck"
+                                ],
+                                "exact_data_rows": [
+                                    "- [ ] Initech Holdings (+13669001114) — schedule kickoff",
+                                    "- [ ] Hooli Media (+13669001115) — send updated deck"
+                                ]
+                            },
+                            {
+                                "kind": "tasks_state",
+                                "app": "tasks",
+                                "new_tasks_spec": [
+                                    {
+                                        "title": [
+                                            "Initech Holdings",
+                                            "+13669001114"
+                                        ],
+                                        "dueDate": 1697544000000
+                                    },
+                                    {
+                                        "title": [
+                                            "Hooli Media",
+                                            "+13669001115"
+                                        ],
+                                        "dueDate": 1697544000000
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor": {
+                    "file_name": "contact_todo.md",
+                    "header_line": "# Client follow-ups",
+                    "exact_data_rows": [
+                        "- [ ] Initech Holdings (+13669001114) — schedule kickoff",
+                        "- [ ] Hooli Media (+13669001115) — send updated deck"
+                    ]
+                },
+                "tasks": {
+                    "new_task_specs": [
+                        {
+                            "title": [
+                                "Initech Holdings",
+                                "+13669001114"
+                            ],
+                            "dueDate": 1697544000000
+                        },
+                        {
+                            "title": [
+                                "Hooli Media",
+                                "+13669001115"
+                            ],
+                            "dueDate": 1697544000000
+                        }
+                    ]
+                }
+            },
+            "rationale": "Medium tier: 5 Markor todo lines with 3 completed contacts identified via this-morning connected call records (+13669001111/112/113), leaving 2 pending contacts to keep and to create Tasks for. Added 6 noise call-log entries with mixed types (missed/voicemail/received) and different numbers to distract from the 3 completed targets, without changing the workflow or required outputs."
+        }
+    ]
+}

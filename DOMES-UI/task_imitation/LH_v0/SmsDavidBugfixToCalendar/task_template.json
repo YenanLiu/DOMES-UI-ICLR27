@@ -1,0 +1,74 @@
+{
+    "task_type": "SmsDavidBugfixToCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "In Simple SMS Messenger, read David's (+13662000001) messages about bug fixes: treat each relevant engineering item as one triage entry. For each such item, create a separate event in Simple Calendar Pro—the title should reflect the bug fix or module, and you should parse the date/time from the message body. Read the text to infer how many bugs that item involves; use that count to set the event's priority (more bugs in that item ⇒ higher priority for that event). In each event's notes/description, briefly record the count you inferred and the priority you assigned so the rationale is auditable.",
+            "init_data": {
+                "task_type": "SmsDavidBugfixToCalendar",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: search indexing — 2 bugs in backlog. Fix slot on Oct 22, 2023 at 14:00 UTC (45m).",
+                                "timestamp": 1697983200000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Dinner tonight?",
+                                "timestamp": 1697990400000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "calendar_state",
+                                "min_event_count": 1,
+                                "titles_must_contain": [
+                                    "fix",
+                                    "search"
+                                ],
+                                "events_required": [
+                                    {
+                                        "title_contains": "search",
+                                        "description_contains_all": [
+                                            "2 bugs",
+                                            "medium"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "calendar_events": {
+                    "min_event_count": 1,
+                    "titles_must_contain": [
+                        "fix",
+                        "search"
+                    ],
+                    "events_required": [
+                        {
+                            "title_contains": "search",
+                            "description_contains_all": [
+                                "2 bugs",
+                                "medium"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "rationale": "easy_1 scales down within the template easy ceiling: 1 target SMS (single bug-fix item) and 1 clearly distinct noise SMS (non-bug chatter). No near-duplicates or trap messages. Scenario remains David’s bug-fix triage → create calendar event(s) with module keyword (“search”) and priority inferred from bug count; expected_output anchors match the seeded message content."
+        }
+    ]
+}

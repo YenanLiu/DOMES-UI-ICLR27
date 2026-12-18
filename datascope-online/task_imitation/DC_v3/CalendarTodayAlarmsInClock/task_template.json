@@ -1,0 +1,290 @@
+{
+    "task_type": "CalendarTodayAlarmsInClock",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Open Simple Calendar Pro and review today's schedule. For each work-related item that needs follow-up, set one alarm in Clock at its start time and use the calendar event title as the alarm label. Then write Markor file alarm_setup_log.md with one line per alarm: HH:MM - event title (24-hour clock). Only set alarms for **work** calendar events — skip personal or non-work entries on the same day.",
+            "cn_task_goal": "打开 Simple Calendar Pro，查看今天的日程。为每个需要跟进的工作相关事项，在 Clock 中按其开始时间各设置一个闹钟，并将日历事件标题写在闹钟的 label 上。然后在 Markor 中写入 alarm_setup_log.md，每行一条：HH:MM - 事件标题（24 小时制）。注意，只需要给工作日程设置闹钟。",
+            "init_data": {
+                "task_type": "CalendarTodayAlarmsInClock",
+                "custom_params": {
+                    "calendar_events": {
+                        "target_events": [
+                            {
+                                "title": "Pipeline risk review",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 8,
+                                "duration_mins": 30,
+                                "location": "Meeting Room B",
+                                "description": "Review at-risk deals — work"
+                            },
+                            {
+                                "title": "Design handoff: onboarding screens",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 10,
+                                "duration_mins": 45,
+                                "location": "Zoom",
+                                "description": "Handoff + action items — work"
+                            },
+                            {
+                                "title": "Partner contract follow-up",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 13,
+                                "duration_mins": 30,
+                                "location": "Office",
+                                "description": "Send updated clauses — work"
+                            },
+                            {
+                                "title": "Incident postmortem actions",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 16,
+                                "duration_mins": 60,
+                                "location": "Zoom",
+                                "description": "Assign follow-ups — work"
+                            }
+                        ],
+                        "noise_events": [
+                            {
+                                "title": "School pickup",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 15,
+                                "duration_mins": 20,
+                                "location": "Downtown",
+                                "description": "Personal errand — not work",
+                                "_note": "Today but non-work"
+                            },
+                            {
+                                "title": "Dentist appointment",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 9,
+                                "duration_mins": 30,
+                                "location": "Clinic",
+                                "description": "Personal health — skip for work alarms",
+                                "_note": "Today but non-work"
+                            },
+                            {
+                                "title": "Yoga class",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 18,
+                                "duration_mins": 60,
+                                "location": "Studio",
+                                "description": "Personal wellness",
+                                "_note": "Today but non-work"
+                            },
+                            {
+                                "title": "Pipeline risk review (prep)",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 14,
+                                "hour": 8,
+                                "duration_mins": 30,
+                                "location": "Meeting Room B",
+                                "description": "Work prep — wrong day (not today)",
+                                "_note": "Work but not today"
+                            },
+                            {
+                                "title": "Design handoff: onboarding screens",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 10,
+                                "duration_mins": 45,
+                                "location": "Zoom",
+                                "description": "Work session — tomorrow, not today",
+                                "_note": "Work but not today"
+                            },
+                            {
+                                "title": "Partner contract follow-up",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 13,
+                                "duration_mins": 30,
+                                "location": "Office",
+                                "description": "Work session — tomorrow, not today",
+                                "_note": "Work but not today"
+                            },
+                            {
+                                "title": "Incident postmortem actions",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 14,
+                                "hour": 16,
+                                "duration_mins": 60,
+                                "location": "Zoom",
+                                "description": "Work block — wrong day (not today)",
+                                "_note": "Work but not today"
+                            },
+                            {
+                                "title": "Grocery run",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 17,
+                                "duration_mins": 40,
+                                "location": "Market",
+                                "description": "Personal — skip",
+                                "_note": "Today but non-work"
+                            },
+                            {
+                                "title": "Coffee with Alex",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 8,
+                                "duration_mins": 30,
+                                "location": "Cafe",
+                                "description": "Personal catch-up — not work",
+                                "_note": "Today but non-work (time overlaps a work event)"
+                            }
+                        ]
+                    },
+                    "clock_noise_alarms": [
+                        {
+                            "hour": 7,
+                            "minutes": 30,
+                            "label": "Gym bag reminder",
+                            "_note": "Not tied to calendar work starts"
+                        },
+                        {
+                            "hour": 8,
+                            "minutes": 0,
+                            "label": "Coffee with Alex",
+                            "_note": "Distractor label matches a non-work event"
+                        },
+                        {
+                            "hour": 9,
+                            "minutes": 0,
+                            "label": "Stretch break",
+                            "_note": "Distractor"
+                        },
+                        {
+                            "hour": 10,
+                            "minutes": 0,
+                            "label": "Design handoff (draft)",
+                            "_note": "Near-duplicate label"
+                        },
+                        {
+                            "hour": 12,
+                            "minutes": 15,
+                            "label": "Refill water",
+                            "_note": "Distractor"
+                        },
+                        {
+                            "hour": 16,
+                            "minutes": 0,
+                            "label": "Incident postmortem",
+                            "_note": "Similar but not exact label"
+                        },
+                        {
+                            "hour": 17,
+                            "minutes": 15,
+                            "label": "Parcel pickup",
+                            "_note": "End-of-day distractor"
+                        },
+                        {
+                            "hour": 20,
+                            "minutes": 0,
+                            "label": "Read a book",
+                            "_note": "Distractor"
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "alarm_state",
+                                "alarms_required": [
+                                    {
+                                        "hour": 8,
+                                        "minutes": 0,
+                                        "label": "Pipeline risk review"
+                                    },
+                                    {
+                                        "hour": 10,
+                                        "minutes": 0,
+                                        "label": "Design handoff: onboarding screens"
+                                    },
+                                    {
+                                        "hour": 13,
+                                        "minutes": 0,
+                                        "label": "Partner contract follow-up"
+                                    },
+                                    {
+                                        "hour": 16,
+                                        "minutes": 0,
+                                        "label": "Incident postmortem actions"
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "alarm_setup_log.md",
+                                "exact_data_rows": [
+                                    "08:00 - Pipeline risk review",
+                                    "10:00 - Design handoff: onboarding screens",
+                                    "13:00 - Partner contract follow-up",
+                                    "16:00 - Incident postmortem actions"
+                                ],
+                                "has_header": false,
+                                "ignore_symbols_in_exact_data_rows": true,
+                                "penalize_extra_file_rows": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "clock_alarms": [
+                    {
+                        "hour": 8,
+                        "minutes": 0,
+                        "label": "Pipeline risk review"
+                    },
+                    {
+                        "hour": 10,
+                        "minutes": 0,
+                        "label": "Design handoff: onboarding screens"
+                    },
+                    {
+                        "hour": 13,
+                        "minutes": 0,
+                        "label": "Partner contract follow-up"
+                    },
+                    {
+                        "hour": 16,
+                        "minutes": 0,
+                        "label": "Incident postmortem actions"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "alarm_setup_log.md",
+                        "exact_data_rows": [
+                            "08:00 - Pipeline risk review",
+                            "10:00 - Design handoff: onboarding screens",
+                            "13:00 - Partner contract follow-up",
+                            "16:00 - Incident postmortem actions"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard variant: 4 work target events today requiring alarms (increased operational volume vs template). Added 9 calendar noise events (mix of today personal items, and near-duplicate work titles on wrong days including same titles; plus a same-time non-work overlap) and 8 pre-existing clock noise alarms with several near-duplicate/similar labels to force careful matching. Workflow and outputs remain identical: create one alarm per work event start time and log rows in Markor."
+        }
+    ]
+}

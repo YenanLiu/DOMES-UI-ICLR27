@@ -1,0 +1,189 @@
+{
+    "task_type": "GalleryImageListToMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "In Simple Gallery Pro (DCIM), open every photo whose filename starts with the given prefix (e.g. agent_batch_). Read the visible text shown on each target image. In Markor, create one markdown file per category that appears in those notes, named `gallery_screen_todos_<category_slug>.md` using a lowercase slug for `<category_slug>`. In each file, list the todos for that category as unchecked checklist items: `- [ ] ...`, transcribing the on-image wording accurately. ",
+            "init_data": {
+                "task_type": "GalleryImageListToMarkor",
+                "custom_params": {
+                    "gallery_images": {
+                        "target_images": [
+                            {
+                                "file_name": "agent_batch_001.jpg",
+                                "label_on_image": "Category: Work\nRenew SSL certificate for intranet",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_002.jpg",
+                                "label_on_image": "Category: Personal\nSchedule eye exam appointment",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_003.jpg",
+                                "label_on_image": "Category: Work\nDraft Q3 roadmap slide deck",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_004.jpg",
+                                "label_on_image": "Category: Errands\nReturn library books",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_005.jpg",
+                                "label_on_image": "Category: Finance\nReconcile April credit card statement",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_006.jpg",
+                                "label_on_image": "Category: Errands\nBuy printer paper (A4)",
+                                "font_size": 20
+                            }
+                        ],
+                        "noise_images": [
+                            {
+                                "file_name": "agent_batches_007.jpg",
+                                "label_on_image": "Category: Work\nThis should be ignored (wrong prefix)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batchX_008.jpg",
+                                "label_on_image": "Category: Personal\nThis should be ignored (extra character in prefix)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent-batch_009.jpg",
+                                "label_on_image": "Category: Errands\nThis should be ignored (hyphenated prefix)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_.jpg",
+                                "label_on_image": "Category: Work\nThis should be ignored (no numeric id)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "AGENT_BATCH_010.jpg",
+                                "label_on_image": "Category: Finance\nThis should be ignored (uppercase prefix)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_010.png",
+                                "label_on_image": "Category: Personal\nThis should be ignored (not a photo in DCIM seed set)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_001_edit.jpg",
+                                "label_on_image": "Category: Work\nThis should be ignored (different filename start)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_backup_011.jpg",
+                                "label_on_image": "Category: Errands\nThis should be ignored (prefix continues with extra word)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "screenshot_2026-04-01.jpg",
+                                "label_on_image": "Bank login screen",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "random_vacation_2.jpg",
+                                "label_on_image": "Hiking trail",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "notes_photo.jpg",
+                                "label_on_image": "Category: Work\nMeeting notes (ignore)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch-012.jpg",
+                                "label_on_image": "Category: Finance\nIgnore (dash before number)",
+                                "font_size": 20
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_work.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Renew SSL certificate for intranet",
+                                    "- [ ] Draft Q3 roadmap slide deck"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_personal.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Schedule eye exam appointment"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_errands.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Return library books",
+                                    "- [ ] Buy printer paper (A4)"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_finance.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Reconcile April credit card statement"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "gallery_screen_todos_work.md",
+                        "must_contain": [
+                            "- [ ] Renew SSL certificate for intranet",
+                            "- [ ] Draft Q3 roadmap slide deck"
+                        ]
+                    },
+                    {
+                        "file_name": "gallery_screen_todos_personal.md",
+                        "must_contain": [
+                            "- [ ] Schedule eye exam appointment"
+                        ]
+                    },
+                    {
+                        "file_name": "gallery_screen_todos_errands.md",
+                        "must_contain": [
+                            "- [ ] Return library books",
+                            "- [ ] Buy printer paper (A4)"
+                        ]
+                    },
+                    {
+                        "file_name": "gallery_screen_todos_finance.md",
+                        "must_contain": [
+                            "- [ ] Reconcile April credit card statement"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard tier matches the template difficulty_control: 6 target images across 4 categories with interleaving (Work and Errands each appear twice). Added 12 noise images with high prefix similarity (typos, case changes, extra characters, hyphens, near-matching starts) plus a few unrelated DCIM photos, requiring careful filtering by the exact filename prefix and clustering by category text read from images."
+        }
+    ]
+}

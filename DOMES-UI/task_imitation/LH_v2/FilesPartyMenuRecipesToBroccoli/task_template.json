@@ -1,0 +1,167 @@
+{
+    "task_type": "FilesPartyMenuRecipesToBroccoli",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Two-day party menu for **next weekend** (**Saturday mains** and **Sunday desserts**): they sit in **date-named folders** under Downloads. In **Files**, open each txt and add to Broccoli **only** lines that **start with `MENU:`** — each such line is one dish (name, **Ingredients**, **Directions**). **Do not** treat headings, bullet lists, or other text as dishes if the line does not begin with `MENU:`. Finally write **party_menu_list.md** in Markor listing **all dish names** from the party menu, **one name per line**.",
+            "init_data": {
+                "task_type": "FilesPartyMenuRecipesToBroccoli",
+                "custom_params": {
+                    "_task_counts": {
+                        "party_menu_target_folders_next_weekend": 2,
+                        "menu_recipes_to_enter": 6,
+                        "additional_download_files": 6
+                    },
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "party_menu/2023-11-04/sat_mains.txt",
+                                "content": "# Saturday — mains\nMENU: Honey garlic chicken skewers — Ingredients: chicken breast 700g, soy sauce 3 tbsp, honey 2 tbsp, garlic 4 cloves, ginger, skewers — Directions: marinate chicken, thread onto skewers, grill or broil until cooked through.\nMENU: Roasted veggie taco bar — Ingredients: tortillas, cauliflower 1 head, bell peppers x2, red onion 1, taco seasoning, olive oil, salsa — Directions: toss vegetables with seasoning and oil, roast 425F 20–25 min, serve with warm tortillas and salsa.\nMENU: Spinach artichoke dip — Ingredients: spinach 200g, artichoke hearts 1 can, cream cheese 200g, sour cream 120g, parmesan 60g — Directions: mix ingredients, bake 375F 20 min until bubbly, serve warm.\nMENU: Smoky black bean sliders — Ingredients: black beans 2 cans, breadcrumbs, egg 1, smoked paprika, burger buns, lettuce — Directions: mash beans, mix with binders and spice, form patties, pan-sear, serve on buns.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2023-11-05/sun_sweets.txt",
+                                "content": "# Sunday — desserts\nMENU: Cinnamon apple crumble cups — Ingredients: apples 4, brown sugar, cinnamon, oats, butter 80g — Directions: dice apples, toss with sugar and cinnamon, top with oat crumble, bake 350F about 18 min.\nMENU: Chocolate dipped strawberries — Ingredients: strawberries 500g, dark chocolate 200g — Directions: melt chocolate, dip strawberries, chill until set.\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "party_menu/2023-10-28/last_weekend_mains.txt",
+                                "content": "# Saturday — archived mains\nMENU: Teriyaki meatballs — Ingredients: ground beef, teriyaki sauce, breadcrumbs — Directions: bake meatballs, glaze with sauce.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2023-10-29/last_weekend_sweets.txt",
+                                "content": "# Sunday — archived sweets\nMENU: No-bake cheesecake jars — Ingredients: cream cheese, graham crackers, sugar — Directions: layer and chill.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2023-11-04/party_notes.txt",
+                                "content": "# Party notes\n- Buy ice\n- Check speaker batteries\n- Arrange chairs\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2023-11-05/dessert_toppings.txt",
+                                "content": "# Optional toppings\nwhipped cream\nchopped nuts\nsprinkles\n"
+                            },
+                            {
+                                "relative_path": "personal/meal_prep_ideas.txt",
+                                "content": "Weekly meal prep ideas\nChicken salad\nOvernight oats\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2023-11-03/friday_shopping_draft.txt",
+                                "content": "# Draft shopping list (not recipes)\nchicken\napples\nchocolate\n"
+                            }
+                        ]
+                    },
+                    "recipe_app_records": [
+                        {
+                            "title": "Classic tomato soup",
+                            "ingredients": "tomatoes 500g, onion 1, garlic 3 cloves, heavy cream 100ml, vegetable stock 500ml, olive oil, salt, pepper",
+                            "directions": "Sauté onion and garlic in oil until soft. Add tomatoes and stock; simmer 20 minutes. Blend until smooth. Stir in cream, season and serve.",
+                            "servings": "4",
+                            "preparationTime": "30 min",
+                            "recipeId": -1
+                        },
+                        {
+                            "title": "Garlic butter pasta",
+                            "ingredients": "pasta 300g, butter 60g, garlic 4 cloves, fresh parsley, parmesan 50g, salt, black pepper",
+                            "directions": "Cook pasta al dente. Melt butter in pan, sauté garlic until fragrant. Toss drained pasta with garlic butter. Top with parsley and parmesan.",
+                            "servings": "2",
+                            "preparationTime": "20 min",
+                            "recipeId": -1
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 6,
+                                "title_must_contain_each": [
+                                    "Honey garlic chicken skewers",
+                                    "Roasted veggie taco bar",
+                                    "Spinach artichoke dip",
+                                    "Smoky black bean sliders",
+                                    "Cinnamon apple crumble cups",
+                                    "Chocolate dipped strawberries"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "chicken breast 700g",
+                                    "tortillas",
+                                    "spinach 200g",
+                                    "black beans 2 cans",
+                                    "apples 4",
+                                    "strawberries 500g"
+                                ],
+                                "fp_baseline_titles": [
+                                    "Classic tomato soup",
+                                    "Garlic butter pasta"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "party_menu_list.md",
+                                "must_contain_substrings": [
+                                    "Honey garlic chicken skewers",
+                                    "Roasted veggie taco bar",
+                                    "Spinach artichoke dip",
+                                    "Smoky black bean sliders",
+                                    "Cinnamon apple crumble cups",
+                                    "Chocolate dipped strawberries"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipes_added": [
+                    {
+                        "title": "Honey garlic chicken skewers",
+                        "ingredients": "chicken breast 700g, soy sauce 3 tbsp, honey 2 tbsp, garlic 4 cloves, ginger, skewers",
+                        "directions": "marinate chicken, thread onto skewers, grill or broil until cooked through."
+                    },
+                    {
+                        "title": "Roasted veggie taco bar",
+                        "ingredients": "tortillas, cauliflower 1 head, bell peppers x2, red onion 1, taco seasoning, olive oil, salsa",
+                        "directions": "toss vegetables with seasoning and oil, roast 425F 20–25 min, serve with warm tortillas and salsa."
+                    },
+                    {
+                        "title": "Spinach artichoke dip",
+                        "ingredients": "spinach 200g, artichoke hearts 1 can, cream cheese 200g, sour cream 120g, parmesan 60g",
+                        "directions": "mix ingredients, bake 375F 20 min until bubbly, serve warm."
+                    },
+                    {
+                        "title": "Smoky black bean sliders",
+                        "ingredients": "black beans 2 cans, breadcrumbs, egg 1, smoked paprika, burger buns, lettuce",
+                        "directions": "mash beans, mix with binders and spice, form patties, pan-sear, serve on buns."
+                    },
+                    {
+                        "title": "Cinnamon apple crumble cups",
+                        "ingredients": "apples 4, brown sugar, cinnamon, oats, butter 80g",
+                        "directions": "dice apples, toss with sugar and cinnamon, top with oat crumble, bake 350F about 18 min."
+                    },
+                    {
+                        "title": "Chocolate dipped strawberries",
+                        "ingredients": "strawberries 500g, dark chocolate 200g",
+                        "directions": "melt chocolate, dip strawberries, chill until set."
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "party_menu_list.md",
+                        "must_contain": [
+                            "Honey garlic chicken skewers",
+                            "Roasted veggie taco bar",
+                            "Spinach artichoke dip",
+                            "Smoky black bean sliders",
+                            "Cinnamon apple crumble cups",
+                            "Chocolate dipped strawberries"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium variant: 2 target date-named folders (next weekend) with 6 total MENU: dishes to add to Broccoli (4 Saturday mains + 2 Sunday desserts). Noise increased to 6 additional download files, including near-week archived party_menu folders and same-week checklist/shopping drafts with no MENU: lines, requiring careful filtering by folder/date and the `MENU:` prefix. Markor output remains a single file listing all dish names one per line."
+        }
+    ]
+}

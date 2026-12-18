@@ -1,0 +1,156 @@
+{
+    "task_type": "FilesSetlistExportRetroM3u",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Under Downloads/setlists/, two txt files each define a separate event playlist. In **Files**, open each txt and read the track order. In **Retro Music**, create a playlist for each file whose **name is the txt file's base name** (no extension), adding **only** the listed tracks **in the exact listed order** — do not mix tracks between setlists or add extra library MP3s. Then **export each playlist** as an M3U file saved back to **Downloads/setlists/** with **the same base name** (e.g. `indie_night.m3u`). Ignore setlists in any other folder.",
+            "cn_task_goal": "「下载」setlists 目录下有两个 txt 文件，分别是两场活动的演出歌单。在「文件」里打开每个 txt，按其中顺序在 Retro Music 新建歌单，**歌单名取 txt 文件名（不含扩展名）**，只加该 txt 中列出的曲目，**不要**混入其它 MP3 或两张歌单相互混淆。每张歌单建好后导出为 M3U，保存到 `下载/setlists/` 目录，**文件名与歌单同名**（如 `indie_night.m3u`）。其他文件夹中的 setlist 文件一律忽略。",
+            "init_data": {
+                "task_type": "FilesSetlistExportRetroM3u",
+                "custom_params": {
+                    "download_nested_files": [
+                        {
+                            "relative_path": "setlists/campus_fest.txt",
+                            "content": "# Campus Fest — main stage\nORDER:\n1. Paper Lanterns\n2. City Pulse\n# Export as campus_fest.m3u in this same folder.\n"
+                        },
+                        {
+                            "relative_path": "setlists/night_drive.txt",
+                            "content": "# Night Drive — late set\nORDER:\n1. Afterglow Avenue\n2. Highway Haze\n# Export as night_drive.m3u in this same folder.\n"
+                        },
+                        {
+                            "relative_path": "setlists/archive/old_winter_set.txt",
+                            "content": "# Archive — Winter Set 2022 (do not use)\nORDER:\n1. Paper Lanterns\n2. Snowfall Signal\n",
+                            "note": "Noise: wrong folder (archive) — agent must ignore"
+                        }
+                    ],
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Paper Lanterns.mp3",
+                                "title": "Paper Lanterns",
+                                "duration_ms": 201000
+                            },
+                            {
+                                "filename": "City Pulse.mp3",
+                                "title": "City Pulse",
+                                "duration_ms": 194000
+                            },
+                            {
+                                "filename": "Afterglow Avenue.mp3",
+                                "title": "Afterglow Avenue",
+                                "duration_ms": 216000
+                            },
+                            {
+                                "filename": "Highway Haze.mp3",
+                                "title": "Highway Haze",
+                                "duration_ms": 209000
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Snowfall Signal.mp3",
+                                "title": "Snowfall Signal",
+                                "duration_ms": 265000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "campus_fest",
+                                "song_titles_in_order": [
+                                    "Paper Lanterns",
+                                    "City Pulse"
+                                ]
+                            },
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "night_drive",
+                                "song_titles_in_order": [
+                                    "Afterglow Avenue",
+                                    "Highway Haze"
+                                ]
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "setlists/campus_fest.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Paper Lanterns.mp3",
+                                    "/sdcard/Music/City Pulse.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "setlists/night_drive.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Afterglow Avenue.mp3",
+                                    "/sdcard/Music/Highway Haze.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "campus_fest",
+                        "song_titles_in_order": [
+                            "Paper Lanterns",
+                            "City Pulse"
+                        ]
+                    },
+                    {
+                        "playlist_name": "night_drive",
+                        "song_titles_in_order": [
+                            "Afterglow Avenue",
+                            "Highway Haze"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "relative_or_abs": "setlists/campus_fest.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Paper Lanterns.mp3",
+                            "/sdcard/Music/City Pulse.mp3"
+                        ]
+                    },
+                    {
+                        "relative_or_abs": "setlists/night_drive.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Afterglow Avenue.mp3",
+                            "/sdcard/Music/Highway Haze.mp3"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_1 keeps the same two required setlists but reduces operational load to 2 tracks per playlist (4 target tracks total) and only 1 clearly distinct noise setlist in an archive folder plus 1 unrelated noise track. No near-duplicate titles or trap entries; agent just reads each txt in Downloads/setlists, creates two playlists with exact order, and exports matching M3U files back to the same folder."
+        }
+    ]
+}

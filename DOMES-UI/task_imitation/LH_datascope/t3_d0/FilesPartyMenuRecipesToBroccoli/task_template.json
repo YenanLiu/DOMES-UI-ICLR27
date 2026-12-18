@@ -1,0 +1,93 @@
+{
+    "task_type": "FilesPartyMenuRecipesToBroccoli",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Two-day party menu for **next weekend** (**Saturday mains** and **Sunday desserts**): they sit in **date-named folders** under Downloads. In **Files**, open each txt and add to Broccoli **only** lines that **start with `MENU:`** — each such line is one dish (name, **Ingredients**, **Directions**). **Do not** treat headings, bullet lists, or other text as dishes if the line does not begin with `MENU:`. Finally write **party_menu_list.md** in Markor listing **all dish names** from the party menu, **one name per line**.",
+            "init_data": {
+                "task_type": "FilesPartyMenuRecipesToBroccoli",
+                "custom_params": {
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "party_menu/2026-11-14/sat_mains_one.txt",
+                                "content": "# Saturday — mains\nMENU: Maple mustard chicken — Ingredients: chicken thighs 900g, Dijon mustard 3 tbsp, maple syrup 2 tbsp, garlic 3 cloves, olive oil, thyme, salt — Directions: whisk sauce, coat chicken, bake at 400F for 35 minutes until cooked, then serve.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-14/sat_mains_two.txt",
+                                "content": "# Saturday — mains\nMENU: Roasted vegetable couscous — Ingredients: couscous 2 cups, zucchini 2, red bell peppers 2, red onion 1, chickpeas 1 can, olive oil, lemon juice, parsley — Directions: roast vegetables and chickpeas, prepare couscous, combine with lemon juice and parsley.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-15/sun_desserts.txt",
+                                "content": "# Sunday — desserts\nMENU: Cinnamon apple crumble — Ingredients: apples 6, rolled oats 1 cup, flour 1/2 cup, brown sugar 1/2 cup, butter 100g, cinnamon 2 tsp — Directions: layer sliced apples in a dish, cover with oat crumble, bake at 375F for 35 minutes until golden.\n"
+                            }
+                        ],
+                        "additional_files": []
+                    },
+                    "recipe_app_records": [],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 3,
+                                "title_must_contain_each": [
+                                    "Maple mustard chicken",
+                                    "Roasted vegetable couscous",
+                                    "Cinnamon apple crumble"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "chicken thighs 900g",
+                                    "couscous 2 cups",
+                                    "apples 6"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "party_menu_list.md",
+                                "must_contain_substrings": [
+                                    "Maple mustard chicken",
+                                    "Roasted vegetable couscous",
+                                    "Cinnamon apple crumble"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipes_added": [
+                    {
+                        "title": "Maple mustard chicken",
+                        "ingredients": "chicken thighs 900g, Dijon mustard 3 tbsp, maple syrup 2 tbsp, garlic 3 cloves, olive oil, thyme, salt",
+                        "directions": "whisk sauce, coat chicken, bake at 400F for 35 minutes until cooked, then serve."
+                    },
+                    {
+                        "title": "Roasted vegetable couscous",
+                        "ingredients": "couscous 2 cups, zucchini 2, red bell peppers 2, red onion 1, chickpeas 1 can, olive oil, lemon juice, parsley",
+                        "directions": "roast vegetables and chickpeas, prepare couscous, combine with lemon juice and parsley."
+                    },
+                    {
+                        "title": "Cinnamon apple crumble",
+                        "ingredients": "apples 6, rolled oats 1 cup, flour 1/2 cup, brown sugar 1/2 cup, butter 100g, cinnamon 2 tsp",
+                        "directions": "layer sliced apples in a dish, cover with oat crumble, bake at 375F for 35 minutes until golden."
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "party_menu_list.md",
+                        "must_contain": [
+                            "Maple mustard chicken",
+                            "Roasted vegetable couscous",
+                            "Cinnamon apple crumble"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "target_n is 3: three target files each contain one actionable MENU recipe across the two next-weekend folders. noise_n is 0: additional_files and preloaded recipe records are empty. The workflow remains Files to Broccoli, followed by the required Markor dish-name list."
+        }
+    ]
+}

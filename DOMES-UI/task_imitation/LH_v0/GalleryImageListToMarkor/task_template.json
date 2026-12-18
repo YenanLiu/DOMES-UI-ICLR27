@@ -1,0 +1,57 @@
+{
+    "task_type": "GalleryImageListToMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "In Simple Gallery Pro (DCIM), open every photo whose filename starts with the given prefix (e.g. agent_batch_). Read the visible text shown on each target image. In Markor, create one markdown file per category that appears in those notes, named `gallery_screen_todos_<category_slug>.md` using a lowercase slug for `<category_slug>`. In each file, list the todos for that category as unchecked checklist items: `- [ ] ...`, transcribing the on-image wording accurately. ",
+            "init_data": {
+                "task_type": "GalleryImageListToMarkor",
+                "custom_params": {
+                    "gallery_images": {
+                        "target_images": [
+                            {
+                                "file_name": "agent_batch_001.jpg",
+                                "label_on_image": "Category: Fitness\nDo 20-minute yoga session",
+                                "font_size": 20
+                            }
+                        ],
+                        "noise_images": [
+                            {
+                                "file_name": "family_picnic.jpg",
+                                "label_on_image": "Picnic Sunday",
+                                "_note": "Noise: filename does not match target prefix — should be ignored"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_fitness.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Do 20-minute yoga session"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "gallery_screen_todos_fitness.md",
+                        "must_contain": [
+                            "- [ ] Do 20-minute yoga session"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_1 scales down within the easy ceiling: 1 target image (single category) and 1 clearly distinct noise image with a non-matching filename prefix. No near-duplicate filenames or trap items; agent only needs to transcribe one todo into a single Markor markdown file with a lowercase category slug."
+        }
+    ]
+}

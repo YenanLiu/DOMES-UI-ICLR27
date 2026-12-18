@@ -1,0 +1,155 @@
+{
+    "task_type": "FilesWorkEventsToCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "In **Files**, look in Downloads for text files whose name contains **\"work\"** (case-insensitive). Each non-comment line follows the format `EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION`; create one **Simple Calendar Pro** event per line using that title, start time, and location. Also read **Simple SMS Messenger** — messages from the last two days from family members ask you to handle personal items; add those to the calendar too (extract event name, time, and location from the message). **Prefix all calendar titles**: work items → `[Work]`, personal/family items → `[Life]`. Ignore files not matching the name pattern, noise files, and non-actionable messages.",
+            "init_data": {
+                "task_type": "FilesWorkEventsToCalendar",
+                "custom_params": {
+                    "download_files": {
+                        "target_files": [
+                            {
+                                "relative_or_abs": "WORK_planning_oct.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nClient kickoff call|2023-10-21|09:30|30|Zoom\nUpdate release checklist|2023-10-21|15:00|45|Desk\n"
+                            }
+                        ],
+                        "noise_files": [
+                            {
+                                "relative_or_abs": "grocery_list.txt",
+                                "content": "Groceries:\n- rice\n- eggs\n- spinach\n"
+                            },
+                            {
+                                "relative_or_abs": "holiday_itinerary.txt",
+                                "content": "Trip plan:\nDay 1: museum\nDay 2: beach\n"
+                            },
+                            {
+                                "relative_or_abs": "readme_downloads.txt",
+                                "content": "Downloads folder notes.\nUse files with 'work' in the filename for work schedules.\n"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Sister",
+                                "number": "+15550006666",
+                                "message": "Can you take Grandma to Riverside Clinic on Oct 22 at 11:00am? Meet at the clinic entrance.",
+                                "timestamp": 1697932800000
+                            },
+                            {
+                                "sender_name": "Dad",
+                                "number": "+15550002222",
+                                "message": "Family movie night at my place on Oct 21 at 7:30pm — please come over.",
+                                "timestamp": 1697846400000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Carrier",
+                                "number": "+10001",
+                                "message": "Your data usage statement is available online. No action needed.",
+                                "timestamp": 1697929200000
+                            },
+                            {
+                                "sender_name": "Mia",
+                                "number": "+15550007777",
+                                "message": "Thanks again for your help yesterday!",
+                                "timestamp": 1697853600000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+15550008888",
+                                "message": "Alert: a purchase was made with your card. Reply STOP to opt out of alerts.",
+                                "timestamp": 1697860800000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "calendar_state",
+                                "events_required": [
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Client kickoff call"
+                                        ],
+                                        "start_ts_exact": 1697880600,
+                                        "location_contains": "Zoom"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Update release checklist"
+                                        ],
+                                        "start_ts_exact": 1697900400,
+                                        "location_contains": "Desk"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Life]",
+                                            "movie night"
+                                        ],
+                                        "start_ts_exact": 1697916600,
+                                        "location_contains": "my place"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Life]",
+                                            "Riverside Clinic"
+                                        ],
+                                        "start_ts_exact": 1697972400,
+                                        "location_contains": "clinic entrance"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "calendar_events": {
+                    "events_required": [
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Client kickoff call"
+                            ],
+                            "start_ts_exact": 1697880600,
+                            "location_contains": "Zoom"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Update release checklist"
+                            ],
+                            "start_ts_exact": 1697900400,
+                            "location_contains": "Desk"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Life]",
+                                "movie night"
+                            ],
+                            "start_ts_exact": 1697916600,
+                            "location_contains": "my place"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Life]",
+                                "Riverside Clinic"
+                            ],
+                            "start_ts_exact": 1697972400,
+                            "location_contains": "clinic entrance"
+                        }
+                    ]
+                }
+            },
+            "rationale": "Easy_3 stays within the easy ceiling: 1 target work file with 2 event lines (events_total=2) and 3 clearly distinct noise files. Two actionable family SMS from the last two days plus 3 non-actionable noise messages; no near-duplicate traps. Scenario rephrased to work planning + family errands while preserving the same cross-app workflow and required [Work]/[Life] prefixes."
+        }
+    ]
+}

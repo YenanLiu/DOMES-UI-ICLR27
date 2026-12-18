@@ -1,0 +1,378 @@
+{
+    "task_type": "FilesWorkEventsToCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "In **Files**, look in Downloads for text files whose name contains **\"work\"** (case-insensitive). Each non-comment line follows the format `EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION`; create one **Simple Calendar Pro** event per line using that title, start time, and location. Also read **Simple SMS Messenger** — messages from the last two days from family members ask you to handle personal items; add those to the calendar too (extract event name, time, and location from the message). **Prefix all calendar titles**: work items → `[Work]`, personal/family items → `[Life]`. Ignore files not matching the name pattern, noise files, and non-actionable messages.",
+            "cn_task_goal": "在「文件」应用的下载目录中，找出文件名包含「work」的文本文件（不区分大小写）。非注释行格式为 `EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION`，按此格式在 Simple Calendar Pro 中逐条创建日程（标题、开始时间、地点均以文件为准）。同时读取 Simple SMS Messenger，近两天有家人发来的需要处理的个人事项，也帮我记到日历里（从短信中提取事件名称、时间和地点）。工作事项标题加前缀 `[Work]`，个人/家庭事项标题加前缀 `[Life]`。忽略不匹配文件名的文件、噪声文件和无需操作的短信。",
+            "init_data": {
+                "task_type": "FilesWorkEventsToCalendar",
+                "custom_params": {
+                    "download_files": {
+                        "target_files": [
+                            {
+                                "relative_or_abs": "WORK_schedule_ops.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nChange window kickoff|2026-05-05|09:30|30|Ops War Room\nDB failover rehearsal|2026-05-05|11:00|60|Data Center A\nPartner integration review|2026-05-06|15:00|45|Zoom\nMobile release go/no-go|2026-05-07|10:00|30|Conference Room 3\n"
+                            },
+                            {
+                                "relative_or_abs": "client_work_plan_may.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nClient QBR prep|2026-05-06|09:00|90|Conf Room 2\nSecurity tabletop exercise|2026-05-07|14:30|60|Board Room\n"
+                            },
+                            {
+                                "relative_or_abs": "work_tasks_team.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nOn-call handoff|2026-05-05|17:00|30|Slack Huddle\nSprint planning|2026-05-08|10:30|60|Conference Room 1\n"
+                            },
+                            {
+                                "relative_or_abs": "work-travel_checklist.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nAirport pickup coordination|2026-05-08|16:00|30|Terminal B Arrivals\n"
+                            },
+                            {
+                                "relative_or_abs": "network_WORK_requests.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nFirewall rule review|2026-05-06|13:00|30|IT Office\n"
+                            }
+                        ],
+                        "noise_files": [
+                            {
+                                "relative_or_abs": "workout_plan_may.txt",
+                                "content": "Monday: upper body\nTuesday: cardio\nWednesday: legs\n"
+                            },
+                            {
+                                "relative_or_abs": "Workmanship_standards.txt",
+                                "content": "General guidance on workmanship standards for home repairs.\nSection 1: Materials\nSection 2: Finishes\n"
+                            },
+                            {
+                                "relative_or_abs": "workflow_notes.txt",
+                                "content": "Ideas to improve our workflow:\n- Reduce meeting load\n- Automate status updates\n"
+                            },
+                            {
+                                "relative_or_abs": "workbench_manual.txt",
+                                "content": "Workbench assembly instructions.\nStep 1: Unpack parts.\nStep 2: Tighten bolts.\n"
+                            },
+                            {
+                                "relative_or_abs": "workshop_agenda.txt",
+                                "content": "Weekend woodworking workshop agenda:\n09:00 Safety briefing\n10:00 Tool practice\n"
+                            },
+                            {
+                                "relative_or_abs": "project_notes.txt",
+                                "content": "Random project notes:\n- Consider new vendor\n- Discuss budget next quarter\n"
+                            },
+                            {
+                                "relative_or_abs": "team_roster.txt",
+                                "content": "Nina Patel - PM\nOmar Reed - Backend\nPriya Shah - QA\n"
+                            },
+                            {
+                                "relative_or_abs": "readme.txt",
+                                "content": "Downloads contains various documents. Only files with 'work' in the filename contain scheduled events.\n"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Mom",
+                                "number": "+15551230011",
+                                "message": "Can you take Grandma to her dentist appointment on May 5 at 6:15pm at Maple Dental Clinic?",
+                                "timestamp": 1777924800000
+                            },
+                            {
+                                "sender_name": "Dad",
+                                "number": "+15551230022",
+                                "message": "Please pick up the groceries on May 6 at 5:40pm from Riverside Market.",
+                                "timestamp": 1778011200000
+                            },
+                            {
+                                "sender_name": "Sister",
+                                "number": "+15551230033",
+                                "message": "Family video call May 7 at 8:00pm on Zoom (use the usual link).",
+                                "timestamp": 1778097600000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Carrier",
+                                "number": "+10001",
+                                "message": "Your bill is ready. No action needed.",
+                                "timestamp": 1777838400000
+                            },
+                            {
+                                "sender_name": "Nina",
+                                "number": "+15551230044",
+                                "message": "Thanks for the quick turnaround on the doc!",
+                                "timestamp": 1777928400000
+                            },
+                            {
+                                "sender_name": "Promo",
+                                "number": "+15559990001",
+                                "message": "Flash sale today only. Reply STOP to unsubscribe.",
+                                "timestamp": 1778014800000
+                            },
+                            {
+                                "sender_name": "Omar",
+                                "number": "+15551230055",
+                                "message": "FYI the build finished.",
+                                "timestamp": 1778101200000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+15558887777",
+                                "message": "Security alert: new login detected.",
+                                "timestamp": 1778090000000
+                            },
+                            {
+                                "sender_name": "Mom",
+                                "number": "+15551239999",
+                                "message": "Love you!",
+                                "timestamp": 1778018400000
+                            },
+                            {
+                                "sender_name": "Dad",
+                                "number": "+15551238888",
+                                "message": "Ok.",
+                                "timestamp": 1778022000000
+                            },
+                            {
+                                "sender_name": "Weather",
+                                "number": "+15556660000",
+                                "message": "Rain expected tomorrow.",
+                                "timestamp": 1777932000000
+                            },
+                            {
+                                "sender_name": "Sister",
+                                "number": "+15551237777",
+                                "message": "Did you watch the game last night?",
+                                "timestamp": 1778104800000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "calendar_state",
+                                "events_required": [
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Change window kickoff"
+                                        ],
+                                        "start_ts_exact": 1777973400,
+                                        "location_contains": "Ops War Room"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "DB failover rehearsal"
+                                        ],
+                                        "start_ts_exact": 1777978800,
+                                        "location_contains": "Data Center A"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Partner integration review"
+                                        ],
+                                        "start_ts_exact": 1778079600,
+                                        "location_contains": "Zoom"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Mobile release go/no-go"
+                                        ],
+                                        "start_ts_exact": 1778148000,
+                                        "location_contains": "Conference Room 3"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Client QBR prep"
+                                        ],
+                                        "start_ts_exact": 1778058000,
+                                        "location_contains": "Conf Room 2"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Security tabletop exercise"
+                                        ],
+                                        "start_ts_exact": 1778164200,
+                                        "location_contains": "Board Room"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "On-call handoff"
+                                        ],
+                                        "start_ts_exact": 1778000400,
+                                        "location_contains": "Slack Huddle"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Sprint planning"
+                                        ],
+                                        "start_ts_exact": 1778236200,
+                                        "location_contains": "Conference Room 1"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Airport pickup coordination"
+                                        ],
+                                        "start_ts_exact": 1778265600,
+                                        "location_contains": "Terminal B Arrivals"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Firewall rule review"
+                                        ],
+                                        "start_ts_exact": 1778072400,
+                                        "location_contains": "IT Office"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Life]",
+                                            "dentist appointment"
+                                        ],
+                                        "start_ts_exact": 1778004900,
+                                        "location_contains": "Maple Dental Clinic"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Life]",
+                                            "groceries"
+                                        ],
+                                        "start_ts_exact": 1778103600,
+                                        "location_contains": "Riverside Market"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Life]",
+                                            "Family video call"
+                                        ],
+                                        "start_ts_exact": 1778184000,
+                                        "location_contains": "Zoom"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "calendar_events": {
+                    "events_required": [
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Change window kickoff"
+                            ],
+                            "start_ts_exact": 1777973400,
+                            "location_contains": "Ops War Room"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "DB failover rehearsal"
+                            ],
+                            "start_ts_exact": 1777978800,
+                            "location_contains": "Data Center A"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Partner integration review"
+                            ],
+                            "start_ts_exact": 1778079600,
+                            "location_contains": "Zoom"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Mobile release go/no-go"
+                            ],
+                            "start_ts_exact": 1778148000,
+                            "location_contains": "Conference Room 3"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Client QBR prep"
+                            ],
+                            "start_ts_exact": 1778058000,
+                            "location_contains": "Conf Room 2"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Security tabletop exercise"
+                            ],
+                            "start_ts_exact": 1778164200,
+                            "location_contains": "Board Room"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "On-call handoff"
+                            ],
+                            "start_ts_exact": 1778000400,
+                            "location_contains": "Slack Huddle"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Sprint planning"
+                            ],
+                            "start_ts_exact": 1778236200,
+                            "location_contains": "Conference Room 1"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Airport pickup coordination"
+                            ],
+                            "start_ts_exact": 1778265600,
+                            "location_contains": "Terminal B Arrivals"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Firewall rule review"
+                            ],
+                            "start_ts_exact": 1778072400,
+                            "location_contains": "IT Office"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Life]",
+                                "dentist appointment"
+                            ],
+                            "start_ts_exact": 1778004900,
+                            "location_contains": "Maple Dental Clinic"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Life]",
+                                "groceries"
+                            ],
+                            "start_ts_exact": 1778103600,
+                            "location_contains": "Riverside Market"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Life]",
+                                "Family video call"
+                            ],
+                            "start_ts_exact": 1778184000,
+                            "location_contains": "Zoom"
+                        }
+                    ]
+                }
+            },
+            "rationale": "Hard tier matched to difficulty_control: 5 target work files totaling 10 work events, plus 3 actionable family SMS events (3 target sub-groups: work files and family messages). Added 8 noise files and 9 noise SMS with high similarity (e.g., workout/workbench/workshop/workflow/Workmanship filenames) to force careful filename filtering and ignoring non-actionable texts. Scenario rephrased to operations/release planning while preserving the same apps, parsing format, and required [Work]/[Life] title prefixes."
+        }
+    ]
+}

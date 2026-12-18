@@ -1,0 +1,172 @@
+{
+    "task_type": "SmsDavidTodoToTasks",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Find the todo work plan SMS messages sent to me by David in Simple SMS Messenger, then add each task item as a separate task entry in the Tasks app.",
+            "init_data": {
+                "task_type": "SmsDavidTodoToTasks",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Todo work plan:\n1. Draft the customer onboarding checklist",
+                                "timestamp": 1714608000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Todo work plan:\n2. Review the April inventory summary",
+                                "timestamp": 1714611600000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Todo work plan:\n3. Schedule a 30-minute sync with the support team",
+                                "timestamp": 1714615200000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15554440001",
+                                "message": "Would you like coffee before the movie tonight?",
+                                "timestamp": 1714618800000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15554440002",
+                                "message": "Your blue umbrella is still at my apartment.",
+                                "timestamp": 1714622400000
+                            },
+                            {
+                                "sender_name": "Evelyn",
+                                "number": "+15554440003",
+                                "message": "The grocery delivery should arrive between 6 and 7.",
+                                "timestamp": 1714626000000
+                            },
+                            {
+                                "sender_name": "Marcus",
+                                "number": "+15554440004",
+                                "message": "Are you free for a hike on Sunday morning?",
+                                "timestamp": 1714629600000
+                            },
+                            {
+                                "sender_name": "Priya",
+                                "number": "+15554440005",
+                                "message": "I finished the novel you lent me.",
+                                "timestamp": 1714633200000
+                            },
+                            {
+                                "sender_name": "Noah",
+                                "number": "+15554440006",
+                                "message": "The neighborhood pool opens next weekend.",
+                                "timestamp": 1714636800000
+                            },
+                            {
+                                "sender_name": "Sofia",
+                                "number": "+15554440007",
+                                "message": "Can I borrow your camping lantern?",
+                                "timestamp": 1714640400000
+                            },
+                            {
+                                "sender_name": "Liam",
+                                "number": "+15554440008",
+                                "message": "Dinner reservations are confirmed for Saturday.",
+                                "timestamp": 1714644000000
+                            },
+                            {
+                                "sender_name": "Chloe",
+                                "number": "+15554440009",
+                                "message": "The bakery has your favorite cinnamon rolls today.",
+                                "timestamp": 1714647600000
+                            },
+                            {
+                                "sender_name": "Owen",
+                                "number": "+15554440010",
+                                "message": "I left the spare key with the front desk.",
+                                "timestamp": 1714651200000
+                            },
+                            {
+                                "sender_name": "Maya",
+                                "number": "+15554440011",
+                                "message": "The photography exhibit was extended through June.",
+                                "timestamp": 1714654800000
+                            },
+                            {
+                                "sender_name": "Ethan",
+                                "number": "+15554440012",
+                                "message": "My train should arrive at platform four.",
+                                "timestamp": 1714658400000
+                            },
+                            {
+                                "sender_name": "Grace",
+                                "number": "+15554440013",
+                                "message": "Your garden plants look great after the rain.",
+                                "timestamp": 1714662000000
+                            },
+                            {
+                                "sender_name": "Julian",
+                                "number": "+15554440014",
+                                "message": "The concert starts at eight tomorrow night.",
+                                "timestamp": 1714665600000
+                            },
+                            {
+                                "sender_name": "Nora",
+                                "number": "+15554440015",
+                                "message": "I found your missing cookbook on my shelf.",
+                                "timestamp": 1714669200000
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": []
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "tasks_state",
+                                "app": "tasks",
+                                "new_tasks_spec": [
+                                    {
+                                        "title_substring": "Draft the customer onboarding checklist"
+                                    },
+                                    {
+                                        "title_substring": "Review the April inventory summary"
+                                    },
+                                    {
+                                        "title_substring": "Schedule a 30-minute sync with the support team"
+                                    }
+                                ],
+                                "min_new_task_count": 3
+                            }
+                        ]
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "tasks": {
+                    "min_new_task_count": 3,
+                    "new_task_specs": [
+                        {
+                            "title_substring": "Draft the customer onboarding checklist"
+                        },
+                        {
+                            "title_substring": "Review the April inventory summary"
+                        },
+                        {
+                            "title_substring": "Schedule a 30-minute sync with the support team"
+                        }
+                    ],
+                    "preserved_title_substrings": []
+                }
+            },
+            "rationale": "This variant seeds target_n=3 actionable work-plan SMS records and noise_n=15 same-schema, unrelated SMS distractors. Each target message contains exactly one task item, mapping directly to one required Tasks entry. No pre-existing tasks or additional operations are included."
+        }
+    ]
+}

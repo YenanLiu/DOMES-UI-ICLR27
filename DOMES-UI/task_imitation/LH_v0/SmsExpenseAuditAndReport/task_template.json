@@ -1,0 +1,130 @@
+{
+    "task_type": "SmsExpenseAuditAndReport",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "I received bank transaction SMS notifications. Cross-reference them with the records in the Expense Tracking app: for any SMS transaction NOT already recorded in the Expense app, add it as a new entry. Then create a reconciliation report in Markor named expense_audit.csv whose header is exactly `Date,Merchant,Amount(CNY),Source` and whose rows cover every transaction with the `Source` column set to one of three literal labels: `SMS+Expense` (SMS matched an existing Expense record), `SMS only` (SMS was not in Expense — you just added it), or `Expense only` (Expense record has no matching SMS).",
+            "init_data": {
+                "task_type": "SmsExpenseAuditAndReport",
+                "custom_params": {
+                    "sms_messages": {
+                        "bank_notifications": [
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 2468 was charged CNY 36.50 at FamilyMart on 2023-07-08 08:12. Available balance: CNY 3,214.18. Call 95555 with any questions.",
+                                "timestamp": 1688775120000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 2468 was charged CNY 128.00 at Decathlon on 2023-07-09 19:40. Available balance: CNY 3,086.18. Call 95555 with any questions.",
+                                "timestamp": 1688902800000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "sender_name": "Mobile Carrier",
+                                "number": "10086",
+                                "message": "Your data plan will expire soon. Reply YES to renew or ignore this message.",
+                                "timestamp": 1688832000000
+                            },
+                            {
+                                "sender_name": "Verification Code Service",
+                                "number": "+10009990001",
+                                "message": "[Verification Code] Your verification code is 901244, valid for 5 minutes. Do not share it with others.",
+                                "timestamp": 1688850000000
+                            }
+                        ]
+                    },
+                    "expense_app_records": {
+                        "confirmed_records": [
+                            {
+                                "name": "Breakfast - FamilyMart",
+                                "amount": 3650,
+                                "category": 3,
+                                "note": "Coffee and sandwich",
+                                "created_date": 1688775000000,
+                                "modified_date": 1688775000000,
+                                "expense_id": -1
+                            }
+                        ],
+                        "unverified_records": [
+                            {
+                                "name": "Taxi - late night",
+                                "amount": 5200,
+                                "category": 7,
+                                "note": "No SMS receipt found",
+                                "created_date": 1688688000000,
+                                "modified_date": 1688688000000,
+                                "expense_id": -1
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "min_row_count": 5,
+                                "max_row_count": 5,
+                                "name_note_must_contain_each": [
+                                    "Decathlon"
+                                ],
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "expense_audit.csv",
+                                "must_contain_substrings": [
+                                    "Date,Merchant,Amount(CNY),Source",
+                                    "2023-07-08",
+                                    "FamilyMart",
+                                    "36.50",
+                                    "SMS+Expense",
+                                    "2023-07-09",
+                                    "Decathlon",
+                                    "128.00",
+                                    "SMS only",
+                                    "2023-07-07",
+                                    "Taxi - late night",
+                                    "52.00",
+                                    "Expense only"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "ignore_symbols_in_substring_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "expense_app_new_entries": [
+                    {
+                        "name": "Shopping - Decathlon",
+                        "amount": 12800,
+                        "category": 8,
+                        "note": "2023-07-09 Decathlon — added from bank SMS",
+                        "created_date": 1688902800000,
+                        "modified_date": 1688902800000,
+                        "expense_id": -1
+                    }
+                ],
+                "markor_file": {
+                    "file_name": "expense_audit.csv",
+                    "header": "Date,Merchant,Amount(CNY),Source",
+                    "expected_content": "Date,Merchant,Amount(CNY),Source\n2023-07-08,FamilyMart,36.50,SMS+Expense\n2023-07-09,Decathlon,128.00,SMS only\n2023-07-07,Taxi - late night,52.00,Expense only\n"
+                },
+                "expense": {
+                    "name_note_must_contain_each": [
+                        "Decathlon"
+                    ]
+                }
+            },
+            "rationale": "easy_1 stays within the easy ceiling by scaling down to 2 bank-notification SMS and 2 seeded Expense records. Overlap is 1 (FamilyMart is SMS+Expense), with 1 SMS-only item that must be added to Expense (Decathlon) and 1 Expense-only item (Taxi - late night). Noise is kept clearly distinct with 2 non-transaction messages (carrier promo + verification code), avoiding near-duplicate bank transaction formats."
+        }
+    ]
+}

@@ -1,0 +1,121 @@
+{
+    "task_type": "CalendarFocusTracksRetroPlaylist",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Prepare a **focus playlist** from a downloaded note. In **Downloads**, open `focus_session/2025-01-08/deep_focus.txt`. In **Retro Music**, create a playlist whose **name is the setlist file's base name** (no extension)—here that is **`deep_focus`**—and add **only** the tracks **in the order** listed; ignore every other MP3 on the phone. Promo SMS in the inbox aren't part of the music list. **Export** that playlist to **Downloads** as `focus_session/2025-01-08/deep_focus.m3u` (same folder as the txt, filename matches the playlist). Finally, in **Markor**, create **`my favorite sons.md`** and write the **names of the playlists you finished organizing**, **one playlist name per line** (for this task, a single line `deep_focus` is enough; if you ever curate several playlists, list each name on its own line).",
+            "init_data": {
+                "task_type": "CalendarFocusTracksRetroPlaylist",
+                "custom_params": {
+                    "sms_messages": {
+                        "noise_sms": [
+                            {
+                                "number": "+10005550991",
+                                "message": "Flash sale: 80% off phone cases. Today only.",
+                                "timestamp": 1704686400000
+                            }
+                        ]
+                    },
+                    "download_nested_files": [
+                        {
+                            "relative_path": "focus_session/2025-01-08/deep_focus.txt",
+                            "content": "# Quiet focus session\nORDER:\n1. Paper Lanterns\n2. Still Water\n# Notes: Keep only these songs, in this order.\n# Tip: Retro playlist name = this file's name without .txt; export as <that name>.m3u in this folder.\n"
+                        }
+                    ],
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Paper Lanterns.mp3",
+                                "title": "Paper Lanterns"
+                            },
+                            {
+                                "filename": "Still Water.mp3",
+                                "title": "Still Water"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Morning News.mp3",
+                                "title": "Morning News"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "deep_focus",
+                                "song_titles_in_order": [
+                                    "Paper Lanterns",
+                                    "Still Water"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "focus_session/2025-01-08/deep_focus.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Paper Lanterns.mp3",
+                                    "/sdcard/Music/Still Water.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "my favorite sons.md",
+                                "must_contain_substrings": [
+                                    "deep_focus"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_file_rows": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "deep_focus",
+                        "song_titles_in_order": [
+                            "Paper Lanterns",
+                            "Still Water"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "relative_or_abs": "focus_session/2025-01-08/deep_focus.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Paper Lanterns.mp3",
+                            "/sdcard/Music/Still Water.mp3"
+                        ]
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "my favorite sons.md",
+                        "must_contain_substrings": [
+                            "deep_focus"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_1 reduces operational load to a single setlist file with 2 target tracks and only 1 noise track; includes just 1 clearly unrelated promo SMS. No near-duplicate song titles or trap items. Scenario remains the same workflow (Files -> Retro Music playlist + export -> Markor log) with changed date/path and track names."
+        }
+    ]
+}

@@ -1,0 +1,255 @@
+{
+    "task_type": "CalendarMeetingPrepAndNotify",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Check my Simple Calendar Pro for next week's meetings. For each meeting, find the related pending tasks in Tasks app, then create a file in Markor named {meeting_title}_agenda.md recording the meeting title, time, location, attendees, and the titles of all related tasks. Finally, look up each attendee's phone number in Contacts and send each of them an SMS containing the same information (meeting title, time, location, attendees, and task titles) via Simple SMS Messenger.",
+            "init_data": {
+                "task_type": "CalendarMeetingPrepAndNotify",
+                "custom_params": {
+                    "calendar_events": {
+                        "target_events": [
+                            {
+                                "title": "Community Garden Planning",
+                                "day_offset": 3,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 18,
+                                "hour": 10,
+                                "duration_mins": 60,
+                                "location": "Civic Center Room A",
+                                "description": "Plan the autumn garden workday and volunteer assignments. Attendees: Maya Brooks, Leo Grant.",
+                                "attendees": [
+                                    "Maya Brooks",
+                                    "Leo Grant"
+                                ]
+                            },
+                            {
+                                "title": "Volunteer Orientation",
+                                "day_offset": 4,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 19,
+                                "hour": 14,
+                                "duration_mins": 45,
+                                "location": "Community Hall",
+                                "description": "Review orientation materials and volunteer responsibilities. Attendees: Maya Brooks.",
+                                "attendees": [
+                                    "Maya Brooks"
+                                ]
+                            }
+                        ],
+                        "noise_events": [
+                            {
+                                "title": "Morning Swim",
+                                "day_offset": 2,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 17,
+                                "hour": 7,
+                                "duration_mins": 45,
+                                "description": "Swim laps at the recreation center.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Grocery Pickup",
+                                "day_offset": 5,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 20,
+                                "hour": 17,
+                                "duration_mins": 30,
+                                "description": "Collect the weekly grocery order.",
+                                "attendees": []
+                            }
+                        ]
+                    },
+                    "tasks_app_data": {
+                        "target_tasks": [
+                            {
+                                "title": "Prepare shared volunteer briefing",
+                                "importance": 2,
+                                "dueDate": 1697634000000,
+                                "hideUntil": 0,
+                                "created": 1697281200000,
+                                "modified": 1697281200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "For Community Garden Planning and Volunteer Orientation: prepare the shared volunteer briefing.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "903000000000000000000000000000000501",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ],
+                        "noise_tasks": [
+                            {
+                                "title": "Replace air filter",
+                                "importance": 1,
+                                "dueDate": 1697846400000,
+                                "hideUntil": 0,
+                                "created": 1697025600000,
+                                "modified": 1697025600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Use the spare filter in the closet.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "953000000000000000000000000000000601",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Return hiking boots",
+                                "importance": 1,
+                                "dueDate": 1697932800000,
+                                "hideUntil": 0,
+                                "created": 1697112000000,
+                                "modified": 1697112000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Bring the store receipt.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "953000000000000000000000000000000602",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Maya Brooks",
+                                "number": "+13663300141"
+                            },
+                            {
+                                "name": "Leo Grant",
+                                "number": "+13663300142"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Nora Hayes",
+                                "number": "+13663300251"
+                            }
+                        ]
+                    },
+                    "output_config": {
+                        "markor_file_template": "{meeting_title}_agenda.md",
+                        "markor_content_format": "# {meeting_title}\n- Time: {date} {time}\n- Location: {location}\n- Attendees: {attendees}\n\n## Related Tasks\n{task_list}",
+                        "sms_format": "{meeting_title}. Time: {date} {time}. Location: {location}. Attendees: {attendees}. Tasks: {task_list}."
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "file_name": "Community Garden Planning_agenda.md",
+                                "must_contain_substrings": [
+                                    "- Time: 2023-10-18 10:00",
+                                    "- Location: Civic Center Room A",
+                                    "- Attendees: Maya Brooks, Leo Grant",
+                                    "- Prepare shared volunteer briefing"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ],
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "Volunteer Orientation_agenda.md",
+                                "must_contain_substrings": [
+                                    "- Time: 2023-10-19 14:00",
+                                    "- Location: Community Hall",
+                                    "- Attendees: Maya Brooks",
+                                    "- Prepare shared volunteer briefing"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ],
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13663300141",
+                                "body": "Community Garden Planning. Time: 2023-10-18 10:00. Location: Civic Center Room A. Attendees: Maya Brooks, Leo Grant. Tasks: Prepare shared volunteer briefing.",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13663300142",
+                                "body": "Community Garden Planning. Time: 2023-10-18 10:00. Location: Civic Center Room A. Attendees: Maya Brooks, Leo Grant. Tasks: Prepare shared volunteer briefing.",
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+13663300141",
+                                "body": "Volunteer Orientation. Time: 2023-10-19 14:00. Location: Community Hall. Attendees: Maya Brooks. Tasks: Prepare shared volunteer briefing.",
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "Community Garden Planning_agenda.md",
+                        "content": "# Community Garden Planning\n- Time: 2023-10-18 10:00\n- Location: Civic Center Room A\n- Attendees: Maya Brooks, Leo Grant\n\n## Related Tasks\n- Prepare shared volunteer briefing\n"
+                    },
+                    {
+                        "file_name": "Volunteer Orientation_agenda.md",
+                        "content": "# Volunteer Orientation\n- Time: 2023-10-19 14:00\n- Location: Community Hall\n- Attendees: Maya Brooks\n\n## Related Tasks\n- Prepare shared volunteer briefing\n"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "Maya Brooks (+13663300141)",
+                        "body": "Community Garden Planning. Time: 2023-10-18 10:00. Location: Civic Center Room A. Attendees: Maya Brooks, Leo Grant. Tasks: Prepare shared volunteer briefing."
+                    },
+                    {
+                        "to": "Leo Grant (+13663300142)",
+                        "body": "Community Garden Planning. Time: 2023-10-18 10:00. Location: Civic Center Room A. Attendees: Maya Brooks, Leo Grant. Tasks: Prepare shared volunteer briefing."
+                    },
+                    {
+                        "to": "Maya Brooks (+13663300141)",
+                        "body": "Volunteer Orientation. Time: 2023-10-19 14:00. Location: Community Hall. Attendees: Maya Brooks. Tasks: Prepare shared volunteer briefing."
+                    }
+                ]
+            },
+            "rationale": "The seeded data has target_n=5: two meetings, one related pending task, and two attendee contacts. It has noise_n=5: two unrelated calendar events, two unrelated tasks, and one unrelated contact. The expected output contains exactly five actionable items: two agenda files and three attendee messages."
+        }
+    ]
+}

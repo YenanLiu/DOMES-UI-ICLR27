@@ -1,0 +1,200 @@
+{
+    "task_type": "CalendarTodayAlarmsInClock",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Open Simple Calendar Pro and review today's schedule. For each work-related item that needs follow-up, set one alarm in Clock at its start time and use the calendar event title as the alarm label. Then write Markor file alarm_setup_log.md with one line per alarm: HH:MM - event title (24-hour clock). Only set alarms for **work** calendar events — skip personal or non-work entries on the same day.",
+            "init_data": {
+                "task_type": "CalendarTodayAlarmsInClock",
+                "custom_params": {
+                    "calendar_events": {
+                        "target_events": [
+                            {
+                                "title": "Sprint planning",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 10,
+                                "duration_mins": 60,
+                                "location": "Meeting Room B",
+                                "description": "Plan next sprint scope — work"
+                            },
+                            {
+                                "title": "Partner check-in",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 13,
+                                "duration_mins": 30,
+                                "location": "Google Meet",
+                                "description": "Weekly partner sync — work"
+                            },
+                            {
+                                "title": "Budget review (Ops)",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 16,
+                                "duration_mins": 45,
+                                "location": "Office",
+                                "description": "Review monthly spend — work"
+                            }
+                        ],
+                        "noise_events": [
+                            {
+                                "title": "Coffee with Sam",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 9,
+                                "duration_mins": 30,
+                                "location": "Cafe",
+                                "description": "Personal catch-up — not work"
+                            },
+                            {
+                                "title": "Dentist appointment",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 18,
+                                "duration_mins": 40,
+                                "location": "Clinic",
+                                "description": "Personal health — skip"
+                            },
+                            {
+                                "title": "Budget review (Ops)",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 14,
+                                "hour": 16,
+                                "duration_mins": 45,
+                                "location": "Office",
+                                "description": "Work item — wrong day (not today)"
+                            },
+                            {
+                                "title": "Sprint planning",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 10,
+                                "duration_mins": 60,
+                                "location": "Meeting Room B",
+                                "description": "Work item — tomorrow, not today"
+                            },
+                            {
+                                "title": "Groceries pickup",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 12,
+                                "duration_mins": 20,
+                                "location": "Store",
+                                "description": "Errand — non-work"
+                            },
+                            {
+                                "title": "Yoga class",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 19,
+                                "duration_mins": 60,
+                                "location": "Studio",
+                                "description": "Personal wellness — skip"
+                            }
+                        ]
+                    },
+                    "clock_noise_alarms": [
+                        {
+                            "hour": 7,
+                            "minutes": 45,
+                            "label": "Take vitamins"
+                        },
+                        {
+                            "hour": 10,
+                            "minutes": 0,
+                            "label": "Random reminder"
+                        },
+                        {
+                            "hour": 15,
+                            "minutes": 30,
+                            "label": "Stretch break"
+                        },
+                        {
+                            "hour": 18,
+                            "minutes": 15,
+                            "label": "Pick up laundry"
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "alarm_state",
+                                "alarms_required": [
+                                    {
+                                        "hour": 10,
+                                        "minutes": 0,
+                                        "label": "Sprint planning"
+                                    },
+                                    {
+                                        "hour": 13,
+                                        "minutes": 0,
+                                        "label": "Partner check-in"
+                                    },
+                                    {
+                                        "hour": 16,
+                                        "minutes": 0,
+                                        "label": "Budget review (Ops)"
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "alarm_setup_log.md",
+                                "exact_data_rows": [
+                                    "10:00 - Sprint planning",
+                                    "13:00 - Partner check-in",
+                                    "16:00 - Budget review (Ops)"
+                                ],
+                                "has_header": false,
+                                "ignore_symbols_in_exact_data_rows": true,
+                                "penalize_extra_file_rows": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "clock_alarms": [
+                    {
+                        "hour": 10,
+                        "minutes": 0,
+                        "label": "Sprint planning"
+                    },
+                    {
+                        "hour": 13,
+                        "minutes": 0,
+                        "label": "Partner check-in"
+                    },
+                    {
+                        "hour": 16,
+                        "minutes": 0,
+                        "label": "Budget review (Ops)"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "alarm_setup_log.md",
+                        "exact_data_rows": [
+                            "10:00 - Sprint planning",
+                            "13:00 - Partner check-in",
+                            "16:00 - Budget review (Ops)"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium difficulty: 3 work target events today (each requires a Clock alarm + one Markor log line). Added 6 calendar noise events (mix of personal today plus work items on adjacent days, including near-duplicate titles) and 4 pre-existing clock noise alarms, requiring careful filtering by both “work” and “today” and matching exact start times."
+        }
+    ]
+}

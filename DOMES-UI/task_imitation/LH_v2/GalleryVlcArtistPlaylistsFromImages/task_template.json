@@ -1,0 +1,246 @@
+{
+    "task_type": "GalleryVlcArtistPlaylistsFromImages",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In Simple Gallery Pro (DCIM), open every photo whose filename starts with the prefix 'artist_'. Each image shows an artist name and the list of video filenames belonging to that artist. For each artist, create a VLC playlist named after the artist containing exactly those video files in the listed order. Then create one Markor markdown file per artist, named `artist_playlist_<artist_slug>.md` (lowercase slug of the artist name, spaces replaced with underscores), listing each video filename on its own line.",
+            "init_data": {
+                "task_type": "GalleryVlcArtistPlaylistsFromImages",
+                "custom_params": {
+                    "gallery_images": {
+                        "target_images": [
+                            {
+                                "file_name": "artist_011.jpg",
+                                "label_on_image": "Artist: Nina Patel\n1. artist_nina_01.mp4\n2. artist_nina_02.mp4\n3. artist_nina_03.mp4",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "artist_012.jpg",
+                                "label_on_image": "Artist: Leo Kim\n1. artist_leo_01.mp4\n2. artist_leo_02.mp4\n3. artist_leo_03.mp4",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "artist_013.jpg",
+                                "label_on_image": "Artist: Sofia Reyes\n1. artist_sofia_01.mp4\n2. artist_sofia_02.mp4\n3. artist_sofia_03.mp4",
+                                "font_size": 20
+                            }
+                        ],
+                        "noise_images": [
+                            {
+                                "file_name": "artist_notes_2024.jpg",
+                                "label_on_image": "NOT AN ARTIST CARD\n(do not use)",
+                                "font_size": 18
+                            },
+                            {
+                                "file_name": "vacation_beach.jpg",
+                                "label_on_image": "Beach Day",
+                                "font_size": 22
+                            },
+                            {
+                                "file_name": "artis_014.jpg",
+                                "label_on_image": "Typo filename (should be ignored)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "artist-015.jpg",
+                                "label_on_image": "Wrong separator in filename (should be ignored)",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "random_receipt.png",
+                                "label_on_image": "Receipt #3842",
+                                "font_size": 16
+                            },
+                            {
+                                "file_name": "artist__016.jpg",
+                                "label_on_image": "Double underscore prefix variant (should be ignored)",
+                                "font_size": 20
+                            }
+                        ]
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "artist_nina_01.mp4"
+                            },
+                            {
+                                "filename": "artist_nina_02.mp4"
+                            },
+                            {
+                                "filename": "artist_nina_03.mp4"
+                            },
+                            {
+                                "filename": "artist_leo_01.mp4"
+                            },
+                            {
+                                "filename": "artist_leo_02.mp4"
+                            },
+                            {
+                                "filename": "artist_leo_03.mp4"
+                            },
+                            {
+                                "filename": "artist_sofia_01.mp4"
+                            },
+                            {
+                                "filename": "artist_sofia_02.mp4"
+                            },
+                            {
+                                "filename": "artist_sofia_03.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "noise_preview_03.mp4"
+                            },
+                            {
+                                "filename": "noise_preview_04.mp4"
+                            },
+                            {
+                                "filename": "artist_nino_01.mp4"
+                            },
+                            {
+                                "filename": "artist_leon_02.mp4"
+                            },
+                            {
+                                "filename": "artist_sofia_04.mp4"
+                            },
+                            {
+                                "filename": "demo_clip_01.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "artist_playlist_nina_patel.md",
+                                "must_contain_substrings": [
+                                    "artist_nina_01.mp4",
+                                    "artist_nina_02.mp4",
+                                    "artist_nina_03.mp4"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "artist_playlist_leo_kim.md",
+                                "must_contain_substrings": [
+                                    "artist_leo_01.mp4",
+                                    "artist_leo_02.mp4",
+                                    "artist_leo_03.mp4"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "artist_playlist_sofia_reyes.md",
+                                "must_contain_substrings": [
+                                    "artist_sofia_01.mp4",
+                                    "artist_sofia_02.mp4",
+                                    "artist_sofia_03.mp4"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Nina Patel",
+                                "song_titles_in_order": [
+                                    "artist_nina_01.mp4",
+                                    "artist_nina_02.mp4",
+                                    "artist_nina_03.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Leo Kim",
+                                "song_titles_in_order": [
+                                    "artist_leo_01.mp4",
+                                    "artist_leo_02.mp4",
+                                    "artist_leo_03.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Sofia Reyes",
+                                "song_titles_in_order": [
+                                    "artist_sofia_01.mp4",
+                                    "artist_sofia_02.mp4",
+                                    "artist_sofia_03.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "artist_playlist_nina_patel.md",
+                        "must_contain": [
+                            "artist_nina_01.mp4",
+                            "artist_nina_02.mp4",
+                            "artist_nina_03.mp4"
+                        ]
+                    },
+                    {
+                        "file_name": "artist_playlist_leo_kim.md",
+                        "must_contain": [
+                            "artist_leo_01.mp4",
+                            "artist_leo_02.mp4",
+                            "artist_leo_03.mp4"
+                        ]
+                    },
+                    {
+                        "file_name": "artist_playlist_sofia_reyes.md",
+                        "must_contain": [
+                            "artist_sofia_01.mp4",
+                            "artist_sofia_02.mp4",
+                            "artist_sofia_03.mp4"
+                        ]
+                    }
+                ],
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Nina Patel",
+                        "items_in_order": [
+                            "artist_nina_01.mp4",
+                            "artist_nina_02.mp4",
+                            "artist_nina_03.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Leo Kim",
+                        "items_in_order": [
+                            "artist_leo_01.mp4",
+                            "artist_leo_02.mp4",
+                            "artist_leo_03.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Sofia Reyes",
+                        "items_in_order": [
+                            "artist_sofia_01.mp4",
+                            "artist_sofia_02.mp4",
+                            "artist_sofia_03.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium variant increases operational data to 3 target artist images (each with 3 ordered videos) and corresponding VLC tracks (9 total). Adds 6 noise images including near-prefix and typo variants (e.g., 'artis_014.jpg', 'artist-015.jpg', 'artist__016.jpg') plus unrelated photos/PNG. Adds 6 noise tracks including near-name/extra-index distractors (e.g., artist_nino_01.mp4, artist_sofia_04.mp4) to require careful matching while keeping the same cross-app workflow and outputs."
+        }
+    ]
+}

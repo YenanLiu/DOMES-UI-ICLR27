@@ -1,0 +1,227 @@
+{
+    "task_type": "FilesSetlistExportRetroM3u",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Under Downloads/setlists/, two txt files each define a separate event playlist. In **Files**, open each txt and read the track order. In **Retro Music**, create a playlist for each file whose **name is the txt file's base name** (no extension), adding **only** the listed tracks **in the exact listed order** — do not mix tracks between setlists or add extra library MP3s. Then **export each playlist** as an M3U file saved back to **Downloads/setlists/** with **the same base name** (e.g. `indie_night.m3u`). Ignore setlists in any other folder.",
+            "cn_task_goal": "「下载」setlists 目录下有两个 txt 文件，分别是两场活动的演出歌单。在「文件」里打开每个 txt，按其中顺序在 Retro Music 新建歌单，**歌单名取 txt 文件名（不含扩展名）**，只加该 txt 中列出的曲目，**不要**混入其它 MP3 或两张歌单相互混淆。每张歌单建好后导出为 M3U，保存到 `下载/setlists/` 目录，**文件名与歌单同名**（如 `indie_night.m3u`）。其他文件夹中的 setlist 文件一律忽略。",
+            "init_data": {
+                "task_type": "FilesSetlistExportRetroM3u",
+                "custom_params": {
+                    "download_nested_files": [
+                        {
+                            "relative_path": "setlists/coffeehouse_chill.txt",
+                            "content": "# Coffeehouse Chill — acoustic set\nORDER:\n1. Warm Lanterns\n2. Maple Strings\n3. Soft Horizon\n4. Quiet Streetlights\n# Export as coffeehouse_chill.m3u in this same folder.\n"
+                        },
+                        {
+                            "relative_path": "setlists/night_drive.txt",
+                            "content": "# Night Drive — late loop\nORDER:\n1. Highway Glow\n2. City Afterimage\n3. Dashboard Dreams\n4. Neon Mile\n# Export as night_drive.m3u in this same folder.\n"
+                        },
+                        {
+                            "relative_path": "setlists/archive/last_year_mix.txt",
+                            "content": "# Archive — last year mix (do not use)\nORDER:\n1. Warm Lanterns\n2. Midnight Jazz\n3. Ocean Breeze\n",
+                            "note": "Noise: wrong folder (archive) — agent must ignore"
+                        },
+                        {
+                            "relative_path": "setlists/README.txt",
+                            "content": "Put current event setlists in this folder. Export playlists to .m3u after creating them.\n",
+                            "note": "Noise: not a setlist"
+                        },
+                        {
+                            "relative_path": "setlists/coffeehouse_chill_draft.txt",
+                            "content": "# Coffeehouse Chill (draft)\nORDER:\n1. Warm Lanterns\n2. Maple Strings\n3. Soft Horizon\n# Draft only — ignore.\n",
+                            "note": "Noise: similar name but not the target file"
+                        }
+                    ],
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Warm Lanterns.mp3",
+                                "title": "Warm Lanterns",
+                                "duration_ms": 214000
+                            },
+                            {
+                                "filename": "Maple Strings.mp3",
+                                "title": "Maple Strings",
+                                "duration_ms": 201000
+                            },
+                            {
+                                "filename": "Soft Horizon.mp3",
+                                "title": "Soft Horizon",
+                                "duration_ms": 233000
+                            },
+                            {
+                                "filename": "Quiet Streetlights.mp3",
+                                "title": "Quiet Streetlights",
+                                "duration_ms": 219000
+                            },
+                            {
+                                "filename": "Highway Glow.mp3",
+                                "title": "Highway Glow",
+                                "duration_ms": 208000
+                            },
+                            {
+                                "filename": "City Afterimage.mp3",
+                                "title": "City Afterimage",
+                                "duration_ms": 226000
+                            },
+                            {
+                                "filename": "Dashboard Dreams.mp3",
+                                "title": "Dashboard Dreams",
+                                "duration_ms": 242000
+                            },
+                            {
+                                "filename": "Neon Mile.mp3",
+                                "title": "Neon Mile",
+                                "duration_ms": 197000
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Midnight Jazz.mp3",
+                                "title": "Midnight Jazz",
+                                "duration_ms": 318000
+                            },
+                            {
+                                "filename": "Ocean Breeze.mp3",
+                                "title": "Ocean Breeze",
+                                "duration_ms": 276000
+                            },
+                            {
+                                "filename": "Static Dreams.mp3",
+                                "title": "Static Dreams",
+                                "duration_ms": 253000
+                            },
+                            {
+                                "filename": "Neon Miles.mp3",
+                                "title": "Neon Miles",
+                                "duration_ms": 199000
+                            },
+                            {
+                                "filename": "Quiet Streetlight.mp3",
+                                "title": "Quiet Streetlight",
+                                "duration_ms": 221000
+                            },
+                            {
+                                "filename": "Highway Glo.mp3",
+                                "title": "Highway Glo",
+                                "duration_ms": 207000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "coffeehouse_chill",
+                                "song_titles_in_order": [
+                                    "Warm Lanterns",
+                                    "Maple Strings",
+                                    "Soft Horizon",
+                                    "Quiet Streetlights"
+                                ]
+                            },
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "night_drive",
+                                "song_titles_in_order": [
+                                    "Highway Glow",
+                                    "City Afterimage",
+                                    "Dashboard Dreams",
+                                    "Neon Mile"
+                                ]
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "setlists/coffeehouse_chill.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Warm Lanterns.mp3",
+                                    "/sdcard/Music/Maple Strings.mp3",
+                                    "/sdcard/Music/Soft Horizon.mp3",
+                                    "/sdcard/Music/Quiet Streetlights.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "setlists/night_drive.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Highway Glow.mp3",
+                                    "/sdcard/Music/City Afterimage.mp3",
+                                    "/sdcard/Music/Dashboard Dreams.mp3",
+                                    "/sdcard/Music/Neon Mile.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "coffeehouse_chill",
+                        "song_titles_in_order": [
+                            "Warm Lanterns",
+                            "Maple Strings",
+                            "Soft Horizon",
+                            "Quiet Streetlights"
+                        ]
+                    },
+                    {
+                        "playlist_name": "night_drive",
+                        "song_titles_in_order": [
+                            "Highway Glow",
+                            "City Afterimage",
+                            "Dashboard Dreams",
+                            "Neon Mile"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "relative_or_abs": "setlists/coffeehouse_chill.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Warm Lanterns.mp3",
+                            "/sdcard/Music/Maple Strings.mp3",
+                            "/sdcard/Music/Soft Horizon.mp3",
+                            "/sdcard/Music/Quiet Streetlights.mp3"
+                        ]
+                    },
+                    {
+                        "relative_or_abs": "setlists/night_drive.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Highway Glow.mp3",
+                            "/sdcard/Music/City Afterimage.mp3",
+                            "/sdcard/Music/Dashboard Dreams.mp3",
+                            "/sdcard/Music/Neon Mile.mp3"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium: still 2 target setlists under Downloads/setlists/ but each has 4 tracks (higher operational volume than easy). Added 3 noise txt files (archive folder, README, and a similarly named draft) and 6 noise library tracks including near-duplicates (e.g., Neon Mile vs Neon Miles; Quiet Streetlights vs Quiet Streetlight) to require careful matching while keeping the same workflow and outputs."
+        }
+    ]
+}

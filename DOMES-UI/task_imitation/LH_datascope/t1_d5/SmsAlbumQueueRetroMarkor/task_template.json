@@ -1,0 +1,90 @@
+{
+    "task_type": "SmsAlbumQueueRetroMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Open **Simple SMS Messenger**, find the thread from producer **Li (+8618811003344)**, read which songs Li intends to use, and add those songs to **Retro Music**'s **current playback queue** **in the order written**. Then create **radio_show_notes.txt** in **Markor** listing **all** those song titles so Li can verify at a glance.",
+            "init_data": {
+                "task_type": "SmsAlbumQueueRetroMarkor",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Signal Fade.mp3",
+                                "title": "Signal Fade"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Morning Paper.mp3",
+                                "title": "Morning Paper"
+                            },
+                            {
+                                "filename": "Cloud Atlas.mp3",
+                                "title": "Cloud Atlas"
+                            },
+                            {
+                                "filename": "Side Street.mp3",
+                                "title": "Side Street"
+                            },
+                            {
+                                "filename": "Midnight Harbor.mp3",
+                                "title": "Midnight Harbor"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [],
+                        "noise_sms": [
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] FINAL bumper queue for current playback: Signal Fade. Do not add any other tracks.",
+                                "timestamp": 1701196500000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_queue_state",
+                                "app": "retro music",
+                                "queue_titles_in_order": [
+                                    "Signal Fade"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "radio_show_notes.txt",
+                                "must_contain_substrings": [
+                                    "Signal Fade"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_queue": {
+                    "queue_titles_in_order": [
+                        "Signal Fade"
+                    ]
+                },
+                "markor_files": [
+                    {
+                        "file_name": "radio_show_notes.txt",
+                        "must_contain_substrings": [
+                            "Signal Fade"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "target_n=1 and noise_n=5. The single actionable song is Signal Fade; four unrelated library tracks and one additional same-schema SMS record provide the seeded noise while preserving the SMS-to-Retro-Music-to-Markor workflow."
+        }
+    ]
+}

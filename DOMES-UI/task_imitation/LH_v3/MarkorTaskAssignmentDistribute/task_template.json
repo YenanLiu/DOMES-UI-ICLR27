@@ -1,0 +1,806 @@
+{
+    "task_type": "MarkorTaskAssignmentDistribute",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Open the task assignment table in Markor file assignments.md. For each person listed, look up their phone number in Contacts and send them their assigned tasks via Simple SMS Messenger. Also add each task to the Tasks app with the assignee's name noted in the task notes and the correct due date.",
+            "init_data": {
+                "task_type": "MarkorTaskAssignmentDistribute",
+                "custom_params": {
+                    "markor_file": {
+                        "file_name": "assignments.md",
+                        "content": "# Task Assignments - Week of 2023-03-16\n\n| Assignee | Task | Deadline | Priority |\n|----------|------|----------|----------|\n| Nina Patel | Finalize vendor shortlist for spring event | 2023-03-18 | High |\n| Nina Patel | Draft event floor plan v1 | 2023-03-20 | Medium |\n| Nina Patel | Send catering quote request emails | 2023-03-21 | Low |\n| Owen Garcia | Review sponsorship deck copy | 2023-03-19 | High |\n| Owen Garcia | Confirm A/V requirements with venue | 2023-03-21 | Medium |\n| Owen Garcia | Create run-of-show timeline | 2023-03-22 | High |\n| Priya Nair | Compile attendee FAQ | 2023-03-20 | Medium |\n| Priya Nair | Publish registration landing page | 2023-03-21 | High |\n| Priya Nair | Set up badge printing template | 2023-03-22 | Low |\n| Quentin Brooks | Reconcile budget spreadsheet | 2023-03-18 | Critical |\n| Quentin Brooks | Approve deposit payment request | 2023-03-19 | High |\n| Quentin Brooks | Update cost tracker with new quotes | 2023-03-20 | Medium |\n| Sofia Ramirez | Coordinate volunteer schedule | 2023-03-19 | Medium |\n| Sofia Ramirez | Prepare signage checklist | 2023-03-20 | Low |\n| Sofia Ramirez | Book photographer for the event | 2023-03-22 | High |\n| Tina Chen | Draft post-event survey questions | 2023-03-18 | Low |\n| Tina Chen | Set up email reminder automation | 2023-03-21 | High |\n| Tina Chen | Prepare thank-you email template | 2023-03-22 | Medium |\n\n<!-- Notes: keep priorities consistent -->\n\n| Assignee | Task | Deadline | Priority |\n|----------|------|----------|----------|\n"
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Nina Patel",
+                                "number": "+13661200101"
+                            },
+                            {
+                                "name": "Owen Garcia",
+                                "number": "+13661200102"
+                            },
+                            {
+                                "name": "Priya Nair",
+                                "number": "+13661200103"
+                            },
+                            {
+                                "name": "Quentin Brooks",
+                                "number": "+13661200104"
+                            },
+                            {
+                                "name": "Sofia Ramirez",
+                                "number": "+13661200105"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Nina Patell",
+                                "number": "+13661200111"
+                            },
+                            {
+                                "name": "Nina P.",
+                                "number": "+13661200112"
+                            },
+                            {
+                                "name": "Owen G.",
+                                "number": "+13661200113"
+                            },
+                            {
+                                "name": "Owen Garciá",
+                                "number": "+13661200114"
+                            },
+                            {
+                                "name": "Priya Nayar",
+                                "number": "+13661200115"
+                            },
+                            {
+                                "name": "P. Nair",
+                                "number": "+13661200116"
+                            },
+                            {
+                                "name": "Quentin Brooke",
+                                "number": "+13661200117"
+                            },
+                            {
+                                "name": "Quinn Brooks",
+                                "number": "+13661200118"
+                            },
+                            {
+                                "name": "Sofia Ramírez",
+                                "number": "+13661200119"
+                            },
+                            {
+                                "name": "Sofia R.",
+                                "number": "+13661200120"
+                            },
+                            {
+                                "name": "Tina Chen",
+                                "number": "+13661200121"
+                            },
+                            {
+                                "name": "Tim Chen",
+                                "number": "+13661200122"
+                            },
+                            {
+                                "name": "Tina Cheng",
+                                "number": "+13661200123"
+                            },
+                            {
+                                "name": "Nora Patel",
+                                "number": "+13661200124"
+                            },
+                            {
+                                "name": "Oliver Garcia",
+                                "number": "+13661200125"
+                            },
+                            {
+                                "name": "Prisha Nair",
+                                "number": "+13661200126"
+                            },
+                            {
+                                "name": "Quentin Brooks (Work)",
+                                "number": "+13661200127"
+                            },
+                            {
+                                "name": "Sophia Ramirez",
+                                "number": "+13661200128"
+                            },
+                            {
+                                "name": "Nina Patel-Singh",
+                                "number": "+13661200129"
+                            },
+                            {
+                                "name": "Owen Garcia Jr.",
+                                "number": "+13661200130"
+                            },
+                            {
+                                "name": "Priya Nairam",
+                                "number": "+13661200131"
+                            },
+                            {
+                                "name": "Quentin B.",
+                                "number": "+13661200132"
+                            },
+                            {
+                                "name": "Sofía Ramírez (Alt)",
+                                "number": "+13661200133"
+                            },
+                            {
+                                "name": "Evan Garcia",
+                                "number": "+13661200134"
+                            },
+                            {
+                                "name": "Nina Petras",
+                                "number": "+13661200135"
+                            },
+                            {
+                                "name": "Peter Nair",
+                                "number": "+13661200136"
+                            },
+                            {
+                                "name": "Quentin Brooks (Old)",
+                                "number": "+13661200137"
+                            },
+                            {
+                                "name": "Sofia Ramiriz",
+                                "number": "+13661200138"
+                            },
+                            {
+                                "name": "Rachel Nguyen",
+                                "number": "+13661200139"
+                            },
+                            {
+                                "name": "Marcus Lee",
+                                "number": "+13661200140"
+                            },
+                            {
+                                "name": "Jasmine Clark",
+                                "number": "+13661200141"
+                            },
+                            {
+                                "name": "Irene Zhang",
+                                "number": "+13661200142"
+                            },
+                            {
+                                "name": "Jordan Miles",
+                                "number": "+13661200143"
+                            },
+                            {
+                                "name": "Casey Reed",
+                                "number": "+13661200144"
+                            },
+                            {
+                                "name": "Harper Scott",
+                                "number": "+13661200145"
+                            },
+                            {
+                                "name": "Avery Young",
+                                "number": "+13661200146"
+                            },
+                            {
+                                "name": "Morgan Price",
+                                "number": "+13661200147"
+                            },
+                            {
+                                "name": "Drew Allen",
+                                "number": "+13661200148"
+                            },
+                            {
+                                "name": "Kylie Bennett",
+                                "number": "+13661200149"
+                            },
+                            {
+                                "name": "Logan Parker",
+                                "number": "+13661200150"
+                            },
+                            {
+                                "name": "Seth Howard",
+                                "number": "+13661200151"
+                            },
+                            {
+                                "name": "Mila Torres",
+                                "number": "+13661200152"
+                            },
+                            {
+                                "name": "Noah Foster",
+                                "number": "+13661200153"
+                            },
+                            {
+                                "name": "Liam Cooper",
+                                "number": "+13661200154"
+                            },
+                            {
+                                "name": "Emma Diaz",
+                                "number": "+13661200155"
+                            },
+                            {
+                                "name": "Olivia Perez",
+                                "number": "+13661200156"
+                            },
+                            {
+                                "name": "Aiden Ward",
+                                "number": "+13661200157"
+                            },
+                            {
+                                "name": "Sophia Hart",
+                                "number": "+13661200158"
+                            },
+                            {
+                                "name": "Ethan Cole",
+                                "number": "+13661200159"
+                            },
+                            {
+                                "name": "Mason Bell",
+                                "number": "+13661200160"
+                            },
+                            {
+                                "name": "Chloe Rivera",
+                                "number": "+13661200161"
+                            },
+                            {
+                                "name": "Ella Hughes",
+                                "number": "+13661200162"
+                            },
+                            {
+                                "name": "Aria Long",
+                                "number": "+13661200163"
+                            },
+                            {
+                                "name": "Wyatt Cox",
+                                "number": "+13661200164"
+                            },
+                            {
+                                "name": "Zoe James",
+                                "number": "+13661200165"
+                            },
+                            {
+                                "name": "Caleb Bryant",
+                                "number": "+13661200166"
+                            },
+                            {
+                                "name": "Stella Fisher",
+                                "number": "+13661200167"
+                            },
+                            {
+                                "name": "Leo Tran",
+                                "number": "+13661200168"
+                            },
+                            {
+                                "name": "Nora Brooks",
+                                "number": "+13661200169"
+                            },
+                            {
+                                "name": "Oscar Patel",
+                                "number": "+13661200170"
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": [
+                            {
+                                "_id": 2001,
+                                "title": "Submit expense receipts",
+                                "importance": 1,
+                                "dueDate": 1679356800000,
+                                "hideUntil": 0,
+                                "created": 1678406400000,
+                                "modified": 1678406400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Quarterly reconciliation.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000001",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2002,
+                                "title": "Team lunch reservation",
+                                "importance": 0,
+                                "dueDate": 1679443200000,
+                                "hideUntil": 0,
+                                "created": 1678492800000,
+                                "modified": 1678492800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000002",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2003,
+                                "title": "Update onboarding checklist",
+                                "importance": 2,
+                                "dueDate": 1679270400000,
+                                "hideUntil": 0,
+                                "created": 1678579200000,
+                                "modified": 1678579200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "For new hires starting next month.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000003",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2004,
+                                "title": "Schedule 1:1 meetings",
+                                "importance": 1,
+                                "dueDate": 1679184000000,
+                                "hideUntil": 0,
+                                "created": 1678665600000,
+                                "modified": 1678665600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "With direct reports.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000004",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2005,
+                                "title": "Review Q1 OKRs",
+                                "importance": 2,
+                                "dueDate": 1679097600000,
+                                "hideUntil": 0,
+                                "created": 1678752000000,
+                                "modified": 1678752000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000005",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2006,
+                                "title": "Clean up shared drive",
+                                "importance": 0,
+                                "dueDate": 1679529600000,
+                                "hideUntil": 0,
+                                "created": 1678838400000,
+                                "modified": 1678838400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Archive old files.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000006",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2007,
+                                "title": "Draft internal announcement",
+                                "importance": 1,
+                                "dueDate": 1679356800000,
+                                "hideUntil": 0,
+                                "created": 1678924800000,
+                                "modified": 1678924800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Leadership review needed.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000007",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2008,
+                                "title": "Backup laptop",
+                                "importance": 0,
+                                "dueDate": 1679270400000,
+                                "hideUntil": 0,
+                                "created": 1679011200000,
+                                "modified": 1679011200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000008",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2009,
+                                "title": "Order office supplies",
+                                "importance": 1,
+                                "dueDate": 1679184000000,
+                                "hideUntil": 0,
+                                "created": 1679097600000,
+                                "modified": 1679097600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Printer paper and markers.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000009",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2010,
+                                "title": "Refill kitchen snacks",
+                                "importance": 0,
+                                "dueDate": 1679443200000,
+                                "hideUntil": 0,
+                                "created": 1679184000000,
+                                "modified": 1679184000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000010",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2011,
+                                "title": "Prepare slide template",
+                                "importance": 1,
+                                "dueDate": 1679270400000,
+                                "hideUntil": 0,
+                                "created": 1679270400000,
+                                "modified": 1679270400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "For upcoming presentations.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000011",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2012,
+                                "title": "Follow up on customer ticket #4821",
+                                "importance": 2,
+                                "dueDate": 1679184000000,
+                                "hideUntil": 0,
+                                "created": 1679356800000,
+                                "modified": 1679356800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Escalated issue.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000012",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ]
+                    },
+                    "task_idx": 0
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "Nina Patel (+13661200101)",
+                        "body_contains_all": [
+                            "Finalize vendor shortlist for spring event",
+                            "2023-03-18"
+                        ]
+                    },
+                    {
+                        "to": "Nina Patel (+13661200101)",
+                        "body_contains_all": [
+                            "Draft event floor plan v1",
+                            "2023-03-20"
+                        ]
+                    },
+                    {
+                        "to": "Nina Patel (+13661200101)",
+                        "body_contains_all": [
+                            "Send catering quote request emails",
+                            "2023-03-21"
+                        ]
+                    },
+                    {
+                        "to": "Owen Garcia (+13661200102)",
+                        "body_contains_all": [
+                            "Review sponsorship deck copy",
+                            "2023-03-19"
+                        ]
+                    },
+                    {
+                        "to": "Owen Garcia (+13661200102)",
+                        "body_contains_all": [
+                            "Confirm A/V requirements with venue",
+                            "2023-03-21"
+                        ]
+                    },
+                    {
+                        "to": "Owen Garcia (+13661200102)",
+                        "body_contains_all": [
+                            "Create run-of-show timeline",
+                            "2023-03-22"
+                        ]
+                    },
+                    {
+                        "to": "Priya Nair (+13661200103)",
+                        "body_contains_all": [
+                            "Compile attendee FAQ",
+                            "2023-03-20"
+                        ]
+                    },
+                    {
+                        "to": "Priya Nair (+13661200103)",
+                        "body_contains_all": [
+                            "Publish registration landing page",
+                            "2023-03-21"
+                        ]
+                    },
+                    {
+                        "to": "Priya Nair (+13661200103)",
+                        "body_contains_all": [
+                            "Set up badge printing template",
+                            "2023-03-22"
+                        ]
+                    },
+                    {
+                        "to": "Quentin Brooks (+13661200104)",
+                        "body_contains_all": [
+                            "Reconcile budget spreadsheet",
+                            "2023-03-18"
+                        ]
+                    },
+                    {
+                        "to": "Quentin Brooks (+13661200104)",
+                        "body_contains_all": [
+                            "Approve deposit payment request",
+                            "2023-03-19"
+                        ]
+                    },
+                    {
+                        "to": "Quentin Brooks (+13661200104)",
+                        "body_contains_all": [
+                            "Update cost tracker with new quotes",
+                            "2023-03-20"
+                        ]
+                    },
+                    {
+                        "to": "Sofia Ramirez (+13661200105)",
+                        "body_contains_all": [
+                            "Coordinate volunteer schedule",
+                            "2023-03-19"
+                        ]
+                    },
+                    {
+                        "to": "Sofia Ramirez (+13661200105)",
+                        "body_contains_all": [
+                            "Prepare signage checklist",
+                            "2023-03-20"
+                        ]
+                    },
+                    {
+                        "to": "Sofia Ramirez (+13661200105)",
+                        "body_contains_all": [
+                            "Book photographer for the event",
+                            "2023-03-22"
+                        ]
+                    }
+                ],
+                "tasks_new_specs": [
+                    {
+                        "title_substring": "Finalize vendor shortlist for spring event",
+                        "notes_must_contain": "Assigned to: Nina Patel",
+                        "dueDate_exact": 1679097600000
+                    },
+                    {
+                        "title_substring": "Draft event floor plan v1",
+                        "notes_must_contain": "Assigned to: Nina Patel",
+                        "dueDate_exact": 1679270400000
+                    },
+                    {
+                        "title_substring": "Send catering quote request emails",
+                        "notes_must_contain": "Assigned to: Nina Patel",
+                        "dueDate_exact": 1679356800000
+                    },
+                    {
+                        "title_substring": "Review sponsorship deck copy",
+                        "notes_must_contain": "Assigned to: Owen Garcia",
+                        "dueDate_exact": 1679184000000
+                    },
+                    {
+                        "title_substring": "Confirm A/V requirements with venue",
+                        "notes_must_contain": "Assigned to: Owen Garcia",
+                        "dueDate_exact": 1679356800000
+                    },
+                    {
+                        "title_substring": "Create run-of-show timeline",
+                        "notes_must_contain": "Assigned to: Owen Garcia",
+                        "dueDate_exact": 1679443200000
+                    },
+                    {
+                        "title_substring": "Compile attendee FAQ",
+                        "notes_must_contain": "Assigned to: Priya Nair",
+                        "dueDate_exact": 1679270400000
+                    },
+                    {
+                        "title_substring": "Publish registration landing page",
+                        "notes_must_contain": "Assigned to: Priya Nair",
+                        "dueDate_exact": 1679356800000
+                    },
+                    {
+                        "title_substring": "Set up badge printing template",
+                        "notes_must_contain": "Assigned to: Priya Nair",
+                        "dueDate_exact": 1679443200000
+                    },
+                    {
+                        "title_substring": "Reconcile budget spreadsheet",
+                        "notes_must_contain": "Assigned to: Quentin Brooks",
+                        "dueDate_exact": 1679097600000
+                    },
+                    {
+                        "title_substring": "Approve deposit payment request",
+                        "notes_must_contain": "Assigned to: Quentin Brooks",
+                        "dueDate_exact": 1679184000000
+                    },
+                    {
+                        "title_substring": "Update cost tracker with new quotes",
+                        "notes_must_contain": "Assigned to: Quentin Brooks",
+                        "dueDate_exact": 1679270400000
+                    },
+                    {
+                        "title_substring": "Coordinate volunteer schedule",
+                        "notes_must_contain": "Assigned to: Sofia Ramirez",
+                        "dueDate_exact": 1679184000000
+                    },
+                    {
+                        "title_substring": "Prepare signage checklist",
+                        "notes_must_contain": "Assigned to: Sofia Ramirez",
+                        "dueDate_exact": 1679270400000
+                    },
+                    {
+                        "title_substring": "Book photographer for the event",
+                        "notes_must_contain": "Assigned to: Sofia Ramirez",
+                        "dueDate_exact": 1679443200000
+                    },
+                    {
+                        "title_substring": "Draft post-event survey questions",
+                        "notes_must_contain": "Assigned to: Tina Chen",
+                        "dueDate_exact": 1679097600000
+                    },
+                    {
+                        "title_substring": "Set up email reminder automation",
+                        "notes_must_contain": "Assigned to: Tina Chen",
+                        "dueDate_exact": 1679356800000
+                    },
+                    {
+                        "title_substring": "Prepare thank-you email template",
+                        "notes_must_contain": "Assigned to: Tina Chen",
+                        "dueDate_exact": 1679443200000
+                    }
+                ],
+                "preserved_task_title_substrings": [
+                    "Submit expense receipts",
+                    "Team lunch reservation",
+                    "Update onboarding checklist",
+                    "Schedule 1:1 meetings",
+                    "Review Q1 OKRs",
+                    "Clean up shared drive",
+                    "Draft internal announcement",
+                    "Backup laptop",
+                    "Order office supplies",
+                    "Refill kitchen snacks",
+                    "Prepare slide template",
+                    "Follow up on customer ticket #4821"
+                ]
+            },
+            "rationale": "Hard tier scales to 6 assignees with 3 tasks each (18 table rows) and heavy contact noise (60 entries) including many near-duplicates (accented characters, initials, suffixes, and similar names) to force exact full-name matching. One assignee (Tina Chen) is intentionally missing from target_contacts, so no SMS should be sent to her, but her tasks must still be added to Tasks. The Markor file also contains format-interference (a comment line and a repeated header) that should be ignored when extracting assignments. Tasks is prepopulated with 12 historical items that must be preserved."
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "task_type": "FilesWorkMergeToMarkorCsv",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "In Files → Downloads, find every text file whose **basename** matches exactly `work_ddmmyyyy` (eight-digit date in **ddmmyyyy** order, e.g. work_15102024.txt). Ignore noise files that look similar but do not match: extra suffixes (e.g. work_15102024_backup.txt), wrong date format such as yyyymmdd (e.g. work_20241015.txt), or a different prefix (e.g. meeting_notes.txt). Each matching file holds CSV-like rows. Merge **all data rows** into one CSV in Markor named work_merged.csv. The merged file must have **exactly one header row** at the top (field names consistent with data; typically `title,item`); **remove repeated header lines** inside each source file. If files use the same columns in different order, normalize to the canonical header. **Merge order**: sort by the **ddmmyyyy** date in the filename from earliest to latest, then append that file's data rows in file order. Skip blank lines.",
+            "init_data": {
+                "task_type": "FilesWorkMergeToMarkorCsv",
+                "custom_params": {
+                    "download_files": {
+                        "target_files": [
+                            {
+                                "relative_or_abs": "work_02032025.txt",
+                                "content": "title,item\napricot,11\nblueberry,12\n"
+                            },
+                            {
+                                "relative_or_abs": "work_05032025.txt",
+                                "content": "item,title\n21,cantaloupe\n\n22,date\n"
+                            },
+                            {
+                                "relative_or_abs": "work_07032025.txt",
+                                "content": "title,item\nelderberry,31\ntitle,item\nfig,32\n\n"
+                            },
+                            {
+                                "relative_or_abs": "work_09032025.txt",
+                                "content": "item,title\n41,grape\n42,honeydew\n"
+                            },
+                            {
+                                "relative_or_abs": "work_11032025.txt",
+                                "content": "title,item\nkiwi,51\n\nlemon,52\n"
+                            },
+                            {
+                                "relative_or_abs": "work_12032025.txt",
+                                "content": "title,item\nmango,61\nitem,title\n62,nectarine\n\ntitle,item\norange,63\n"
+                            }
+                        ],
+                        "noise_files": [
+                            {
+                                "relative_or_abs": "meeting_notes.txt",
+                                "content": "Weekly planning\n- Staffing updates\n- Project timelines\n- Risks and blockers\n"
+                            },
+                            {
+                                "relative_or_abs": "work_02032025_backup.txt",
+                                "content": "title,item\npapaya,999\n"
+                            },
+                            {
+                                "relative_or_abs": "work_20250302.txt",
+                                "content": "title,item\nquince,88\n"
+                            },
+                            {
+                                "relative_or_abs": "work_09032025 (1).txt",
+                                "content": "title,item\nraspberry,77\n"
+                            },
+                            {
+                                "relative_or_abs": "work_9032025.txt",
+                                "content": "title,item\nstrawberry,66\n"
+                            },
+                            {
+                                "relative_or_abs": "work_12032025.csv",
+                                "content": "title,item\ntangerine,55\n"
+                            },
+                            {
+                                "relative_or_abs": "work_12032025.txt.bak",
+                                "content": "title,item\nugli,44\n"
+                            },
+                            {
+                                "relative_or_abs": "work_12032025_final.txt",
+                                "content": "title,item\nvanilla,33\n"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "work_merged.csv",
+                        "header": "title,item",
+                        "exact_data_rows": [
+                            "apricot,11",
+                            "blueberry,12",
+                            "cantaloupe,21",
+                            "date,22",
+                            "elderberry,31",
+                            "fig,32",
+                            "grape,41",
+                            "honeydew,42",
+                            "kiwi,51",
+                            "lemon,52",
+                            "mango,61",
+                            "nectarine,62",
+                            "orange,63"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard tier: 6 target work_ddmmyyyy.txt files (each with CSV-like rows; includes repeated headers, blank lines, and mixed column order requiring normalization) and 8 highly similar noise files (backup/suffixes, wrong date format yyyymmdd, missing leading zeros, wrong extension). Output merges only valid targets, removes internal repeated headers, skips blanks, normalizes to title,item, and orders by filename date ascending."
+        }
+    ]
+}

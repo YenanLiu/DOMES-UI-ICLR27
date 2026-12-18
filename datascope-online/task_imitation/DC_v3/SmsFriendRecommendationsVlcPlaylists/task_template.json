@@ -1,0 +1,407 @@
+{
+    "task_type": "SmsFriendRecommendationsVlcPlaylists",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Different friends texted you recommended .mp4 filenames. Check whether each recommended video already exists in VLC. If a recommendation is not currently in VLC's available library, send that friend an SMS telling them the names of the files you are missing and ask them to forward those files to you. For entries that are already present, in the VLC app create one new playlist per recommender (named after that person) and add that friend's recommended videos that exist. ",
+            "cn_task_goal": "不同朋友用短信推荐了若干 .mp4 文件名。请判断他们推荐的视频是否已在 VLC 里存在。若某条推荐当前不在 VLC 可用片库中，请给对应朋友发短信，告诉他缺少的文件的名字，让他转发给我。对已经有的条目，请在 VLC 应用内按推荐人姓名各新建播放列表，把相应的这个朋友推荐的视频加进来。",
+            "init_data": {
+                "task_type": "SmsFriendRecommendationsVlcPlaylists",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613900330033",
+                                "message": "Maya: please include maya_city_night.mp4 and maya_rooftop_take.mp4 for the montage.",
+                                "timestamp": 1700700000000
+                            },
+                            {
+                                "number": "+8613900440044",
+                                "message": "It’s Leo — use leo_drone_pass.mp4, leo_street_cut.mp4, and leo_slowmo_spin.mp4.",
+                                "timestamp": 1700703600000
+                            },
+                            {
+                                "number": "+8613900550055",
+                                "message": "Nina here. Recommended: nina_cafe_scene.mp4 and nina_bus_window.mp4 (both .mp4).",
+                                "timestamp": 1700707200000
+                            },
+                            {
+                                "number": "+8613900660066",
+                                "message": "Owen: add owen_skate_line.mp4, owen_tunnel_pan.mp4, owen_sunrise_timelapse.mp4, and owen_river_walk.mp4.",
+                                "timestamp": 1700710800000
+                            },
+                            {
+                                "number": "+8613900770077",
+                                "message": "Priya: can you put priya_market_walk.mp4 and priya_train_platform.mp4 into the set?",
+                                "timestamp": 1700714400000
+                            },
+                            {
+                                "number": "+8613900880088",
+                                "message": "Quinn checking in — I suggest quinn_lake_reflection.mp4, quinn_forest_path.mp4, and quinn_night_lights.mp4.",
+                                "timestamp": 1700718000000
+                            },
+                            {
+                                "number": "+8613900990099",
+                                "message": "Rafael: please use rafael_bike_commute.mp4, rafael_bridge_sweep.mp4, rafael_graffiti_closeup.mp4, and rafael_clouds_roll.mp4.",
+                                "timestamp": 1700721600000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550001",
+                                "message": "Limited offer: download promo_blockbuster_2025.mp4 now and win rewards!",
+                                "timestamp": 1700725200000
+                            },
+                            {
+                                "number": "+10005550002",
+                                "message": "WINNER ALERT — claim free_movie_clip_0001.mp4 immediately!!!",
+                                "timestamp": 1700728800000
+                            },
+                            {
+                                "number": "+10005550003",
+                                "message": "Try our app: viral_trailer_bonus.mp4 (exclusive) — click link.",
+                                "timestamp": 1700732400000
+                            },
+                            {
+                                "number": "+10005550004",
+                                "message": "Flash sale: add quinn_night_light.mp4 to your cart (not a real file).",
+                                "timestamp": 1700736000000
+                            },
+                            {
+                                "number": "+10005550005",
+                                "message": "Promo: priya_train_platfrom.mp4 is trending! (spelled weird on purpose)",
+                                "timestamp": 1700739600000
+                            },
+                            {
+                                "number": "+10005550006",
+                                "message": "Advertisement: rafael_bridge_sweeps.mp4 available now (plural).",
+                                "timestamp": 1700743200000
+                            },
+                            {
+                                "number": "+10005550007",
+                                "message": "Get gift card: maya_rooftop_takes.mp4 — act fast!",
+                                "timestamp": 1700746800000
+                            },
+                            {
+                                "number": "+10005550008",
+                                "message": "Subscription notice: owen_sunrise_timelapses.mp4 is ready (fake).",
+                                "timestamp": 1700750400000
+                            },
+                            {
+                                "number": "+10005550009",
+                                "message": "Marketing: leo_drone_paas.mp4 leaked (typo).",
+                                "timestamp": 1700754000000
+                            },
+                            {
+                                "number": "+10005550010",
+                                "message": "Deal: nina_cafe_scenes.mp4 included with purchase.",
+                                "timestamp": 1700757600000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "maya_city_night.mp4"
+                            },
+                            {
+                                "filename": "leo_drone_pass.mp4"
+                            },
+                            {
+                                "filename": "leo_street_cut.mp4"
+                            },
+                            {
+                                "filename": "nina_cafe_scene.mp4"
+                            },
+                            {
+                                "filename": "owen_skate_line.mp4"
+                            },
+                            {
+                                "filename": "owen_tunnel_pan.mp4"
+                            },
+                            {
+                                "filename": "priya_market_walk.mp4"
+                            },
+                            {
+                                "filename": "quinn_lake_reflection.mp4"
+                            },
+                            {
+                                "filename": "quinn_forest_path.mp4"
+                            },
+                            {
+                                "filename": "rafael_bike_commute.mp4"
+                            },
+                            {
+                                "filename": "rafael_bridge_sweep.mp4"
+                            },
+                            {
+                                "filename": "rafael_graffiti_closeup.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "orphan_broll_park_01.mp4"
+                            },
+                            {
+                                "filename": "orphan_broll_park_02.mp4"
+                            },
+                            {
+                                "filename": "orphan_broll_city_03.mp4"
+                            },
+                            {
+                                "filename": "orphan_broll_city_04.mp4"
+                            },
+                            {
+                                "filename": "orphan_travel_clip_05.mp4"
+                            },
+                            {
+                                "filename": "orphan_travel_clip_06.mp4"
+                            },
+                            {
+                                "filename": "orphan_food_clip_07.mp4"
+                            },
+                            {
+                                "filename": "orphan_food_clip_08.mp4"
+                            },
+                            {
+                                "filename": "orphan_animals_clip_09.mp4"
+                            },
+                            {
+                                "filename": "orphan_animals_clip_10.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Maya",
+                                "song_titles_in_order": [
+                                    "maya_city_night.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Leo",
+                                "song_titles_in_order": [
+                                    "leo_drone_pass.mp4",
+                                    "leo_street_cut.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Nina",
+                                "song_titles_in_order": [
+                                    "nina_cafe_scene.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Owen",
+                                "song_titles_in_order": [
+                                    "owen_skate_line.mp4",
+                                    "owen_tunnel_pan.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Priya",
+                                "song_titles_in_order": [
+                                    "priya_market_walk.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Quinn",
+                                "song_titles_in_order": [
+                                    "quinn_lake_reflection.mp4",
+                                    "quinn_forest_path.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Rafael",
+                                "song_titles_in_order": [
+                                    "rafael_bike_commute.mp4",
+                                    "rafael_bridge_sweep.mp4",
+                                    "rafael_graffiti_closeup.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613900330033",
+                                "body_contains_all": [
+                                    "maya_rooftop_take"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613900440044",
+                                "body_contains_all": [
+                                    "leo_slowmo_spin"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613900550055",
+                                "body_contains_all": [
+                                    "nina_bus_window"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613900660066",
+                                "body_contains_all": [
+                                    "owen_sunrise_timelapse",
+                                    "owen_river_walk"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613900770077",
+                                "body_contains_all": [
+                                    "priya_train_platform"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613900880088",
+                                "body_contains_all": [
+                                    "quinn_night_lights"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613900990099",
+                                "body_contains_all": [
+                                    "rafael_clouds_roll"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Maya",
+                        "items_in_order": [
+                            "maya_city_night.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Leo",
+                        "items_in_order": [
+                            "leo_drone_pass.mp4",
+                            "leo_street_cut.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Nina",
+                        "items_in_order": [
+                            "nina_cafe_scene.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Owen",
+                        "items_in_order": [
+                            "owen_skate_line.mp4",
+                            "owen_tunnel_pan.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Priya",
+                        "items_in_order": [
+                            "priya_market_walk.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Quinn",
+                        "items_in_order": [
+                            "quinn_lake_reflection.mp4",
+                            "quinn_forest_path.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Rafael",
+                        "items_in_order": [
+                            "rafael_bike_commute.mp4",
+                            "rafael_bridge_sweep.mp4",
+                            "rafael_graffiti_closeup.mp4"
+                        ]
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "address": "+8613900330033",
+                        "body_contains_all": [
+                            "maya_rooftop_take.mp4"
+                        ]
+                    },
+                    {
+                        "address": "+8613900440044",
+                        "body_contains_all": [
+                            "leo_slowmo_spin.mp4"
+                        ]
+                    },
+                    {
+                        "address": "+8613900550055",
+                        "body_contains_all": [
+                            "nina_bus_window.mp4"
+                        ]
+                    },
+                    {
+                        "address": "+8613900660066",
+                        "body_contains_all": [
+                            "owen_sunrise_timelapse.mp4",
+                            "owen_river_walk.mp4"
+                        ]
+                    },
+                    {
+                        "address": "+8613900770077",
+                        "body_contains_all": [
+                            "priya_train_platform.mp4"
+                        ]
+                    },
+                    {
+                        "address": "+8613900880088",
+                        "body_contains_all": [
+                            "quinn_night_lights.mp4"
+                        ]
+                    },
+                    {
+                        "address": "+8613900990099",
+                        "body_contains_all": [
+                            "rafael_clouds_roll.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard variant: 7 recommendation threads with 18 total recommended .mp4 filenames. 7 missing recommendations across multiple friends require SMS requests (including one friend missing two files). High-noise setting: 10 promotional/typo SMS distractors with near-similar filenames. VLC library includes 12 real tracks plus 10 unrelated noise tracks that must not be added to any playlist. Scenario rephrased as montage recommendations but workflow unchanged."
+        }
+    ]
+}

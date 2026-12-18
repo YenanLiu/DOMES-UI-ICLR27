@@ -1,0 +1,61 @@
+{
+    "task_type": "SmsWorkPlanToMarkorTodo",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "I received several work plan SMS messages from Mike. Please help me organize them into a Markor todo file named work_plan_todo.md, with each task item formatted as a markdown checkbox item (e.g. - [ ] task item).",
+            "cn_task_goal": "我收到了 Mike 发来的几条工作计划短信。请帮我把它们整理到一个名为 work_plan_todo.md 的 Markor 待办文件中，并将每个任务条目格式化为 Markdown 复选框条目（例如：- [ ] 任务内容）。",
+            "init_data": {
+                "task_type": "SmsWorkPlanToMarkorTodo",
+                "custom_params": {
+                    "file_name": "work_plan_todo.md",
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Mike",
+                                "number": "+13661234567",
+                                "message": "Work plan for today:\n1) Update the onboarding checklist for new hires\n2) Send the revised invoice to Northwind",
+                                "timestamp": 1789344000000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110021",
+                                "message": "Are we still on for coffee this afternoon?",
+                                "timestamp": 1789340400000
+                            },
+                            {
+                                "sender_name": "Carrier",
+                                "number": "611",
+                                "message": "Free Msg: Your bill is ready. Visit your account to view details.",
+                                "timestamp": 1789340800000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "work_plan_todo.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Update the onboarding checklist for new hires",
+                                    "- [ ] Send the revised invoice to Northwind"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "file_name": "work_plan_todo.md",
+                "expected_content": "- [ ] Update the onboarding checklist for new hires\n- [ ] Send the revised invoice to Northwind\n"
+            },
+            "rationale": "easy_1 stays below the template easy ceiling: 1 target SMS from Mike (single target subgroup) with only 2 task items (≈40–50% of easy’s 2–3), plus 2 clearly unrelated noise SMS messages (within 1–2 noise range). No near-duplicate senders or trap-like messages; the agent only needs to extract the two numbered items and write them as markdown checkboxes into work_plan_todo.md."
+        }
+    ]
+}

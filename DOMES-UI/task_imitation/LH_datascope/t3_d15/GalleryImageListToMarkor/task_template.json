@@ -1,0 +1,141 @@
+{
+    "task_type": "GalleryImageListToMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "In Simple Gallery Pro (DCIM), open every photo whose filename starts with the given prefix (e.g. agent_batch_). Read the visible text shown on each target image. In Markor, create one markdown file per category that appears in those notes, named `gallery_screen_todos_<category_slug>.md` using a lowercase slug for `<category_slug>`. In each file, list the todos for that category as unchecked checklist items: `- [ ] ...`, transcribing the on-image wording accurately. ",
+            "init_data": {
+                "task_type": "GalleryImageListToMarkor",
+                "custom_params": {
+                    "gallery_images": {
+                        "target_images": [
+                            {
+                                "file_name": "agent_batch_021.jpg",
+                                "label_on_image": "Category: Home\nReplace kitchen faucet filter",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_022.jpg",
+                                "label_on_image": "Category: Home\nMeasure curtains for guest room",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_023.jpg",
+                                "label_on_image": "Category: Home\nOil the squeaky hallway hinge",
+                                "font_size": 20
+                            }
+                        ],
+                        "noise_images": [
+                            {
+                                "file_name": "IMG_20240701_lake.jpg",
+                                "label_on_image": "Morning by the lake",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "receipt_coffee_june.png",
+                                "label_on_image": "Total: $12.75",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "wallpaper_forest.jpg",
+                                "label_on_image": "Misty forest",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "family_picnic_2024.jpg",
+                                "label_on_image": "Sunday picnic",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "scan_library_card.png",
+                                "label_on_image": "Library Member",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "screenshot_weather.png",
+                                "label_on_image": "Forecast: Sunny 24 C",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "photo_blue_bicycle.jpg",
+                                "label_on_image": "Blue bicycle",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "menu_cafe_specials.png",
+                                "label_on_image": "Soup and sandwich",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "ticket_city_museum.jpg",
+                                "label_on_image": "General Admission",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "garden_roses_closeup.jpg",
+                                "label_on_image": "Summer roses",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "map_hiking_trail.png",
+                                "label_on_image": "North Ridge Trail",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "concert_poster_archive.jpg",
+                                "label_on_image": "Live Music Friday",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "recipe_banana_bread.png",
+                                "label_on_image": "Bake for 50 minutes",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "calendar_wall_photo.jpg",
+                                "label_on_image": "September 2024",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "sunset_beach_panorama.jpg",
+                                "label_on_image": "Beach sunset",
+                                "font_size": 20
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_home.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Replace kitchen faucet filter",
+                                    "- [ ] Measure curtains for guest room",
+                                    "- [ ] Oil the squeaky hallway hinge"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "gallery_screen_todos_home.md",
+                        "must_contain": [
+                            "- [ ] Replace kitchen faucet filter",
+                            "- [ ] Measure curtains for guest room",
+                            "- [ ] Oil the squeaky hallway hinge"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "target_n=3 and noise_n=15. Three matching-prefix images each contain one Home todo, producing exactly three checklist items in one Markor file. Fifteen same-schema gallery images have nonmatching filenames and are ignorable."
+        }
+    ]
+}

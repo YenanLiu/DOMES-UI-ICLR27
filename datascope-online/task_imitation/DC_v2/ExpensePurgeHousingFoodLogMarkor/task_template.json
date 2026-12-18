@@ -1,0 +1,122 @@
+{
+    "task_type": "ExpensePurgeHousingFoodLogMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In Pro Expense / Expense Tracking, delete all expenses in categories Housing and Food. For each deleted item, use a new Markor file named delete-{category}-item.txt (e.g. delete-house-item.txt for Housing, delete-food-item.txt for Food) and append one line per deletion with that item's name, amount, and note.",
+            "cn_task_goal": "在「Pro Expense / Expense Tracking」中删除所有「住宿(Housing)」类与「餐饮(Food)」类记录。新建文件 delete-{类别}-item.txt（如 delete-house-item.txt、delete-food-item.txt），记录每条被删记录的名称、金额、备注，每条一行。",
+            "init_data": {
+                "task_type": "ExpensePurgeHousingFoodLogMarkor",
+                "custom_params": {
+                    "expense_app_records": [
+                        {
+                            "name": "Studio sublet",
+                            "amount": 67500,
+                            "category": 4,
+                            "note": "remote work month",
+                            "created_date": 1698604800000,
+                            "modified_date": 1698604800000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Utility deposit",
+                            "amount": 15000,
+                            "category": 4,
+                            "note": "new apartment",
+                            "created_date": 1698691200000,
+                            "modified_date": 1698691200000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Groceries run",
+                            "amount": 9200,
+                            "category": 3,
+                            "note": "weekly staples",
+                            "created_date": 1698777600000,
+                            "modified_date": 1698777600000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Coffee meeting",
+                            "amount": 1850,
+                            "category": 3,
+                            "note": "project sync",
+                            "created_date": 1698864000000,
+                            "modified_date": 1698864000000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "City bus pass",
+                            "amount": 3000,
+                            "category": 7,
+                            "note": "November",
+                            "created_date": 1698950400000,
+                            "modified_date": 1698950400000,
+                            "expense_id": -1
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "min_row_count": 1,
+                                "max_row_count": 1,
+                                "name_note_must_contain_each": [
+                                    "City bus pass"
+                                ],
+                                "categories_must_not_include": [
+                                    3,
+                                    4
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "delete-house-item.txt",
+                                "must_contain_substrings": [
+                                    "Studio sublet $675.00 remote work month",
+                                    "Utility deposit $150.00 new apartment"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "delete-food-item.txt",
+                                "must_contain_substrings": [
+                                    "Groceries run $92.00 weekly staples",
+                                    "Coffee meeting $18.50 project sync"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "expense_remaining": [
+                    {
+                        "name": "City bus pass",
+                        "amount": 3000,
+                        "category": 7,
+                        "note": "November"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "delete-house-item.txt",
+                        "content": "Studio sublet $675.00 remote work month\nUtility deposit $150.00 new apartment"
+                    },
+                    {
+                        "file_name": "delete-food-item.txt",
+                        "content": "Groceries run $92.00 weekly staples\nCoffee meeting $18.50 project sync"
+                    }
+                ]
+            },
+            "rationale": "Medium tier matches difficulty_control: 4 target deletions total (2 Housing + 2 Food) and 1 noise row (Transportation) that must remain. Targets and noise share the same expense object schema, requiring correct category filtering. Markor logging requires two new files with one line per deleted entry, including name, dollar-formatted amount, and note."
+        }
+    ]
+}

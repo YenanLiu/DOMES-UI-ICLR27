@@ -1,0 +1,159 @@
+{
+    "task_type": "GalleryVlcArtistPlaylistsFromImages",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "In Simple Gallery Pro (DCIM), open every photo whose filename starts with the prefix 'artist_'. Each image shows an artist name and the list of video filenames belonging to that artist. For each artist, create a VLC playlist named after the artist containing exactly those video files in the listed order. Then create one Markor markdown file per artist, named `artist_playlist_<artist_slug>.md` (lowercase slug of the artist name, spaces replaced with underscores), listing each video filename on its own line.",
+            "init_data": {
+                "task_type": "GalleryVlcArtistPlaylistsFromImages",
+                "custom_params": {
+                    "gallery_images": {
+                        "target_images": [
+                            {
+                                "file_name": "artist_101.jpg",
+                                "label_on_image": "Artist: Maya Brooks\n1. artist_maya_01.mp4\n2. artist_maya_02.mp4\n3. artist_maya_03.mp4",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "artist_102.jpg",
+                                "label_on_image": "Artist: Leo Grant\n1. artist_leo_01.mp4\n2. artist_leo_02.mp4\n3. artist_leo_03.mp4",
+                                "font_size": 20
+                            }
+                        ],
+                        "noise_images": [
+                            {
+                                "file_name": "family_picnic.jpg",
+                                "label_on_image": "Sunday Picnic"
+                            },
+                            {
+                                "file_name": "garden_notes.png",
+                                "label_on_image": "Water tomatoes on Friday"
+                            }
+                        ]
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "artist_maya_01.mp4"
+                            },
+                            {
+                                "filename": "artist_maya_02.mp4"
+                            },
+                            {
+                                "filename": "artist_maya_03.mp4"
+                            },
+                            {
+                                "filename": "artist_leo_01.mp4"
+                            },
+                            {
+                                "filename": "artist_leo_02.mp4"
+                            },
+                            {
+                                "filename": "artist_leo_03.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "wildlife_documentary.mp4"
+                            },
+                            {
+                                "filename": "cooking_tutorial.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "artist_playlist_maya_brooks.md",
+                                "must_contain_substrings": [
+                                    "artist_maya_01.mp4",
+                                    "artist_maya_02.mp4",
+                                    "artist_maya_03.mp4"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "artist_playlist_leo_grant.md",
+                                "must_contain_substrings": [
+                                    "artist_leo_01.mp4",
+                                    "artist_leo_02.mp4",
+                                    "artist_leo_03.mp4"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Maya Brooks",
+                                "song_titles_in_order": [
+                                    "artist_maya_01.mp4",
+                                    "artist_maya_02.mp4",
+                                    "artist_maya_03.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Leo Grant",
+                                "song_titles_in_order": [
+                                    "artist_leo_01.mp4",
+                                    "artist_leo_02.mp4",
+                                    "artist_leo_03.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "artist_playlist_maya_brooks.md",
+                        "must_contain": [
+                            "artist_maya_01.mp4",
+                            "artist_maya_02.mp4",
+                            "artist_maya_03.mp4"
+                        ]
+                    },
+                    {
+                        "file_name": "artist_playlist_leo_grant.md",
+                        "must_contain": [
+                            "artist_leo_01.mp4",
+                            "artist_leo_02.mp4",
+                            "artist_leo_03.mp4"
+                        ]
+                    }
+                ],
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Maya Brooks",
+                        "items_in_order": [
+                            "artist_maya_01.mp4",
+                            "artist_maya_02.mp4",
+                            "artist_maya_03.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Leo Grant",
+                        "items_in_order": [
+                            "artist_leo_01.mp4",
+                            "artist_leo_02.mp4",
+                            "artist_leo_03.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_3 uses two target artist groups with three videos each, remaining within the template’s easy ceiling. Four clearly distinct distractors are included: two gallery images without the artist_ prefix and two unrelated VLC videos. No near-duplicates or trap records are present."
+        }
+    ]
+}

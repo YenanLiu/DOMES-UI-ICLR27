@@ -1,0 +1,233 @@
+{
+    "task_type": "SmsFamilyRecipeToBroccoli",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In Simple SMS Messenger, find **last week's** recipe texts from **friends and family** for the **family New Year's Eve dinner**. Enter each kept recipe into Broccoli — use **`[New Year's Eve]`** as the bracket tag at the start of the title, then fill in ingredients and steps. Create **weekend_cook_plan.md** in Markor listing every dish name and your **weekend prep schedule** (Saturday and Sunday). Finally **SMS those same contacts who texted you recipes last week**: send the full menu, **ask them to review the New Year's Eve dinner menu**, and **ask whether they have any new recipes** to add.",
+            "cn_task_goal": "把短信里上个周朋友和家人发送的年夜饭菜谱录入 Broccoli，添加每个菜单的时候标题加上 [年夜饭] 标识。每条保留的菜谱应在 Broccoli 中建一条（标题、用料、步骤）。再在 Markor 新建 weekend_cook_plan.md，汇总本次收录的所有菜名、周末准备时间安排。最后将所有菜单发给上周给我发过菜谱短信的朋友和家人，让他们看一下年夜饭的菜单，并询问他们是否还有新的食谱添加进来。",
+            "init_data": {
+                "task_type": "SmsFamilyRecipeToBroccoli",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613809012345",
+                                "message": "Hey — Aunt May's sticky rice dumplings for the New Year's Eve dinner.\nIngredients: glutinous rice 500g, pork belly 200g, shiitake mushrooms 6, salted egg yolks 4, soy sauce 2 tbsp.\nDirections: soak rice 2 hrs; stir-fry filling; wrap and steam 45 min.\n— Aunt May",
+                                "timestamp": 1699111000000
+                            },
+                            {
+                                "number": "+8613956789012",
+                                "message": "From Cousin Leo: garlic butter shrimp for the New Year's Eve Saturday dinner.\nIngredients: shrimp 450g, butter 60g, garlic 5 cloves, lemon 1, parsley, salt, pepper.\nDirections: sauté garlic in butter; add shrimp 3–4 min; finish with lemon.\n— Leo",
+                                "timestamp": 1699148000000
+                            },
+                            {
+                                "number": "+8613678901234",
+                                "message": "Dad's slow-cooked beef stew for the New Year's Eve Sunday dinner.\nIngredients: beef chuck 800g, onions 2, carrots 3, potatoes 3, tomato paste 2 tbsp, bay leaf, broth.\nDirections: brown beef; simmer low 2.5 hours; add veg last 40 min.\nLove, Dad",
+                                "timestamp": 1699192000000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550111",
+                                "message": "Your verification code is 381029. Do not share it with anyone.",
+                                "timestamp": 1699200000000
+                            },
+                            {
+                                "number": "+10005550199",
+                                "message": "FLASH SALE: 50% off sneakers today only. Tap here to unsubscribe.",
+                                "timestamp": 1699250000000
+                            },
+                            {
+                                "number": "+10005550444",
+                                "message": "Your package is on hold. Pay a CNY 3 fee via this link or lose the shipment.",
+                                "timestamp": 1699265000000
+                            },
+                            {
+                                "number": "+10005550777",
+                                "message": "Reminder: dentist appointment Tue 10:30 at River Dental.",
+                                "timestamp": 1699270000000
+                            },
+                            {
+                                "number": "+10005550999",
+                                "message": "Bank notice: your statement is ready. Log in to view details.",
+                                "timestamp": 1699275000000
+                            },
+                            {
+                                "number": "+10005550222",
+                                "message": "Recipe idea: weekday oatmeal bowl — oats, banana, honey. (Not for New Year's Eve dinner.)",
+                                "timestamp": 1699280000000
+                            }
+                        ]
+                    },
+                    "markor_noise_files": [
+                        {
+                            "file_name": "daily_meal_log.md",
+                            "content": "# Daily meal log\n- Monday lunch: leftover rice and egg\n- Tuesday dinner: noodle soup\n- Wednesday: takeout\n"
+                        },
+                        {
+                            "file_name": "grocery_list.md",
+                            "content": "# Weekly groceries\n- eggs x12\n- milk 2L\n- bread\n- apples\n- vegetables\n"
+                        },
+                        {
+                            "file_name": "workout_notes.md",
+                            "content": "# Workout notes\n- Squats 3x10\n- Pushups 3x12\n- Stretching 15 min\n"
+                        }
+                    ],
+                    "recipe_app_records": [
+                        {
+                            "title": "Braised pork belly",
+                            "ingredients": "pork belly 500g, soy sauce 3 tbsp, sugar 2 tbsp, ginger, star anise, cooking wine",
+                            "directions": "Blanch pork belly; braise with soy sauce, sugar and spices on low heat for 1.5 hours until tender.",
+                            "servings": "4",
+                            "preparationTime": "100 min",
+                            "recipeId": -1
+                        },
+                        {
+                            "title": "Green bean stir-fry",
+                            "ingredients": "green beans 300g, garlic 3 cloves, chili flakes, soy sauce, sesame oil",
+                            "directions": "Blanch beans 2 minutes; stir-fry with garlic and chili until fragrant; season with soy sauce.",
+                            "servings": "2",
+                            "preparationTime": "15 min",
+                            "recipeId": -1
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 5,
+                                "max_row_count": 5,
+                                "title_must_contain_each": [
+                                    "[New Year's Eve] Aunt May's sticky rice dumplings",
+                                    "[New Year's Eve] garlic butter shrimp",
+                                    "[New Year's Eve] Dad's slow-cooked beef stew",
+                                    "Braised pork belly",
+                                    "Green bean stir-fry"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "glutinous rice",
+                                    "shrimp",
+                                    "butter",
+                                    "garlic",
+                                    "beef"
+                                ],
+                                "recipe_text_must_contain_each": [
+                                    "steam 45 min",
+                                    "3–4 min",
+                                    "2.5 hours"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "weekend_cook_plan.md",
+                                "must_contain_substrings": [
+                                    "Aunt May's sticky rice dumplings",
+                                    "garlic butter shrimp",
+                                    "slow-cooked beef stew",
+                                    "Saturday",
+                                    "Sunday"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613809012345",
+                                "body_contains_all": [
+                                    "New Year's Eve",
+                                    "Aunt May's sticky rice dumplings",
+                                    "new recipe"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613956789012",
+                                "body_contains_all": [
+                                    "New Year's Eve",
+                                    "garlic butter shrimp",
+                                    "new recipe"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613678901234",
+                                "body_contains_all": [
+                                    "New Year's Eve",
+                                    "slow-cooked beef stew",
+                                    "new recipe"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "weekend_cook_plan.md",
+                        "must_contain": [
+                            "Aunt May's sticky rice dumplings",
+                            "garlic butter shrimp",
+                            "slow-cooked beef stew",
+                            "Saturday",
+                            "Sunday"
+                        ]
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+8613809012345",
+                        "body_must_contain": [
+                            "New Year's Eve",
+                            "Aunt May's sticky rice dumplings",
+                            "new recipe"
+                        ]
+                    },
+                    {
+                        "to": "+8613956789012",
+                        "body_must_contain": [
+                            "New Year's Eve",
+                            "garlic butter shrimp",
+                            "new recipe"
+                        ]
+                    },
+                    {
+                        "to": "+8613678901234",
+                        "body_must_contain": [
+                            "New Year's Eve",
+                            "slow-cooked beef stew",
+                            "new recipe"
+                        ]
+                    }
+                ],
+                "recipes_added": [
+                    {
+                        "min_row_count": 5,
+                        "max_row_count": 5,
+                        "title_must_contain_each": [
+                            "[New Year's Eve] Aunt May's sticky rice dumplings",
+                            "[New Year's Eve] garlic butter shrimp",
+                            "[New Year's Eve] Dad's slow-cooked beef stew",
+                            "Braised pork belly",
+                            "Green bean stir-fry"
+                        ],
+                        "ingredients_must_contain_each": [
+                            "glutinous rice",
+                            "shrimp",
+                            "butter",
+                            "garlic",
+                            "beef"
+                        ],
+                        "recipe_text_must_contain_each": [
+                            "steam 45 min",
+                            "3–4 min",
+                            "2.5 hours"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium: 3 target recipe SMS threads (aunt/cousin/dad) from last week; each must be added to Broccoli with the fixed bracket tag, included in the Markor weekend plan, and replied to via SMS. Noise increased to 6 SMS (some message-like and one recipe-themed but explicitly not for New Year's Eve) plus 3 pre-existing Markor files and 2 pre-existing Broccoli recipes to preserve. Counts are ~1.5× the easy template while keeping the same cross-app workflow and outputs."
+        }
+    ]
+}

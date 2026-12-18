@@ -1,0 +1,50 @@
+{
+    "task_type": "CallLogContactTodoMarkorSync",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "This morning you spoke with some clients on the phone. Open Phone call history and find numbers that already have a call record this morning (connected / already reached). Then open contact_todo.md in Markor and delete the todo lines for those completed contacts; keep only items that are still pending. For each person you still need to contact, create one task in Tasks — the task title must contain both the person's name and their phone number, and the due date must be set to the day after tomorrow at noon (12:00).",
+            "init_data": {
+                "task_type": "CallLogContactTodoMarkorSync",
+                "custom_params": {
+                    "call_log": {
+                        "call_specs": [
+                            {
+                                "number": "+13669001421",
+                                "call_count": 1,
+                                "duration_sec": 64,
+                                "type": 2
+                            }
+                        ]
+                    },
+                    "markor_file": {
+                        "file_name": "contact_todo.md",
+                        "content": "# Client follow-ups\n- [ ] Harbor & Co (+13669001421) — confirm deliverables\n- [ ] Juniper Partners (+13669001422) — request updated quote\n"
+                    }
+                }
+            },
+            "expected_output": {
+                "markor": {
+                    "file_name": "contact_todo.md",
+                    "header_line": "# Client follow-ups",
+                    "exact_data_rows": [
+                        "- [ ] Juniper Partners (+13669001422) — request updated quote"
+                    ]
+                },
+                "tasks": {
+                    "new_task_specs": [
+                        {
+                            "title": [
+                                "Juniper Partners",
+                                "+13669001422"
+                            ],
+                            "dueDate": 1697544000000
+                        }
+                    ]
+                }
+            },
+            "rationale": "Easy_1 scales below the template easy ceiling: 2 todo lines (vs easy=3) and 1 completed call (easy=1). No extra noisy/near-duplicate entries are added; the single call log entry directly matches one Markor todo line by phone number, leaving exactly one pending contact that must remain in Markor and be added as a single Tasks item due the day after tomorrow at 12:00."
+        }
+    ]
+}

@@ -1,0 +1,153 @@
+{
+    "task_type": "SmsPotluckRecipeBroccoliCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Coworkers sent **several texts** about the **same office potluck**. When a message contains a **recipe**, add it to **Broccoli** from that text (title, ingredients, steps). Read **Downloads/office/potluck_kitchen.txt** if present and fold **building and floor** details into the calendar event **notes** together with the SMS highlights. Create a **new calendar event** on the **potluck day** in the **correct time window**, with **Potluck** in the title. **Do not remove** unrelated personal events already on the calendar. **Send your colleagues an SMS** that includes the **kitchen notice wording** (building/floor and any rules from that file) so the group shares the same details.",
+            "init_data": {
+                "task_type": "SmsPotluckRecipeBroccoliCalendar",
+                "custom_params": {
+                    "download_nested_files": [],
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613910204455",
+                                "message": "Reminder: office potluck Tue Nov 12, 6:15pm in Building D, 9F pantry. Bring a dessert if you can.",
+                                "timestamp": 1699792000000
+                            },
+                            {
+                                "number": "+8613910204455",
+                                "message": "Recipe detail — Apple crisp potluck: apples 5, oats 80g, brown sugar 60g, butter 50g, cinnamon, pinch of salt. Toss, top, bake 375F ~30 min until bubbly.",
+                                "timestamp": 1699800000000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550991",
+                                "message": "Your subscription is expiring soon. Renew now to avoid interruption.",
+                                "timestamp": 1699810000000
+                            },
+                            {
+                                "number": "+10005550662",
+                                "message": "Community yard sale this weekend 10am-2pm at River Park.",
+                                "timestamp": 1699812000000
+                            },
+                            {
+                                "number": "+10005550333",
+                                "message": "Dinner reservation confirmed for Sat 7:00pm. Reply YES to confirm.",
+                                "timestamp": 1699814000000
+                            }
+                        ]
+                    },
+                    "calendar_events": {
+                        "target_events": [],
+                        "noise_events": [
+                            {
+                                "year": 2024,
+                                "month": 11,
+                                "day": 11,
+                                "hour": 10,
+                                "title": "Eye exam",
+                                "location": "Vision Center",
+                                "duration_mins": 40
+                            },
+                            {
+                                "year": 2024,
+                                "month": 11,
+                                "day": 12,
+                                "hour": 13,
+                                "title": "Project sync",
+                                "location": "Meeting Room 2",
+                                "duration_mins": 60
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 1,
+                                "max_row_count": 1,
+                                "title_must_contain_each": [
+                                    "Apple crisp potluck"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "apples",
+                                    "oats",
+                                    "brown sugar",
+                                    "butter"
+                                ]
+                            },
+                            {
+                                "kind": "calendar_state",
+                                "events_required": [
+                                    {
+                                        "title_must_contain_all": [
+                                            "Potluck"
+                                        ],
+                                        "description_contains_all": [
+                                            "6:15",
+                                            "dessert",
+                                            "Building D",
+                                            "9F"
+                                        ],
+                                        "start_ts_exact": 1731430500
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613910204455",
+                                "body_contains_all": [
+                                    "potluck",
+                                    "Building D",
+                                    "9F"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipes_added": [
+                    {
+                        "title": "Apple crisp potluck",
+                        "ingredients": "apples 5, oats 80g, brown sugar 60g, butter 50g, cinnamon, pinch of salt",
+                        "directions": "Toss, top, bake 375F ~30 min until bubbly."
+                    }
+                ],
+                "calendar_events": {
+                    "events_required": [
+                        {
+                            "title_must_contain_all": [
+                                "Potluck"
+                            ],
+                            "start_ts_exact": 1731430500,
+                            "description_contains_all": [
+                                "6:15",
+                                "dessert",
+                                "Building D",
+                                "9F"
+                            ]
+                        }
+                    ]
+                },
+                "sms_sent": [
+                    {
+                        "to": "+8613910204455",
+                        "body_must_contain": [
+                            "potluck",
+                            "Building D",
+                            "9F"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_3 stays within the easy ceiling: 2 target SMS (one reminder + one recipe), 0 download hint files, 2 noise calendar events, and 3 clearly unrelated noise SMS (no near-duplicate potluck traps). Scenario remains an office potluck; the agent must add one recipe to Broccoli, create a new Potluck calendar event at the specified time on Nov 12, and send an SMS summarizing the location details from the messages."
+        }
+    ]
+}

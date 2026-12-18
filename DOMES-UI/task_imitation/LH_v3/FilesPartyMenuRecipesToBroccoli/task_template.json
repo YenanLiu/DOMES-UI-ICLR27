@@ -1,0 +1,219 @@
+{
+    "task_type": "FilesPartyMenuRecipesToBroccoli",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Two-day party menu for **next weekend** (**Saturday mains** and **Sunday desserts**): they sit in **date-named folders** under Downloads. In **Files**, open each txt and add to Broccoli **only** lines that **start with `MENU:`** — each such line is one dish (name, **Ingredients**, **Directions**). **Do not** treat headings, bullet lists, or other text as dishes if the line does not begin with `MENU:`. Finally write **party_menu_list.md** in Markor listing **all dish names** from the party menu, **one name per line**.",
+            "init_data": {
+                "task_type": "FilesPartyMenuRecipesToBroccoli",
+                "custom_params": {
+                    "_task_counts": {
+                        "party_menu_target_folders_next_weekend": 2,
+                        "menu_recipes_to_enter": 10,
+                        "additional_download_files": 10
+                    },
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "party_menu/2025-06-07/sat_mains.txt",
+                                "content": "# Saturday — mains + savory bites\nMENU: Smoky chipotle sliders — Ingredients: ground beef 900g, slider buns 12, chipotle in adobo 2 tbsp, cheddar slices, onion 1, garlic 2 cloves, salt, pepper — Directions: mix beef with chipotle, onion, garlic; form patties, sear, melt cheese, assemble on buns.\nMENU: Garlic herb roasted cauliflower steaks — Ingredients: cauliflower 2 heads, olive oil, garlic 4 cloves, rosemary, thyme, lemon 1, salt — Directions: slice into steaks, brush oil and herbs, roast 425F 20–25 min, finish with lemon.\nMENU: One-pan sausage & peppers — Ingredients: Italian sausage 8 links, bell peppers 4, red onion 1, olive oil, oregano, crushed red pepper, salt — Directions: slice peppers/onion, toss with oil and seasoning, roast with sausages 400F about 30 min.\nMENU: Teriyaki salmon rice bowls — Ingredients: salmon fillets 1.2kg, soy sauce, mirin, brown sugar 2 tbsp, ginger, garlic, jasmine rice, scallions, sesame seeds — Directions: simmer sauce, glaze salmon and bake 12–15 min, serve over rice with scallions and sesame.\nMENU: Creamy tomato gnocchi bake — Ingredients: potato gnocchi 1kg, crushed tomatoes 400g, heavy cream 200ml, mozzarella 250g, basil, garlic, olive oil, salt — Directions: simmer tomato cream sauce, toss gnocchi, top mozzarella, bake 15 min until bubbly.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2025-06-08/sun_sweets.txt",
+                                "content": "# Sunday — desserts\nMENU: No-bake strawberry cheesecake cups — Ingredients: cream cheese 450g, graham crackers, butter 60g, sugar, vanilla, strawberries 500g, lemon juice — Directions: crush crackers with butter, press into cups, whip filling, fold in berries, chill 2 hours.\nMENU: Chocolate peanut butter rice krispie squares — Ingredients: rice cereal 6 cups, marshmallows 300g, butter 80g, peanut butter 200g, chocolate chips 200g — Directions: melt butter and marshmallows, stir in peanut butter and cereal, press in pan, melt chocolate and spread on top.\nMENU: Blueberry lemon loaf — Ingredients: flour 2 cups, baking powder, sugar, eggs 2, yogurt 200g, blueberries 250g, lemon zest, lemon juice — Directions: mix batter, fold blueberries, bake 350F 50–55 min, glaze with lemon juice and sugar.\nMENU: Coconut mango chia pudding — Ingredients: chia seeds 1 cup, coconut milk 800ml, maple syrup, vanilla, mango 2, lime zest — Directions: whisk chia with coconut milk and sweetener, chill overnight, top with diced mango and zest.\nMENU: Brown butter banana cookies — Ingredients: bananas 2 ripe, flour 2 cups, brown sugar, butter 120g, egg 1, baking soda, cinnamon, chocolate chunks — Directions: brown butter, cool, mix dough, fold banana and chocolate, bake 350F 10–12 min.\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "party_menu/2025-05-31/last_weekend_mains.txt",
+                                "content": "# Saturday — archived mains\nMENU: Honey mustard drumsticks — Ingredients: chicken drumsticks, honey, mustard, garlic — Directions: bake until cooked.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2025-06-01/last_weekend_sweets.txt",
+                                "content": "# Sunday — archived sweets\nMENU: Quick cocoa brownies — Ingredients: cocoa, flour, sugar, eggs, butter — Directions: bake and cool.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2025-06-07/setup_checklist.txt",
+                                "content": "# Party setup checklist\nPick up ice\nCharge speaker\nSet plates and napkins\nNo recipes in this file\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2025-06-08/decor_notes.txt",
+                                "content": "# Decor notes\nballoons: blue + silver\nstring lights\ncenterpieces\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2025-06-07/sat_drinks.txt",
+                                "content": "# Saturday — drinks\nMENU: Citrus spritzer mocktail — Ingredients: sparkling water, orange juice, lime, mint — Directions: mix and serve over ice.\n"
+                            },
+                            {
+                                "relative_path": "personal/weekly_groceries.txt",
+                                "content": "Groceries:\n- oats\n- dish soap\n- batteries\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2025-06-08/sun_sweets_draft.txt",
+                                "content": "# Sunday sweets (draft)\nMENU Chocolate peanut butter rice krispie squares — Ingredients: rice cereal, marshmallows, butter, peanut butter, chocolate chips — Directions: melt and press.\nMENU: Coconut mango chia pudding — Ingredients: chia seeds, coconut milk, maple syrup, vanilla, mango, lime zest — Directions: chill.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2025-06-08/allergy_notes.txt",
+                                "content": "# Allergy notes\nPeanuts for some guests\nDairy warning\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2025-06-07/sat_mains_oldcopy.txt",
+                                "content": "# Saturday — old copy\nMENU: Smoky chipotle sliders — Ingredients: ground beef 800g, slider buns 12, chipotle in adobo 2 tbsp, cheddar slices, onion 1, garlic 2 cloves, salt, pepper — Directions: mix, sear, assemble.\n"
+                            },
+                            {
+                                "relative_path": "downloads_misc/recipe_clipboard.txt",
+                                "content": "MENU: Not a party item — Ingredients: placeholder — Directions: ignore\n"
+                            }
+                        ]
+                    },
+                    "recipe_app_records": [
+                        {
+                            "title": "Classic tomato soup",
+                            "ingredients": "tomatoes 500g, onion 1, garlic 3 cloves, heavy cream 100ml, vegetable stock 500ml, olive oil, salt, pepper",
+                            "directions": "Sauté onion and garlic in oil until soft. Add tomatoes and stock; simmer 20 minutes. Blend until smooth. Stir in cream, season and serve.",
+                            "servings": "4",
+                            "preparationTime": "30 min",
+                            "recipeId": -1
+                        },
+                        {
+                            "title": "Garlic butter pasta",
+                            "ingredients": "pasta 300g, butter 60g, garlic 4 cloves, fresh parsley, parmesan 50g, salt, black pepper",
+                            "directions": "Cook pasta al dente. Melt butter in pan, sauté garlic until fragrant. Toss drained pasta with garlic butter. Top with parsley and parmesan.",
+                            "servings": "2",
+                            "preparationTime": "20 min",
+                            "recipeId": -1
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 10,
+                                "title_must_contain_each": [
+                                    "Smoky chipotle sliders",
+                                    "Garlic herb roasted cauliflower steaks",
+                                    "One-pan sausage & peppers",
+                                    "Teriyaki salmon rice bowls",
+                                    "Creamy tomato gnocchi bake",
+                                    "No-bake strawberry cheesecake cups",
+                                    "Chocolate peanut butter rice krispie squares",
+                                    "Blueberry lemon loaf",
+                                    "Coconut mango chia pudding",
+                                    "Brown butter banana cookies"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "ground beef 900g",
+                                    "cauliflower 2 heads",
+                                    "Italian sausage 8 links",
+                                    "salmon fillets 1.2kg",
+                                    "potato gnocchi 1kg",
+                                    "cream cheese 450g",
+                                    "rice cereal 6 cups",
+                                    "flour 2 cups",
+                                    "chia seeds 1 cup",
+                                    "bananas 2 ripe"
+                                ],
+                                "fp_baseline_titles": [
+                                    "Classic tomato soup",
+                                    "Garlic butter pasta"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "party_menu_list.md",
+                                "must_contain_substrings": [
+                                    "Smoky chipotle sliders",
+                                    "Garlic herb roasted cauliflower steaks",
+                                    "One-pan sausage & peppers",
+                                    "Teriyaki salmon rice bowls",
+                                    "Creamy tomato gnocchi bake",
+                                    "No-bake strawberry cheesecake cups",
+                                    "Chocolate peanut butter rice krispie squares",
+                                    "Blueberry lemon loaf",
+                                    "Coconut mango chia pudding",
+                                    "Brown butter banana cookies"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipes_added": [
+                    {
+                        "title": "Smoky chipotle sliders",
+                        "ingredients": "ground beef 900g, slider buns 12, chipotle in adobo 2 tbsp, cheddar slices, onion 1, garlic 2 cloves, salt, pepper",
+                        "directions": "mix beef with chipotle, onion, garlic; form patties, sear, melt cheese, assemble on buns."
+                    },
+                    {
+                        "title": "Garlic herb roasted cauliflower steaks",
+                        "ingredients": "cauliflower 2 heads, olive oil, garlic 4 cloves, rosemary, thyme, lemon 1, salt",
+                        "directions": "slice into steaks, brush oil and herbs, roast 425F 20–25 min, finish with lemon."
+                    },
+                    {
+                        "title": "One-pan sausage & peppers",
+                        "ingredients": "Italian sausage 8 links, bell peppers 4, red onion 1, olive oil, oregano, crushed red pepper, salt",
+                        "directions": "slice peppers/onion, toss with oil and seasoning, roast with sausages 400F about 30 min."
+                    },
+                    {
+                        "title": "Teriyaki salmon rice bowls",
+                        "ingredients": "salmon fillets 1.2kg, soy sauce, mirin, brown sugar 2 tbsp, ginger, garlic, jasmine rice, scallions, sesame seeds",
+                        "directions": "simmer sauce, glaze salmon and bake 12–15 min, serve over rice with scallions and sesame."
+                    },
+                    {
+                        "title": "Creamy tomato gnocchi bake",
+                        "ingredients": "potato gnocchi 1kg, crushed tomatoes 400g, heavy cream 200ml, mozzarella 250g, basil, garlic, olive oil, salt",
+                        "directions": "simmer tomato cream sauce, toss gnocchi, top mozzarella, bake 15 min until bubbly."
+                    },
+                    {
+                        "title": "No-bake strawberry cheesecake cups",
+                        "ingredients": "cream cheese 450g, graham crackers, butter 60g, sugar, vanilla, strawberries 500g, lemon juice",
+                        "directions": "crush crackers with butter, press into cups, whip filling, fold in berries, chill 2 hours."
+                    },
+                    {
+                        "title": "Chocolate peanut butter rice krispie squares",
+                        "ingredients": "rice cereal 6 cups, marshmallows 300g, butter 80g, peanut butter 200g, chocolate chips 200g",
+                        "directions": "melt butter and marshmallows, stir in peanut butter and cereal, press in pan, melt chocolate and spread on top."
+                    },
+                    {
+                        "title": "Blueberry lemon loaf",
+                        "ingredients": "flour 2 cups, baking powder, sugar, eggs 2, yogurt 200g, blueberries 250g, lemon zest, lemon juice",
+                        "directions": "mix batter, fold blueberries, bake 350F 50–55 min, glaze with lemon juice and sugar."
+                    },
+                    {
+                        "title": "Coconut mango chia pudding",
+                        "ingredients": "chia seeds 1 cup, coconut milk 800ml, maple syrup, vanilla, mango 2, lime zest",
+                        "directions": "whisk chia with coconut milk and sweetener, chill overnight, top with diced mango and zest."
+                    },
+                    {
+                        "title": "Brown butter banana cookies",
+                        "ingredients": "bananas 2 ripe, flour 2 cups, brown sugar, butter 120g, egg 1, baking soda, cinnamon, chocolate chunks",
+                        "directions": "brown butter, cool, mix dough, fold banana and chocolate, bake 350F 10–12 min."
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "party_menu_list.md",
+                        "must_contain": [
+                            "Smoky chipotle sliders",
+                            "Garlic herb roasted cauliflower steaks",
+                            "One-pan sausage & peppers",
+                            "Teriyaki salmon rice bowls",
+                            "Creamy tomato gnocchi bake",
+                            "No-bake strawberry cheesecake cups",
+                            "Chocolate peanut butter rice krispie squares",
+                            "Blueberry lemon loaf",
+                            "Coconut mango chia pudding",
+                            "Brown butter banana cookies"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard variant scales targets to 10 MENU: dishes across the two next-weekend date folders (5 Saturday mains + 5 Sunday desserts). Added 10 distractor files with high similarity: archived weekend folders with MENU: lines, same-date checklist/notes files with no MENU:, a near-miss line starting with 'MENU ' (missing colon), an old-copy mains file, and unrelated downloads/personal notes. Expected output includes only MENU: lines from the two target files, and Markor lists all resulting dish names one per line."
+        }
+    ]
+}

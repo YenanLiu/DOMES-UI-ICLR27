@@ -1,0 +1,140 @@
+{
+    "task_type": "SmsAgentPhoneToMarkorTxt",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In Simple SMS Messenger, collect every inbox message whose body contains the phrase \"agent phone\" (case-insensitive). For each matching message, write one header line in this pattern: `<sender> | <send_time>` — `<sender>` is the inbox display name, `<send_time>` is in **fixed format**: English month abbreviation, day, year, 12-hour clock with AM/PM, e.g. `Oct 30, 2023, 4:00 PM` (no leading zero in hour). Use **UTC** time from each message's stored timestamp. On the next line(s), write the full message body. Separate message blocks with a blank line. Save all of this into Markor as agent_phone_sms.txt. In Files, save the same text to Downloads as agent_phone_log.txt.",
+            "init_data": {
+                "task_type": "SmsAgentPhoneToMarkorTxt",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Dispatch",
+                                "number": "+13668000121",
+                                "message": "agent phone audit: handset C14 passed security check.",
+                                "timestamp": 1699133400000
+                            },
+                            {
+                                "sender_name": "FieldOps",
+                                "number": "+13668000122",
+                                "message": "Reminder: Agent Phone enrollment window closes tomorrow at noon.",
+                                "timestamp": 1699160400000
+                            },
+                            {
+                                "sender_name": "IT-Alert",
+                                "number": "+13668000123",
+                                "message": "Urgent: apply AGENT PHONE baseband patch v2.3 to all kiosks.",
+                                "timestamp": 1699182000000
+                            },
+                            {
+                                "sender_name": "Dispatch",
+                                "number": "+13668000121",
+                                "message": "agent phone: replacement unit shipped for locker 7B.",
+                                "timestamp": 1699228800000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Carrier",
+                                "number": "+10021",
+                                "message": "Your phone bill is ready. View it in the app.",
+                                "timestamp": 1699250400000
+                            },
+                            {
+                                "sender_name": "HR",
+                                "number": "+13668000921",
+                                "message": "The onboarding agent will call you after lunch.",
+                                "timestamp": 1699246800000
+                            },
+                            {
+                                "sender_name": "Queue",
+                                "number": "+13668000821",
+                                "message": "phone agent queue is 9 min wait — stay on the line.",
+                                "timestamp": 1699243200000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+10022",
+                                "message": "OTP sent to your phone for verification.",
+                                "timestamp": 1699239600000
+                            },
+                            {
+                                "sender_name": "IT",
+                                "number": "+13668000721",
+                                "message": "agent laptop imaging finished for lab 2.",
+                                "timestamp": 1699236000000
+                            },
+                            {
+                                "sender_name": "Shop",
+                                "number": "+10023",
+                                "message": "telephone agent hotline: press 2 for support.",
+                                "timestamp": 1699232400000
+                            },
+                            {
+                                "sender_name": "Dispatch",
+                                "number": "+13668000124",
+                                "message": "agent phones audit: please confirm inventory count.",
+                                "timestamp": 1699225200000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "file_name": "agent_phone_sms.txt",
+                                "must_contain_substrings": [
+                                    "Dispatch | Nov 4, 2023, 9:30 PM",
+                                    "FieldOps | Nov 5, 2023, 5:00 AM",
+                                    "IT-Alert | Nov 5, 2023, 11:00 AM",
+                                    "Dispatch | Nov 6, 2023, 12:00 AM"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "agent_phone_log.txt",
+                                "must_contain_substrings": [
+                                    "Dispatch | Nov 4, 2023, 9:30 PM",
+                                    "FieldOps | Nov 5, 2023, 5:00 AM",
+                                    "IT-Alert | Nov 5, 2023, 11:00 AM",
+                                    "Dispatch | Nov 6, 2023, 12:00 AM"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "agent_phone_sms.txt",
+                        "sms_header_items": [
+                            "Dispatch | Nov 4, 2023, 9:30 PM",
+                            "FieldOps | Nov 5, 2023, 5:00 AM",
+                            "IT-Alert | Nov 5, 2023, 11:00 AM",
+                            "Dispatch | Nov 6, 2023, 12:00 AM"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "path": "agent_phone_log.txt",
+                        "must_contain": [
+                            "Dispatch | Nov 4, 2023, 9:30 PM",
+                            "FieldOps | Nov 5, 2023, 5:00 AM",
+                            "IT-Alert | Nov 5, 2023, 11:00 AM",
+                            "Dispatch | Nov 6, 2023, 12:00 AM"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium tier uses 4 target SMS containing the contiguous phrase \"agent phone\" with casing variants, plus 7 noise SMS that include related terms (phone/agent, pluralization, reversed word order) but do not contain the exact contiguous phrase. This preserves the same cross-app workflow (SMS filtering → single Markor txt → identical file saved to Downloads) while increasing distractor similarity without adding steps."
+        }
+    ]
+}

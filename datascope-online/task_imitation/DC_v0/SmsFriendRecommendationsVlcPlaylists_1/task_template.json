@@ -1,0 +1,126 @@
+{
+    "task_type": "SmsFriendRecommendationsVlcPlaylists",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Different friends texted you recommended .mp4 filenames. Check whether each recommended video already exists in VLC. If a recommendation is not currently in VLC's available library, send that friend an SMS telling them the names of the files you are missing and ask them to forward those files to you. For entries that are already present, in the VLC app create one new playlist per recommender (named after that person) and add that friend's recommended videos that exist. ",
+            "cn_task_goal": "不同朋友用短信推荐了若干 .mp4 文件名。请判断他们推荐的视频是否已在 VLC 里存在。若某条推荐当前不在 VLC 可用片库中，请给对应朋友发短信，告诉他缺少的文件的名字，让他转发给我。对已经有的条目，请在 VLC 应用内按推荐人姓名各新建播放列表，把相应的这个朋友推荐的视频加进来。",
+            "init_data": {
+                "task_type": "SmsFriendRecommendationsVlcPlaylists",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613900777701",
+                                "message": "Hi, for the travel montage please use ninas_citywalk.mp4 and ninas_sunrise.mp4. — Nina",
+                                "timestamp": 1700601000000
+                            },
+                            {
+                                "number": "+8613900888802",
+                                "message": "Omar here: include omars_drone_shot.mp4, and also add omars_bloopers.mp4 if you have it.",
+                                "timestamp": 1700604600000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10006660001",
+                                "message": "Promo: download ultra_prize_movie_777.mp4 now to claim your reward!",
+                                "timestamp": 1700608200000
+                            },
+                            {
+                                "number": "+10006660002",
+                                "message": "SALE today only — click for coupon codes (no video file attached).",
+                                "timestamp": 1700611800000
+                            },
+                            {
+                                "number": "+10006660003",
+                                "message": "System notice: your verification code is 493812.",
+                                "timestamp": 1700615400000
+                            }
+                        ]
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "ninas_citywalk.mp4"
+                            },
+                            {
+                                "filename": "ninas_sunrise.mp4"
+                            },
+                            {
+                                "filename": "omars_drone_shot.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "orphan_clip_ambient_01.mp4"
+                            },
+                            {
+                                "filename": "random_sample_footage_02.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Nina",
+                                "song_titles_in_order": [
+                                    "ninas_citywalk.mp4",
+                                    "ninas_sunrise.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Omar",
+                                "song_titles_in_order": [
+                                    "omars_drone_shot.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613900888802",
+                                "body_contains_all": [
+                                    "omars_bloopers"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Nina",
+                        "items_in_order": [
+                            "ninas_citywalk.mp4",
+                            "ninas_sunrise.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Omar",
+                        "items_in_order": [
+                            "omars_drone_shot.mp4"
+                        ]
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "address": "+8613900888802",
+                        "body_contains_all": [
+                            "omars_bloopers.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_3 stays within the template's easy band: 2 recommendation threads with 4 total recommended .mp4 filenames (within easy min/max), 1 missing recommendation requiring one SMS reply, and 3 clearly promotional/system noise SMS plus unrelated VLC noise tracks. No near-duplicate filenames or trap messages; playlists are created only for the two recommenders and include only the recommended files that already exist in VLC."
+        }
+    ]
+}

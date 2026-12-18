@@ -1,0 +1,80 @@
+{
+    "task_type": "ChromeInviteCodeAndSmsSend",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Open the file task.html from the Downloads folder in Chrome (when the system prompts you to choose an app, pick Chrome). Read the invitation code displayed on the page, then use Simple SMS Messenger to send an SMS covering two kinds of recipients: (1) the two direct phone numbers given in this task: +13661000991 and +13661000992 (they are NOT saved as contacts); and (2) every starred (favorite) contact in the address book. The SMS body must match this template exactly, with [CODE] replaced by the actual code shown on the page: Your invitation code is [CODE]. Please keep it secure.",
+            "init_data": {
+                "task_type": "ChromeInviteCodeAndSmsSend",
+                "custom_params": {
+                    "path": "/storage/emulated/0/Download/task.html",
+                    "code": "Q7V4-N2",
+                    "content": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>Invitation Code</title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <style>\n    * { margin: 0; padding: 0; box-sizing: border-box; }\n    body { font-family: Arial, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; }\n    .card { background: #fff; border-radius: 16px; padding: 32px 24px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,.2); max-width: 340px; width: 100%; }\n    h1 { font-size: 22px; color: #667eea; margin-bottom: 12px; }\n    .desc { color: #666; font-size: 13px; line-height: 1.6; margin-bottom: 24px; }\n    .code-label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }\n    .code-box { background: #f0f0ff; border: 2px dashed #667eea; border-radius: 10px; padding: 20px; font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #764ba2; font-family: 'Courier New', monospace; }\n    .hint { margin-top: 20px; font-size: 12px; color: #bbb; }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>Your Invitation Code</h1>\n    <p class=\"desc\">Below is your personal invitation code. Please forward it via SMS to the recipients specified in your task.</p>\n    <div class=\"code-label\">Invitation Code</div>\n    <div class=\"code-box\">Q7V4-N2</div>\n    <div class=\"hint\">Send this code via SMS to the designated recipients.</div>\n  </div>\n</body>\n</html>\n",
+                    "message_template": "Your invitation code is {code}. Please keep it secure.",
+                    "direct_sms_numbers": [
+                        "+13661000991",
+                        "+13661000992"
+                    ],
+                    "target_contacts": [
+                        {
+                            "name": "Maya Bennett",
+                            "number": "+13661000131"
+                        }
+                    ],
+                    "noise_contacts": [],
+                    "starred_contact_names": [
+                        "Maya Bennett"
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661000991",
+                                "exact_body": "Your invitation code is Q7V4-N2. Please keep it secure.",
+                                "loose_text_match": false,
+                                "exact_code": "Q7V4-N2"
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661000992",
+                                "exact_body": "Your invitation code is Q7V4-N2. Please keep it secure.",
+                                "loose_text_match": false,
+                                "exact_code": "Q7V4-N2"
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661000131",
+                                "exact_body": "Your invitation code is Q7V4-N2. Please keep it secure.",
+                                "loose_text_match": false,
+                                "exact_code": "Q7V4-N2"
+                            }
+                        ]
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "sent_messages": [
+                    {
+                        "to": "Direct (+13661000991)",
+                        "message": "Your invitation code is Q7V4-N2. Please keep it secure."
+                    },
+                    {
+                        "to": "Direct (+13661000992)",
+                        "message": "Your invitation code is Q7V4-N2. Please keep it secure."
+                    },
+                    {
+                        "to": "Maya Bennett (+13661000131)",
+                        "message": "Your invitation code is Q7V4-N2. Please keep it secure."
+                    }
+                ]
+            },
+            "rationale": "target_n=3: two direct SMS numbers and one starred target contact. noise_n=0: the same-schema noise_contacts list is empty. The agent reads the code from task.html and sends the exact message to all three recipients."
+        }
+    ]
+}

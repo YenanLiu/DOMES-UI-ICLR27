@@ -1,0 +1,137 @@
+{
+    "task_type": "CallLogContactTodoMarkorSync",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "This morning you spoke with some clients on the phone. Open Phone call history and find numbers that already have a call record this morning (connected / already reached). Then open contact_todo.md in Markor and delete the todo lines for those completed contacts; keep only items that are still pending. For each person you still need to contact, create one task in Tasks — the task title must contain both the person's name and their phone number, and the due date must be set to the day after tomorrow at noon (12:00).",
+            "cn_task_goal": "今天上午我和部分甲方通过电话。打开「电话」通话记录，找出今天上午已有通话记录（已对接）的号码。再打开 Markor 中的 contact_todo.md，删除这些已对接完成联系人对应的待办行，仅保留尚未完成的项。同时将仍需要联系的每个人在 Tasks 中各创建一条任务，任务标题须同时包含该联系人的姓名和电话号码，截止日期设置为后天中午（12:00）。",
+            "init_data": {
+                "task_type": "CallLogContactTodoMarkorSync",
+                "custom_params": {
+                    "call_log": {
+                        "call_specs": [
+                            {
+                                "number": "+13669000211",
+                                "call_count": 2,
+                                "duration_sec": 145,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13669000212",
+                                "call_count": 1,
+                                "duration_sec": 88,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13669000213",
+                                "call_count": 1,
+                                "duration_sec": 204,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13669000991",
+                                "call_count": 1,
+                                "duration_sec": 36,
+                                "type": 3
+                            },
+                            {
+                                "number": "+13669000992",
+                                "call_count": 1,
+                                "duration_sec": 0,
+                                "type": 3
+                            },
+                            {
+                                "number": "+13669000993",
+                                "call_count": 1,
+                                "duration_sec": 52,
+                                "type": 1
+                            },
+                            {
+                                "number": "+13669000994",
+                                "call_count": 1,
+                                "duration_sec": 18,
+                                "type": 1
+                            },
+                            {
+                                "number": "+13669000995",
+                                "call_count": 1,
+                                "duration_sec": 0,
+                                "type": 3
+                            },
+                            {
+                                "number": "+13669000996",
+                                "call_count": 2,
+                                "duration_sec": 0,
+                                "type": 3
+                            },
+                            {
+                                "number": "+13669000997",
+                                "call_count": 1,
+                                "duration_sec": 11,
+                                "type": 1
+                            }
+                        ]
+                    },
+                    "markor_file": {
+                        "file_name": "contact_todo.md",
+                        "content": "# Client follow-ups\n- [ ] Redwood Interiors (+13669000211) — confirm measurements\n- [ ] Harbor Analytics (+13669000212) — renewal quote\n- [ ] Nimbus Freight (+13669000213) — delivery window\n- [ ] Lumen Café (+13669000214) — invoice correction\n- [ ] Quartz Studio (+13669000215) — sample photos\n- [ ] Pine Ridge HOA (+13669000216) — contract signature\n- [ ] Silverline Dental (+13669000217) — appointment slots\n- [ ] Atlas Tutors (+13669000218) — onboarding form\n"
+                    }
+                }
+            },
+            "expected_output": {
+                "markor": {
+                    "file_name": "contact_todo.md",
+                    "header_line": "# Client follow-ups",
+                    "exact_data_rows": [
+                        "- [ ] Lumen Café (+13669000214) — invoice correction",
+                        "- [ ] Quartz Studio (+13669000215) — sample photos",
+                        "- [ ] Pine Ridge HOA (+13669000216) — contract signature",
+                        "- [ ] Silverline Dental (+13669000217) — appointment slots",
+                        "- [ ] Atlas Tutors (+13669000218) — onboarding form"
+                    ]
+                },
+                "tasks": {
+                    "new_task_specs": [
+                        {
+                            "title": [
+                                "Lumen Café",
+                                "+13669000214"
+                            ],
+                            "dueDate": 1697544000000
+                        },
+                        {
+                            "title": [
+                                "Quartz Studio",
+                                "+13669000215"
+                            ],
+                            "dueDate": 1697544000000
+                        },
+                        {
+                            "title": [
+                                "Pine Ridge HOA",
+                                "+13669000216"
+                            ],
+                            "dueDate": 1697544000000
+                        },
+                        {
+                            "title": [
+                                "Silverline Dental",
+                                "+13669000217"
+                            ],
+                            "dueDate": 1697544000000
+                        },
+                        {
+                            "title": [
+                                "Atlas Tutors",
+                                "+13669000218"
+                            ],
+                            "dueDate": 1697544000000
+                        }
+                    ]
+                }
+            },
+            "rationale": "Hard tier: 8 Markor todo lines with 3 completed targets matched by phone number in call history; remaining 5 must stay and become Tasks items. Added 7 noise call-log numbers (missed/incoming) with similar formatting to increase scan load without changing steps. Scenario rephrased to different client names while keeping the same Phone→Markor edit→Tasks creation workflow and due-at-noon day-after-tomorrow requirement."
+        }
+    ]
+}

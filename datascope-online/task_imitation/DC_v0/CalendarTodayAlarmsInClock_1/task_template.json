@@ -1,0 +1,144 @@
+{
+    "task_type": "CalendarTodayAlarmsInClock",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Open Simple Calendar Pro and review today's schedule. For each work-related item that needs follow-up, set one alarm in Clock at its start time and use the calendar event title as the alarm label. Then write Markor file alarm_setup_log.md with one line per alarm: HH:MM - event title (24-hour clock). Only set alarms for **work** calendar events — skip personal or non-work entries on the same day.",
+            "cn_task_goal": "打开 Simple Calendar Pro，查看今天的日程。为每个需要跟进的工作相关事项，在 Clock 中按其开始时间各设置一个闹钟，并将日历事件标题写在闹钟的 label 上。然后在 Markor 中写入 alarm_setup_log.md，每行一条：HH:MM - 事件标题（24 小时制）。注意，只需要给工作日程设置闹钟。",
+            "init_data": {
+                "task_type": "CalendarTodayAlarmsInClock",
+                "custom_params": {
+                    "calendar_events": {
+                        "target_events": [
+                            {
+                                "title": "Sprint planning",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 10,
+                                "duration_mins": 45,
+                                "location": "Meeting Room B",
+                                "description": "Plan next sprint backlog — work"
+                            },
+                            {
+                                "title": "Partner status call",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 15,
+                                "duration_mins": 30,
+                                "location": "Google Meet",
+                                "description": "Weekly status check-in — work"
+                            }
+                        ],
+                        "noise_events": [
+                            {
+                                "title": "Dentist appointment",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 8,
+                                "duration_mins": 30,
+                                "location": "Smile Clinic",
+                                "description": "Personal health visit — not work"
+                            },
+                            {
+                                "title": "Grocery pickup",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 18,
+                                "duration_mins": 20,
+                                "location": "Market",
+                                "description": "Personal errand — skip"
+                            },
+                            {
+                                "title": "Product roadmap review",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 11,
+                                "duration_mins": 60,
+                                "location": "HQ",
+                                "description": "Work meeting — tomorrow, not today"
+                            }
+                        ]
+                    },
+                    "clock_noise_alarms": [
+                        {
+                            "hour": 7,
+                            "minutes": 0,
+                            "label": "Morning stretch"
+                        },
+                        {
+                            "hour": 12,
+                            "minutes": 30,
+                            "label": "Lunch break"
+                        },
+                        {
+                            "hour": 20,
+                            "minutes": 15,
+                            "label": "Read a book"
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "alarm_state",
+                                "alarms_required": [
+                                    {
+                                        "hour": 10,
+                                        "minutes": 0,
+                                        "label": "Sprint planning"
+                                    },
+                                    {
+                                        "hour": 15,
+                                        "minutes": 0,
+                                        "label": "Partner status call"
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "alarm_setup_log.md",
+                                "exact_data_rows": [
+                                    "10:00 - Sprint planning",
+                                    "15:00 - Partner status call"
+                                ],
+                                "has_header": false,
+                                "ignore_symbols_in_exact_data_rows": true,
+                                "penalize_extra_file_rows": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "clock_alarms": [
+                    {
+                        "hour": 10,
+                        "minutes": 0,
+                        "label": "Sprint planning"
+                    },
+                    {
+                        "hour": 15,
+                        "minutes": 0,
+                        "label": "Partner status call"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "alarm_setup_log.md",
+                        "exact_data_rows": [
+                            "10:00 - Sprint planning",
+                            "15:00 - Partner status call"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_3 stays within the easy band: 2 target work events today (each requires one alarm and one log line). Noise is clearly distinct and limited: 3 non-target calendar events (2 personal today, 1 work on a different day) plus 3 unrelated pre-existing clock alarms to ignore. No near-duplicate titles or trap items."
+        }
+    ]
+}

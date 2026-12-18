@@ -1,0 +1,115 @@
+{
+    "task_type": "SmsDavidBugfixToCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "In Simple SMS Messenger, read David's (+13662000001) messages about bug fixes: treat each relevant engineering item as one triage entry. For each such item, create a separate event in Simple Calendar Pro—the title should reflect the bug fix or module, and you should parse the date/time from the message body. Read the text to infer how many bugs that item involves; use that count to set the event's priority (more bugs in that item ⇒ higher priority for that event). In each event's notes/description, briefly record the count you inferred and the priority you assigned so the rationale is auditable.",
+            "cn_task_goal": "在 Simple SMS Messenger 中阅读 David（+13662000001）关于 bug 修复的短信：将每条相关的工程项视为一条排查条目。为每条相关项在 Simple Calendar Pro 中单独建日程，标题体现 bug 修复或模块名，并从正文解析日期与时间。根据短信内容自行判断该条涉及多少个 bug，并据此设置该日程的优先级（该条涉及的 bug 越多，该日程优先级应越高）。在每个日程的备注中简要写出你推断的数量与所定优先级，便于核对。",
+            "init_data": {
+                "task_type": "SmsDavidBugfixToCalendar",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: profile sync — 1 open bug. Review on Nov 6, 2023 at 09:30 UTC (1h).",
+                                "timestamp": 1699263000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: search index — 5 blocking bugs. Triage on Nov 7, 2023 at 14:00 UTC.",
+                                "timestamp": 1699365600000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Would you like coffee after lunch?",
+                                "timestamp": 1699270000000
+                            },
+                            {
+                                "sender_name": "Maya",
+                                "number": "+15552220001",
+                                "message": "The book club selected a new novel for December.",
+                                "timestamp": 1699280000000
+                            },
+                            {
+                                "sender_name": "Noah",
+                                "number": "+15552220002",
+                                "message": "Your grocery order is ready for pickup.",
+                                "timestamp": 1699290000000
+                            },
+                            {
+                                "sender_name": "Emma",
+                                "number": "+15552220003",
+                                "message": "The hiking group will share photos this weekend.",
+                                "timestamp": 1699300000000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "calendar_state",
+                                "min_event_count": 2,
+                                "titles_must_contain": [
+                                    "fix",
+                                    "profile",
+                                    "search"
+                                ],
+                                "events_required": [
+                                    {
+                                        "title_contains": "profile",
+                                        "description_contains_all": [
+                                            "1 open",
+                                            "low"
+                                        ]
+                                    },
+                                    {
+                                        "title_contains": "search",
+                                        "description_contains_all": [
+                                            "5 blocking",
+                                            "high"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "calendar_events": {
+                    "min_event_count": 2,
+                    "titles_must_contain": [
+                        "fix",
+                        "profile",
+                        "search"
+                    ],
+                    "events_required": [
+                        {
+                            "title_contains": "profile",
+                            "description_contains_all": [
+                                "1 open",
+                                "low"
+                            ]
+                        },
+                        {
+                            "title_contains": "search",
+                            "description_contains_all": [
+                                "5 blocking",
+                                "high"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "rationale": "This easy_3 variant uses 2 relevant bug-fix messages, matching the easy ceiling, and 4 clearly distinct noise messages. The targets cover two modules with explicit dates, times, and bug counts. Noise consists of unrelated social, reading, shopping, and recreation messages, with no near-duplicate or missing-field traps."
+        }
+    ]
+}

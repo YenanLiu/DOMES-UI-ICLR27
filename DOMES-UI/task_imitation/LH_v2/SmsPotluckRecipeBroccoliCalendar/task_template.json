@@ -1,0 +1,181 @@
+{
+    "task_type": "SmsPotluckRecipeBroccoliCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Coworkers sent **several texts** about the **same office potluck**. When a message contains a **recipe**, add it to **Broccoli** from that text (title, ingredients, steps). Read **Downloads/office/potluck_kitchen.txt** if present and fold **building and floor** details into the calendar event **notes** together with the SMS highlights. Create a **new calendar event** on the **potluck day** in the **correct time window**, with **Potluck** in the title. **Do not remove** unrelated personal events already on the calendar. **Send your colleagues an SMS** that includes the **kitchen notice wording** (building/floor and any rules from that file) so the group shares the same details.",
+            "init_data": {
+                "task_type": "SmsPotluckRecipeBroccoliCalendar",
+                "custom_params": {
+                    "download_nested_files": [
+                        {
+                            "relative_path": "office/potluck_kitchen.txt",
+                            "content": "Building C-Annex shared kitchen — 9F east corridor.\nMicrowave priority after 6pm; clean spills immediately.\nOven preheat limit: 10 minutes; use foil under trays.\n"
+                        }
+                    ],
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8618612345678",
+                                "message": "Reminder: office potluck Fri Nov 15, 6:15pm at 9F kitchen. Please bring something gluten-free if you can.",
+                                "timestamp": 1700000000000
+                            },
+                            {
+                                "number": "+8618612345678",
+                                "message": "Recipe detail — Chickpea salad potluck: chickpeas 2 cups, cucumber, cherry tomatoes, red onion, parsley, lemon, olive oil, salt. Toss and chill 30 min. See you Friday!",
+                                "timestamp": 1700003600000
+                            },
+                            {
+                                "number": "+8618612345678",
+                                "message": "Side note: label your container and include allergens; we'll set up at the 9F shared kitchen around 6:15.",
+                                "timestamp": 1700007200000
+                            },
+                            {
+                                "number": "+8618612345678",
+                                "message": "FYI only: another group is doing a potluck on Sat Nov 16 at noon — not ours. Our office potluck is Fri Nov 15 6:15pm.",
+                                "timestamp": 1700010800000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550121",
+                                "message": "Bank alert: unusual activity detected. Verify now.",
+                                "timestamp": 1700014400000
+                            },
+                            {
+                                "number": "+10005550333",
+                                "message": "Delivery attempt missed. Reschedule via link.",
+                                "timestamp": 1700018000000
+                            },
+                            {
+                                "number": "+8618619990001",
+                                "message": "Potluck planning: Thu Nov 14 6:15pm in 9F kitchen (other office).",
+                                "timestamp": 1700021600000
+                            }
+                        ]
+                    },
+                    "calendar_events": {
+                        "target_events": [],
+                        "noise_events": [
+                            {
+                                "year": 2024,
+                                "month": 11,
+                                "day": 13,
+                                "hour": 10,
+                                "title": "Oil change",
+                                "location": "Service Center",
+                                "duration_mins": 60
+                            },
+                            {
+                                "year": 2024,
+                                "month": 11,
+                                "day": 14,
+                                "hour": 18,
+                                "title": "Yoga class",
+                                "location": "Studio 3",
+                                "duration_mins": 75
+                            },
+                            {
+                                "year": 2024,
+                                "month": 11,
+                                "day": 15,
+                                "hour": 12,
+                                "title": "Project sync lunch",
+                                "location": "Cafeteria",
+                                "duration_mins": 60
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 1,
+                                "max_row_count": 1,
+                                "title_must_contain_each": [
+                                    "Chickpea salad potluck"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "chickpeas",
+                                    "cucumber",
+                                    "cherry tomatoes",
+                                    "red onion"
+                                ]
+                            },
+                            {
+                                "kind": "calendar_state",
+                                "events_required": [
+                                    {
+                                        "title_must_contain_all": [
+                                            "Potluck"
+                                        ],
+                                        "description_contains_all": [
+                                            "6:15",
+                                            "gluten-free",
+                                            "C-Annex",
+                                            "9F"
+                                        ],
+                                        "start_ts_exact": 1731694500
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8618612345678",
+                                "body_contains_all": [
+                                    "C-Annex",
+                                    "9F",
+                                    "shared kitchen",
+                                    "Microwave priority",
+                                    "Oven preheat"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipes_added": [
+                    {
+                        "title": "Chickpea salad potluck",
+                        "ingredients": "chickpeas 2 cups, cucumber, cherry tomatoes, red onion, parsley, lemon, olive oil, salt",
+                        "directions": "Toss and chill 30 min."
+                    }
+                ],
+                "calendar_events": {
+                    "events_required": [
+                        {
+                            "title_must_contain_all": [
+                                "Potluck"
+                            ],
+                            "start_ts_exact": 1731694500,
+                            "description_contains_all": [
+                                "6:15",
+                                "gluten-free",
+                                "C-Annex",
+                                "9F"
+                            ]
+                        }
+                    ]
+                },
+                "sms_sent": [
+                    {
+                        "to": "+8618612345678",
+                        "body_must_contain": [
+                            "C-Annex",
+                            "9F",
+                            "shared kitchen",
+                            "Microwave priority",
+                            "Oven preheat"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium tier matches difficulty_control: 4 target SMS from one coworker thread (includes a wrong-date other-group note), 3 noise SMS (two scam-style plus one potluck-like distractor), 3 noise calendar events including a midday block on the potluck day, and 1 Downloads kitchen notice file. Scenario stays office potluck; only concrete date/time/location, recipe content, and noise details changed."
+        }
+    ]
+}

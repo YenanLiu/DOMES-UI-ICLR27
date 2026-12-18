@@ -1,0 +1,94 @@
+{
+    "task_type": "SmsDavidTodoToTasks",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Find the todo work plan SMS messages sent to me by David in Simple SMS Messenger, then add each task item as a separate task entry in the Tasks app.",
+            "init_data": {
+                "task_type": "SmsDavidTodoToTasks",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Hi, here’s your todo work plan:\n1. Draft the customer onboarding checklist\n2. Review the April inventory summary\n3. Schedule a 30-minute sync with the support team",
+                                "timestamp": 1714608000000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15554440001",
+                                "message": "Would you like coffee before the movie tonight?",
+                                "timestamp": 1714611600000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15554440002",
+                                "message": "Your blue umbrella is still at my apartment.",
+                                "timestamp": 1714615200000
+                            },
+                            {
+                                "sender_name": "Evelyn",
+                                "number": "+15554440003",
+                                "message": "The grocery delivery should arrive between 6 and 7.",
+                                "timestamp": 1714618800000
+                            },
+                            {
+                                "sender_name": "Marcus",
+                                "number": "+15554440004",
+                                "message": "Are you free for a hike on Sunday morning?",
+                                "timestamp": 1714622400000
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": []
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "tasks_state",
+                                "app": "tasks",
+                                "new_tasks_spec": [
+                                    {
+                                        "title_substring": "Draft the customer onboarding checklist"
+                                    },
+                                    {
+                                        "title_substring": "Review the April inventory summary"
+                                    },
+                                    {
+                                        "title_substring": "Schedule a 30-minute sync with the support team"
+                                    }
+                                ],
+                                "min_new_task_count": 3
+                            }
+                        ]
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "tasks": {
+                    "min_new_task_count": 3,
+                    "new_task_specs": [
+                        {
+                            "title_substring": "Draft the customer onboarding checklist"
+                        },
+                        {
+                            "title_substring": "Review the April inventory summary"
+                        },
+                        {
+                            "title_substring": "Schedule a 30-minute sync with the support team"
+                        }
+                    ],
+                    "preserved_title_substrings": []
+                }
+            },
+            "rationale": "Easy_3 stays within the easy ceiling: one target SMS contains 3 operational task items, while 4 clearly unrelated messages provide modest noise. There are no pre-existing Tasks records, near-duplicates, or traps. The scenario changes only the concrete work-plan items; the SMS-to-Tasks workflow and validated output structure remain unchanged. The three seeded numbered lines map exactly to three new_task_specs and min_new_task_count is 3."
+        }
+    ]
+}

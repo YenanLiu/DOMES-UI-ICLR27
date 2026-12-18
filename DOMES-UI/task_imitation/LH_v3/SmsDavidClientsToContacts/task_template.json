@@ -1,0 +1,344 @@
+{
+    "task_type": "SmsDavidClientsToContacts",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "In Simple SMS Messenger, open the thread from David at +13662000001. Only treat a line (or block) as a sales lead if it includes all three: client company, contact display name, and phone number (layout may vary; skip anything missing one of these fields). For each complete lead, add the contact using David’s name and number. If Contacts already has an entry with that phone number, do not add a duplicate.",
+            "init_data": {
+                "task_type": "SmsDavidClientsToContacts",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "New lead list — please add:\n1) Company: Redwood Analytics | Contact: Maya Patel | Phone: +13665000101\n2) Company: Harborline Foods | Contact: Grant Ellis | Phone: +13665000102\n3) Company: Skylark Energy | Contact: Tessa Nguyen | Phone: +13665000103",
+                                "timestamp": 1679438400000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Batch 2 (full entries only):\nClient: Quartz Health — Jonah Kim — +13665000104\nClient: Pinecrest Media — Alina Petrova — +13665000105",
+                                "timestamp": 1679352000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Batch 3:\n• Co: Monarch Freight | Person: Diego Santos | Tel +13665000106\n• Co: Elmstone Partners | Person: Brooke Larson | Tel +13665000107\n• Co: NovaHome | Person: Keira O'Brien | Tel +13665000108",
+                                "timestamp": 1679280000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Batch 4 (copy/paste):\nCompany=Silver Finch Studio\nName=Hannah Reed\nPhone=+13665000109\n\nCompany=BrightPeak Labs | Contact: Omar Haddad | Phone: +13665000110",
+                                "timestamp": 1679200000000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Quick check-in: did you get the calendar invite?",
+                                "timestamp": 1679500000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "WIP — Company: Redwood Analytics | Contact: Maya Patel | Phone: TBD",
+                                "timestamp": 1679495000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Harborline Foods — Grant is the ops guy; not sure if we should reach out yet (no phone here).",
+                                "timestamp": 1679490000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Lead draft: Company: Skylark Energy | Contact: Tessa Nguyen",
+                                "timestamp": 1679485000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Company: Quartz Health | Phone: +13665000104 (missing name, don't add yet)",
+                                "timestamp": 1679480000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Pinecrest Media / Alina Petrova — call me later about this account.",
+                                "timestamp": 1679475000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Monarch Freight | Diego Santos | (phone to follow)",
+                                "timestamp": 1679470000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Elmstone Partners — Brooke Larson — +13665000170 (old number; ignore)",
+                                "timestamp": 1679465000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "NovaHome lead is stalled; no new contact details.",
+                                "timestamp": 1679460000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Silver Finch Studio — Hannah Reed — (sent via email instead)",
+                                "timestamp": 1679455000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "BrightPeak Labs | Contact: Omar Haddad | Phone: +13665000111 (wrong last digit)",
+                                "timestamp": 1679450000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Random note: 'Hannah' might prefer afternoons. (Not a lead entry.)",
+                                "timestamp": 1679445000000
+                            },
+                            {
+                                "sender_name": "David Foster",
+                                "number": "+15551110055",
+                                "message": "Hey, it's David—can you review my resume?",
+                                "timestamp": 1679440000000
+                            },
+                            {
+                                "sender_name": "Davis",
+                                "number": "+15551110056",
+                                "message": "Your package is delayed. Reply STOP to unsubscribe.",
+                                "timestamp": 1679435000000
+                            },
+                            {
+                                "sender_name": "Lily",
+                                "number": "+15551110001",
+                                "message": "Can you send the deck today?",
+                                "timestamp": 1679430000000
+                            },
+                            {
+                                "sender_name": "Marco",
+                                "number": "+15552220002",
+                                "message": "Dinner at 7?",
+                                "timestamp": 1679425000000
+                            },
+                            {
+                                "sender_name": "Support",
+                                "number": "+15553330003",
+                                "message": "Your ticket #18422 has been updated.",
+                                "timestamp": 1679420000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Invoice reminder: $245 due Friday.",
+                                "timestamp": 1679415000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Company: BrightPeak Labs | Phone: +13665000110 (missing name line)",
+                                "timestamp": 1679410000000
+                            },
+                            {
+                                "sender_name": "Nora",
+                                "number": "+15554440004",
+                                "message": "Are you free to chat tomorrow?",
+                                "timestamp": 1679405000000
+                            },
+                            {
+                                "sender_name": "Alerts",
+                                "number": "+15550001111",
+                                "message": "Security alert: new login detected.",
+                                "timestamp": 1679400000000
+                            },
+                            {
+                                "sender_name": "David Chen",
+                                "number": "+15551110005",
+                                "message": "Ping me about the weekend hike.",
+                                "timestamp": 1679395000000
+                            },
+                            {
+                                "sender_name": "Travel",
+                                "number": "+15557770007",
+                                "message": "Flight time changed to 6:40pm.",
+                                "timestamp": 1679390000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Maya Patel is great — add her when you have the right number.",
+                                "timestamp": 1679385000000
+                            },
+                            {
+                                "sender_name": "Jordan",
+                                "number": "+15558880008",
+                                "message": "Meeting moved to 3pm.",
+                                "timestamp": 1679380000000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+15559990009",
+                                "message": "Your statement is ready.",
+                                "timestamp": 1679375000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Client: Elmstone Partners — contact Brooke Larson — call when ready (no phone).",
+                                "timestamp": 1679370000000
+                            },
+                            {
+                                "sender_name": "Retail",
+                                "number": "+15556660006",
+                                "message": "Your order has shipped.",
+                                "timestamp": 1679365000000
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "noise_contacts": [
+                            {
+                                "name": "Irene Wu",
+                                "number": "+13665000999"
+                            },
+                            {
+                                "name": "Jake Poole",
+                                "number": "+13665000998"
+                            },
+                            {
+                                "name": "Maya Patil",
+                                "number": "+13665000121"
+                            },
+                            {
+                                "name": "Grant Elias",
+                                "number": "+13665000122"
+                            },
+                            {
+                                "name": "Tessa Nguyen (Old)",
+                                "number": "+13665000123"
+                            },
+                            {
+                                "name": "Jonah K.",
+                                "number": "+13665000124"
+                            },
+                            {
+                                "name": "Alina Petrov",
+                                "number": "+13665000125"
+                            },
+                            {
+                                "name": "Diego S.",
+                                "number": "+13665000126"
+                            },
+                            {
+                                "name": "Brooke L.",
+                                "number": "+13665000127"
+                            },
+                            {
+                                "name": "Keira Obrien",
+                                "number": "+13665000128"
+                            },
+                            {
+                                "name": "Hannah Reed (Personal)",
+                                "number": "+13665000129"
+                            },
+                            {
+                                "name": "Omar Haddad (Vendor)",
+                                "number": "+13665000130"
+                            },
+                            {
+                                "name": "Redwood Analytics HQ",
+                                "number": "+13665000131"
+                            },
+                            {
+                                "name": "Harborline Foods Reception",
+                                "number": "+13665000132"
+                            },
+                            {
+                                "name": "Skylark Energy Billing",
+                                "number": "+13665000133"
+                            },
+                            {
+                                "name": "Quartz Health Main",
+                                "number": "+13665000134"
+                            },
+                            {
+                                "name": "Pinecrest Media Desk",
+                                "number": "+13665000135"
+                            },
+                            {
+                                "name": "Monarch Freight Dispatch",
+                                "number": "+13665000136"
+                            },
+                            {
+                                "name": "Elmstone Partners Office",
+                                "number": "+13665000137"
+                            },
+                            {
+                                "name": "NovaHome Support",
+                                "number": "+13665000138"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "present": [
+                        {
+                            "name": "Maya Patel",
+                            "number": "+13665000101"
+                        },
+                        {
+                            "name": "Grant Ellis",
+                            "number": "+13665000102"
+                        },
+                        {
+                            "name": "Tessa Nguyen",
+                            "number": "+13665000103"
+                        },
+                        {
+                            "name": "Jonah Kim",
+                            "number": "+13665000104"
+                        },
+                        {
+                            "name": "Alina Petrova",
+                            "number": "+13665000105"
+                        },
+                        {
+                            "name": "Diego Santos",
+                            "number": "+13665000106"
+                        },
+                        {
+                            "name": "Brooke Larson",
+                            "number": "+13665000107"
+                        },
+                        {
+                            "name": "Keira O'Brien",
+                            "number": "+13665000108"
+                        },
+                        {
+                            "name": "Hannah Reed",
+                            "number": "+13665000109"
+                        },
+                        {
+                            "name": "Omar Haddad",
+                            "number": "+13665000110"
+                        }
+                    ]
+                }
+            },
+            "rationale": "Hard variant: 4 target SMS from David containing 10 complete leads (company+name+phone) across mixed layouts and multi-line blocks. High noise: 28 distractor SMS including many from David that resemble leads but each misses exactly one required field or has a near-matching wrong phone digit; plus other senders and a different-number David. Contacts pre-seeded with 20 noise entries with similar names/companies but all unique numbers, forcing careful extraction and avoiding duplicates."
+        }
+    ]
+}

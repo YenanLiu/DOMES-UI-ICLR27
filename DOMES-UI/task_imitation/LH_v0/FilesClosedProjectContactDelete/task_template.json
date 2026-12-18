@@ -1,0 +1,59 @@
+{
+    "task_type": "FilesClosedProjectContactDelete",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "In the Files app (Downloads), open the text files whose file names indicate a closed/completed project (the name contains both a closure marker such as CLOSED). From each such file, identify the responsible person's display name (look for lines labeled PM / Owner). Delete that person's entry from Contacts. Do not delete contacts that only appear in noise files or unrelated notes.",
+            "init_data": {
+                "task_type": "FilesClosedProjectContactDelete",
+                "custom_params": {
+                    "download_files": [
+                        {
+                            "relative_or_abs": "Orchid_migration_COMPLETED_CLOSED_report.txt",
+                            "content": "Project Orchid — COMPLETED / CLOSED\nPM / Owner: Dana Kim\nDepartment: IT Migration\nNotes: final checklist signed.\n"
+                        },
+                        {
+                            "relative_or_abs": "grocery_list_note.txt",
+                            "content": "Groceries: oats, apples, coffee.\nReminder: buy batteries.\n"
+                        }
+                    ],
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Dana Kim",
+                                "number": "+13664000101"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Elena Frost",
+                                "number": "+13664000110"
+                            },
+                            {
+                                "name": "Sam Rivera",
+                                "number": "+13664000111"
+                            },
+                            {
+                                "name": "Priya Nair",
+                                "number": "+13664000112"
+                            },
+                            {
+                                "name": "Alex Berg",
+                                "number": "+13664000113"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "absent": [
+                        "Dana Kim"
+                    ]
+                }
+            },
+            "rationale": "easy_1 scales down within the easy band: 1 closure/completed project file (1 owner to delete) and only 1 clearly unrelated noise text file in Downloads. Contacts include the single target plus the standard set of noise contacts to retain; no near-duplicate names or trap files."
+        }
+    ]
+}

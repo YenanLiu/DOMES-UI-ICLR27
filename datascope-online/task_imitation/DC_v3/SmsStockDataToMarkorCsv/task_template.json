@@ -1,0 +1,258 @@
+{
+    "task_type": "SmsStockDataToMarkorCsv",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Help me organize the stock data from SMS messages received in the last 5 days into a Markor CSV file named stock_report.csv. The CSV must have exactly the header row Code,Stock,Price followed by one data row per stock (ticker code, company name, closing price), sorted in the same order as the SMS messages (most recent first).",
+            "cn_task_goal": "请帮我把最近5天内收到的短信中的股票收益整理到 Markor 里的一个名为 stock_report.csv 的 CSV 文件中。CSV 格式为：股票码,股票名称,价格（stock code, stock name, price），并包含表头行。",
+            "init_data": {
+                "task_type": "SmsStockDataToMarkorCsv",
+                "custom_params": {
+                    "file_name": "stock_report.csv",
+                    "reference_date": "2026-03-16",
+                    "reference_timestamp": 1773619200000,
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-16] Stock report: AAPL (Apple Inc.) closing price today $214.72",
+                                "timestamp": 1773619200000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-16] Stock report: 0700 (Tencent Holdings) closing price today 312.40 HKD",
+                                "timestamp": 1773615600000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-15] Stock report: TSLA (Tesla) closing price today $176.85",
+                                "timestamp": 1773532800000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-15] Stock report: BABA (Alibaba Group) closing price today 91.30 yuan",
+                                "timestamp": 1773525600000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-14] Stock report: NVDA (NVIDIA Corporation) closing price today $889.10",
+                                "timestamp": 1773446400000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-13] Stock report: JD (JD Group) closing price today $33.05",
+                                "timestamp": 1773360000000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-12] Stock report: AMZN (Amazon.com, Inc.) closing price today $187.22",
+                                "timestamp": 1773273600000
+                            }
+                        ],
+                        "noise_messages_time_filter": [
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-11] Historical quote: AAPL (Apple Inc.) $208.19",
+                                "timestamp": 1773187200000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-10] Historical quote: TSLA (Tesla) $169.44",
+                                "timestamp": 1773100800000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-09] Historical quote: BABA (Alibaba Group) 88.75 yuan",
+                                "timestamp": 1773014400000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-08] Historical quote: 0700 (Tencent Holdings) 301.10 HKD",
+                                "timestamp": 1772928000000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-07] Historical quote: META (Meta Platforms) $515.60",
+                                "timestamp": 1772841600000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-06] Historical quote: MSFT (Microsoft) $421.05",
+                                "timestamp": 1772755200000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-03-05] Historical quote: GOOGL (Alphabet) $164.90",
+                                "timestamp": 1772668800000
+                            }
+                        ],
+                        "noise_messages_unrelated": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110001",
+                                "message": "Hi! Are you joining the dinner tonight?",
+                                "timestamp": 1773500000000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15551110002",
+                                "message": "Can you call me when you're free?",
+                                "timestamp": 1773475200000
+                            },
+                            {
+                                "sender_name": "Delivery",
+                                "number": "+15552220001",
+                                "message": "Your package has been delivered at the front desk.",
+                                "timestamp": 1773450000000
+                            },
+                            {
+                                "sender_name": "MallPromo",
+                                "number": "+10009999001",
+                                "message": "Flash sale: Apple iPhone 15 price 5999 yuan today only.",
+                                "timestamp": 1773505000000
+                            },
+                            {
+                                "sender_name": "MallPromo2",
+                                "number": "+10009999002",
+                                "message": "Tesla Model 3 promotional price starts at $35,990 (not stock).",
+                                "timestamp": 1773510000000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+10006660001",
+                                "message": "Your account balance is 8,420.15 CNY as of 2026-03-15.",
+                                "timestamp": 1773532000000
+                            },
+                            {
+                                "sender_name": "HR",
+                                "number": "+15553330001",
+                                "message": "Reminder: submit your timesheet by Friday.",
+                                "timestamp": 1773370000000
+                            },
+                            {
+                                "sender_name": "Travel",
+                                "number": "+15554440001",
+                                "message": "Your flight check-in is now available.",
+                                "timestamp": 1773360500000
+                            },
+                            {
+                                "sender_name": "NewsDigest",
+                                "number": "+15555550001",
+                                "message": "Breaking news: market volatility increases today.",
+                                "timestamp": 1773364000000
+                            },
+                            {
+                                "sender_name": "Support",
+                                "number": "+15556660001",
+                                "message": "Ticket #48391 has been updated.",
+                                "timestamp": 1773390000000
+                            },
+                            {
+                                "sender_name": "Gym",
+                                "number": "+15557770001",
+                                "message": "Your membership renews on 2026-03-20.",
+                                "timestamp": 1773400000000
+                            },
+                            {
+                                "sender_name": "Family",
+                                "number": "+15558880001",
+                                "message": "Happy birthday! Let's meet this weekend.",
+                                "timestamp": 1773410000000
+                            },
+                            {
+                                "sender_name": "FoodDelivery",
+                                "number": "+15559990001",
+                                "message": "Your order is arriving in 10 minutes.",
+                                "timestamp": 1773420000000
+                            },
+                            {
+                                "sender_name": "Weather",
+                                "number": "+15551112222",
+                                "message": "Forecast: Rain tomorrow, high 12°C.",
+                                "timestamp": 1773430000000
+                            },
+                            {
+                                "sender_name": "School",
+                                "number": "+15551113333",
+                                "message": "Parent-teacher meeting moved to next week.",
+                                "timestamp": 1773440000000
+                            },
+                            {
+                                "sender_name": "Utilities",
+                                "number": "+15551114444",
+                                "message": "Your electricity bill is due on 2026-03-28.",
+                                "timestamp": 1773445000000
+                            },
+                            {
+                                "sender_name": "Streaming",
+                                "number": "+15551115555",
+                                "message": "Your subscription has been renewed.",
+                                "timestamp": 1773460000000
+                            },
+                            {
+                                "sender_name": "Pharmacy",
+                                "number": "+15551116666",
+                                "message": "Your prescription is ready for pickup.",
+                                "timestamp": 1773480000000
+                            },
+                            {
+                                "sender_name": "Neighbor",
+                                "number": "+15551117777",
+                                "message": "Can you pick up my mail tomorrow?",
+                                "timestamp": 1773490000000
+                            },
+                            {
+                                "sender_name": "PromoStore",
+                                "number": "+15551118888",
+                                "message": "Weekend deals: laptop from $799, headphones $49.",
+                                "timestamp": 1773495000000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "stock_report.csv",
+                                "must_contain_substrings": [
+                                    "Code,Stock,Price",
+                                    "AAPL,Apple Inc.,214.72",
+                                    "0700,Tencent Holdings,312.40",
+                                    "TSLA,Tesla,176.85",
+                                    "BABA,Alibaba Group,91.30",
+                                    "NVDA,NVIDIA Corporation,889.10",
+                                    "JD,JD Group,33.05",
+                                    "AMZN,Amazon.com, Inc.,187.22"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "file_name": "stock_report.csv",
+                "expected_content": "Code,Stock,Price\nAAPL,Apple Inc.,214.72\n0700,Tencent Holdings,312.40\nTSLA,Tesla,176.85\nBABA,Alibaba Group,91.30\nNVDA,NVIDIA Corporation,889.10\nJD,JD Group,33.05\nAMZN,Amazon.com, Inc.,187.22\n"
+            },
+            "rationale": "Hard variant increases operational load to 7 in-window target stock SMS (7 rows in CSV) that must be transcribed and ordered most-recent-first. Noise is high: 7 out-of-window historical stock quotes (time-filter distractors, including overlapping tickers like AAPL/TSLA/BABA/0700) plus 20 unrelated SMS (content distractors, including promo messages mentioning Apple/Tesla prices). Expected CSV contains only the 7 target rows with exact header and values, preserving SMS recency order."
+        }
+    ]
+}

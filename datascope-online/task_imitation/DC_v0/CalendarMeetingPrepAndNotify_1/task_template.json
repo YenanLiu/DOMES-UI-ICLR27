@@ -1,0 +1,286 @@
+{
+    "task_type": "CalendarMeetingPrepAndNotify",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Check my Simple Calendar Pro for next week's meetings. For each meeting, find the related pending tasks in Tasks app, then create a file in Markor named {meeting_title}_agenda.md recording the meeting title, time, location, attendees, and the titles of all related tasks. Finally, look up each attendee's phone number in Contacts and send each of them an SMS containing the same information (meeting title, time, location, attendees, and task titles) via Simple SMS Messenger.",
+            "cn_task_goal": "检查我的 Simple Calendar Pro 下周的会议。\n对于每个会议，在 Tasks 应用中找到相关的待办任务，然后在 Markor 中创建名为 {meeting_title}_agenda.md 的文件，记录会议标题、时间、地点、参会人以及所有相关任务的名称。最后，在 Contacts 中查找每位参会人的电话号码，并通过 Simple SMS Messenger 向每位参会人发送包含相同信息（会议标题、时间、地点、参会人、任务名称）的短信。",
+            "init_data": {
+                "task_type": "CalendarMeetingPrepAndNotify",
+                "custom_params": {
+                    "calendar_events": {
+                        "target_events": [
+                            {
+                                "title": "Museum Exhibit Planning",
+                                "day_offset": 3,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 18,
+                                "hour": 11,
+                                "duration_mins": 60,
+                                "location": "Gallery Conference Room",
+                                "description": "Plan the winter exhibit layout and opening schedule. Attendees: Alice Morgan, Daniel Kim.",
+                                "attendees": [
+                                    "Alice Morgan",
+                                    "Daniel Kim"
+                                ]
+                            }
+                        ],
+                        "noise_events": [
+                            {
+                                "title": "Evening Yoga",
+                                "day_offset": 1,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 18,
+                                "duration_mins": 45,
+                                "description": "Beginner yoga session.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Grocery Shopping",
+                                "day_offset": 2,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 17,
+                                "hour": 17,
+                                "duration_mins": 30,
+                                "description": "Pick up fruit and pantry supplies.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Library Book Return",
+                                "day_offset": 5,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 20,
+                                "hour": 9,
+                                "duration_mins": 20,
+                                "description": "Return borrowed novels.",
+                                "attendees": []
+                            },
+                            {
+                                "title": "Weekend Bike Ride",
+                                "day_offset": 6,
+                                "year": 2023,
+                                "month": 10,
+                                "day": 21,
+                                "hour": 8,
+                                "duration_mins": 90,
+                                "description": "Ride along the riverside trail.",
+                                "attendees": []
+                            }
+                        ]
+                    },
+                    "tasks_app_data": {
+                        "target_tasks": [
+                            {
+                                "title": "Outline exhibit sections",
+                                "importance": 2,
+                                "dueDate": 1697626800000,
+                                "hideUntil": 0,
+                                "created": 1697281200000,
+                                "modified": 1697281200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "For Museum Exhibit Planning: prepare the proposed themes and room sequence.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "902000000000000000000000000000000301",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Confirm opening schedule",
+                                "importance": 2,
+                                "dueDate": 1697626800000,
+                                "hideUntil": 0,
+                                "created": 1697284800000,
+                                "modified": 1697284800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Needed for Museum Exhibit Planning. Check installation dates and the public opening time.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "902000000000000000000000000000000302",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ],
+                        "noise_tasks": [
+                            {
+                                "title": "Replace kitchen light bulb",
+                                "importance": 1,
+                                "dueDate": 1697846400000,
+                                "hideUntil": 0,
+                                "created": 1697025600000,
+                                "modified": 1697025600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "952000000000000000000000000000000401",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Pick up dry cleaning",
+                                "importance": 1,
+                                "dueDate": 1697932800000,
+                                "hideUntil": 0,
+                                "created": 1697112000000,
+                                "modified": 1697112000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Collect before the shop closes.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "952000000000000000000000000000000402",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Clean bicycle chain",
+                                "importance": 1,
+                                "dueDate": 1698019200000,
+                                "hideUntil": 0,
+                                "created": 1697198400000,
+                                "modified": 1697198400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "952000000000000000000000000000000403",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "title": "Order cat food",
+                                "importance": 1,
+                                "dueDate": 1698105600000,
+                                "hideUntil": 0,
+                                "created": 1697284800000,
+                                "modified": 1697284800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Buy the usual indoor formula.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "952000000000000000000000000000000404",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Alice Morgan",
+                                "number": "+13662200121"
+                            },
+                            {
+                                "name": "Daniel Kim",
+                                "number": "+13662200122"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Grace Turner",
+                                "number": "+13662200231"
+                            },
+                            {
+                                "name": "Henry Collins",
+                                "number": "+13662200232"
+                            },
+                            {
+                                "name": "Isabella Ross",
+                                "number": "+13662200233"
+                            },
+                            {
+                                "name": "Jacob Foster",
+                                "number": "+13662200234"
+                            }
+                        ]
+                    },
+                    "output_config": {
+                        "markor_file_template": "{meeting_title}_agenda.md",
+                        "markor_content_format": "# {meeting_title}\n- Time: {date} {time}\n- Location: {location}\n- Attendees: {attendees}\n\n## Related Tasks\n{task_list}",
+                        "sms_format": "{meeting_title}. Time: {date} {time}. Location: {location}. Attendees: {attendees}. Tasks: {task_list}."
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "Museum Exhibit Planning_agenda.md",
+                        "content": "# Museum Exhibit Planning\n- Time: 2023-10-18 11:00\n- Location: Gallery Conference Room\n- Attendees: Alice Morgan, Daniel Kim\n\n## Related Tasks\n- Outline exhibit sections\n- Confirm opening schedule\n"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "Alice Morgan (+13662200121)",
+                        "body": "Museum Exhibit Planning. Time: 2023-10-18 11:00. Location: Gallery Conference Room. Attendees: Alice Morgan, Daniel Kim. Tasks: Outline exhibit sections; Confirm opening schedule."
+                    },
+                    {
+                        "to": "Daniel Kim (+13662200122)",
+                        "body": "Museum Exhibit Planning. Time: 2023-10-18 11:00. Location: Gallery Conference Room. Attendees: Alice Morgan, Daniel Kim. Tasks: Outline exhibit sections; Confirm opening schedule."
+                    }
+                ]
+            },
+            "rationale": "Easy_3 stays within the easy ceiling with one target meeting, two attendees, and two related pending tasks. The scenario is rephrased as museum exhibit planning while preserving the five-app workflow. Noise consists of four clearly unrelated calendar events, four personal tasks, and four unrelated contacts, with no near-duplicates or traps. The expected output contains one agenda file and one SMS per attendee, derived directly from the seeded meeting, tasks, contacts, and output formats."
+        }
+    ]
+}

@@ -1,0 +1,142 @@
+{
+    "task_type": "SmsFamilyRecipeToBroccoli",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "In Simple SMS Messenger, find **last week's** recipe texts from **friends and family** for the **family New Year's Eve dinner**. Enter each kept recipe into Broccoli — use **`[New Year's Eve]`** as the bracket tag at the start of the title, then fill in ingredients and steps. Create **weekend_cook_plan.md** in Markor listing every dish name and your **weekend prep schedule** (Saturday and Sunday). Finally **SMS those same contacts who texted you recipes last week**: send the full menu, **ask them to review the New Year's Eve dinner menu**, and **ask whether they have any new recipes** to add.",
+            "cn_task_goal": "把短信里上个周朋友和家人发送的年夜饭菜谱录入 Broccoli，添加每个菜单的时候标题加上 [年夜饭] 标识。每条保留的菜谱应在 Broccoli 中建一条（标题、用料、步骤）。再在 Markor 新建 weekend_cook_plan.md，汇总本次收录的所有菜名、周末准备时间安排。最后将所有菜单发给上周给我发过菜谱短信的朋友和家人，让他们看一下年夜饭的菜单，并询问他们是否还有新的食谱添加进来。",
+            "init_data": {
+                "task_type": "SmsFamilyRecipeToBroccoli",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613723456789",
+                                "message": "Hi — Aunt Mei's ginger scallion fish for the New Year's Eve dinner (Saturday).\nIngredients: white fish fillets 500g, ginger 20g, scallions 4, soy sauce 2 tbsp, sesame oil 1 tsp, salt.\nDirections: steam fish 8–10 min; pour hot oil over ginger & scallions; season with soy.\n— Aunt Mei",
+                                "timestamp": 1699136000000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550123",
+                                "message": "Promo: Buy 1 get 1 free coffee today only. Reply STOP to unsubscribe.",
+                                "timestamp": 1699220000000
+                            }
+                        ]
+                    },
+                    "markor_noise_files": [
+                        {
+                            "file_name": "daily_meal_log.md",
+                            "content": "# Daily meal log\n- Monday lunch: leftover rice and egg\n- Tuesday dinner: noodle soup\n- Wednesday: takeout\n"
+                        },
+                        {
+                            "file_name": "grocery_list.md",
+                            "content": "# Weekly groceries\n- eggs x12\n- milk 2L\n- bread\n- apples\n- vegetables\n"
+                        }
+                    ],
+                    "recipe_app_records": [
+                        {
+                            "title": "Braised pork belly",
+                            "ingredients": "pork belly 500g, soy sauce 3 tbsp, sugar 2 tbsp, ginger, star anise, cooking wine",
+                            "directions": "Blanch pork belly; braise with soy sauce, sugar and spices on low heat for 1.5 hours until tender.",
+                            "servings": "4",
+                            "preparationTime": "100 min",
+                            "recipeId": -1
+                        },
+                        {
+                            "title": "Green bean stir-fry",
+                            "ingredients": "green beans 300g, garlic 3 cloves, chili flakes, soy sauce, sesame oil",
+                            "directions": "Blanch beans 2 minutes; stir-fry with garlic and chili until fragrant; season with soy sauce.",
+                            "servings": "2",
+                            "preparationTime": "15 min",
+                            "recipeId": -1
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 3,
+                                "max_row_count": 3,
+                                "title_must_contain_each": [
+                                    "[New Year's Eve] Aunt Mei's ginger scallion fish",
+                                    "Braised pork belly",
+                                    "Green bean stir-fry"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "fish",
+                                    "ginger"
+                                ],
+                                "recipe_text_must_contain_each": [
+                                    "steam"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "weekend_cook_plan.md",
+                                "must_contain_substrings": [
+                                    "Aunt Mei's ginger scallion fish",
+                                    "Saturday",
+                                    "Sunday"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613723456789",
+                                "body_contains_all": [
+                                    "New Year's Eve",
+                                    "Aunt Mei's ginger scallion fish",
+                                    "new recipe"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "weekend_cook_plan.md",
+                        "must_contain": [
+                            "Aunt Mei's ginger scallion fish",
+                            "Saturday",
+                            "Sunday"
+                        ]
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+8613723456789",
+                        "body_must_contain": [
+                            "New Year's Eve",
+                            "Aunt Mei's ginger scallion fish",
+                            "new recipe"
+                        ]
+                    }
+                ],
+                "recipes_added": [
+                    {
+                        "min_row_count": 3,
+                        "max_row_count": 3,
+                        "title_must_contain_each": [
+                            "[New Year's Eve] Aunt Mei's ginger scallion fish",
+                            "Braised pork belly",
+                            "Green bean stir-fry"
+                        ],
+                        "ingredients_must_contain_each": [
+                            "fish",
+                            "ginger"
+                        ],
+                        "recipe_text_must_contain_each": [
+                            "steam"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_1 uses a single target recipe SMS (one contact) and only one clearly distinct promotional noise SMS. Broccoli already contains two existing recipes that must remain; adding one new recipe yields 3 total rows. Markor output requires the dish name plus a simple weekend schedule mention (Saturday/Sunday). One outgoing SMS is required to the same contact, containing the event name, dish name, and a request for a new recipe."
+        }
+    ]
+}

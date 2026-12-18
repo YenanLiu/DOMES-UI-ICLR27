@@ -1,0 +1,243 @@
+{
+    "task_type": "SmsWorkPlanToMarkorTodo",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "I received several work plan SMS messages from Mike. Please help me organize them into a Markor todo file named work_plan_todo.md, with each task item formatted as a markdown checkbox item (e.g. - [ ] task item).",
+            "init_data": {
+                "task_type": "SmsWorkPlanToMarkorTodo",
+                "custom_params": {
+                    "file_name": "work_plan_todo.md",
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Mike",
+                                "number": "+13661234567",
+                                "message": "Work plan (Mon):\n1. Triage overnight support tickets and assign owners\n2. Update the sprint board statuses for all in-progress items\n3. Prepare talking points for the 2pm stakeholder check-in\n4. Review PR #4821 and leave code feedback\n5. Send the weekly metrics snapshot to leadership",
+                                "timestamp": 1773273600000
+                            },
+                            {
+                                "sender_name": "Mike",
+                                "number": "+13661234567",
+                                "message": "Work plan (Tue):\n1. Draft the migration risk assessment for the payments service\n2. Meet with the data team to confirm the new event schema\n3. Audit the top 10 slow API endpoints and note quick wins\n4. Follow up with procurement about the laptop order statuses",
+                                "timestamp": 1773360000000
+                            },
+                            {
+                                "sender_name": "Mike",
+                                "number": "+13661234567",
+                                "message": "Work plan (Wed):\n1. Write the release notes for version 3.8.0\n2. Run the regression checklist on the staging build\n3. Coordinate with Customer Success on the rollout email timing\n4. Update the incident postmortem doc with action items\n5. Review the updated UI mockups and add comments",
+                                "timestamp": 1773446400000
+                            },
+                            {
+                                "sender_name": "Mike",
+                                "number": "+13661234567",
+                                "message": "Work plan (Thu):\n1. Validate the new SSO configuration with IT\n2. Create a short demo script for the product review meeting\n3. Clean up the backlog by closing duplicates and stale tasks\n4. Confirm Friday's training session agenda with HR",
+                                "timestamp": 1773532800000
+                            },
+                            {
+                                "sender_name": "Mike",
+                                "number": "+13661234567",
+                                "message": "Work plan (Fri):\n1. Compile the week-end summary and highlight blockers\n2. Recheck the budget spreadsheet totals before submission\n3. Pair with QA to verify the fix for login redirect issue\n4. Schedule next week's planning session and send invites\n5. Archive completed project docs to the shared drive",
+                                "timestamp": 1773619200000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110001",
+                                "message": "Can you send me the link to the recipe you mentioned?",
+                                "timestamp": 1773270000000
+                            },
+                            {
+                                "sender_name": "Ben",
+                                "number": "+15551110002",
+                                "message": "Reminder: gym class starts at 6pm.",
+                                "timestamp": 1773271000000
+                            },
+                            {
+                                "sender_name": "Carrier",
+                                "number": "611",
+                                "message": "Your data usage has been updated. Reply HELP for info.",
+                                "timestamp": 1773272000000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15551110003",
+                                "message": "The meeting is moved to 3:30pm today.",
+                                "timestamp": 1773272500000
+                            },
+                            {
+                                "sender_name": "Sarah",
+                                "number": "+15551110004",
+                                "message": "Can you review my document when you have time?",
+                                "timestamp": 1773273000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+15551110005",
+                                "message": "Happy birthday! Hope you have a great day!",
+                                "timestamp": 1773273500000
+                            },
+                            {
+                                "sender_name": "Mom",
+                                "number": "+15551110006",
+                                "message": "Call me when you get home.",
+                                "timestamp": 1773273700000
+                            },
+                            {
+                                "sender_name": "Mike (Gym)",
+                                "number": "+15551110007",
+                                "message": "Mike here—are we still on for basketball tonight?",
+                                "timestamp": 1773273800000
+                            },
+                            {
+                                "sender_name": "Mika",
+                                "number": "+15551110008",
+                                "message": "Thanks for your help earlier! Talk soon.",
+                                "timestamp": 1773273900000
+                            },
+                            {
+                                "sender_name": "Michael",
+                                "number": "+15551110009",
+                                "message": "Did you see the news about the new phone release?",
+                                "timestamp": 1773274000000
+                            },
+                            {
+                                "sender_name": "Mike (Sales)",
+                                "number": "+15551110010",
+                                "message": "Following up on our Q2 pricing discussion—any updates?",
+                                "timestamp": 1773360500000
+                            },
+                            {
+                                "sender_name": "Alicia",
+                                "number": "+15551110011",
+                                "message": "Lunch tomorrow?",
+                                "timestamp": 1773360600000
+                            },
+                            {
+                                "sender_name": "Brian",
+                                "number": "+15551110012",
+                                "message": "Your package has shipped and will arrive Friday.",
+                                "timestamp": 1773360700000
+                            },
+                            {
+                                "sender_name": "HR",
+                                "number": "+15551110013",
+                                "message": "Please complete your benefits enrollment by end of day.",
+                                "timestamp": 1773360800000
+                            },
+                            {
+                                "sender_name": "Nina",
+                                "number": "+15551110014",
+                                "message": "Can you pick up milk on your way home?",
+                                "timestamp": 1773360900000
+                            },
+                            {
+                                "sender_name": "Mikee",
+                                "number": "+15551110015",
+                                "message": "mikee: sent you the photos from the trip.",
+                                "timestamp": 1773361000000
+                            },
+                            {
+                                "sender_name": "IT Support",
+                                "number": "+15551110016",
+                                "message": "Your password will expire in 5 days. Please reset it.",
+                                "timestamp": 1773446500000
+                            },
+                            {
+                                "sender_name": "Mike (Mike's Pizza)",
+                                "number": "+15551110017",
+                                "message": "Your order is ready for pickup at the front counter.",
+                                "timestamp": 1773446600000
+                            },
+                            {
+                                "sender_name": "Sam",
+                                "number": "+15551110018",
+                                "message": "Game night starts at 8pm—bring snacks if you can.",
+                                "timestamp": 1773446700000
+                            },
+                            {
+                                "sender_name": "Sofia",
+                                "number": "+15551110019",
+                                "message": "Can you confirm the hotel booking details?",
+                                "timestamp": 1773446800000
+                            },
+                            {
+                                "sender_name": "Mike (Dentist)",
+                                "number": "+15551110020",
+                                "message": "Reminder: dental appointment next Tuesday at 10am.",
+                                "timestamp": 1773532900000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+15551110021",
+                                "message": "Alert: A transaction of $42.15 was posted to your card.",
+                                "timestamp": 1773533000000
+                            },
+                            {
+                                "sender_name": "School",
+                                "number": "+15551110022",
+                                "message": "Reminder: parent-teacher night is Thursday at 7pm.",
+                                "timestamp": 1773533100000
+                            },
+                            {
+                                "sender_name": "Mikey",
+                                "number": "+15551110023",
+                                "message": "Yo, wanna catch up this weekend?",
+                                "timestamp": 1773619300000
+                            },
+                            {
+                                "sender_name": "Delivery",
+                                "number": "+15551110024",
+                                "message": "Courier attempted delivery. Please reschedule.",
+                                "timestamp": 1773619400000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "work_plan_todo.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Triage overnight support tickets and assign owners",
+                                    "- [ ] Update the sprint board statuses for all in-progress items",
+                                    "- [ ] Prepare talking points for the 2pm stakeholder check-in",
+                                    "- [ ] Review PR #4821 and leave code feedback",
+                                    "- [ ] Send the weekly metrics snapshot to leadership",
+                                    "- [ ] Draft the migration risk assessment for the payments service",
+                                    "- [ ] Meet with the data team to confirm the new event schema",
+                                    "- [ ] Audit the top 10 slow API endpoints and note quick wins",
+                                    "- [ ] Follow up with procurement about the laptop order statuses",
+                                    "- [ ] Write the release notes for version 3.8.0",
+                                    "- [ ] Run the regression checklist on the staging build",
+                                    "- [ ] Coordinate with Customer Success on the rollout email timing",
+                                    "- [ ] Update the incident postmortem doc with action items",
+                                    "- [ ] Review the updated UI mockups and add comments",
+                                    "- [ ] Validate the new SSO configuration with IT",
+                                    "- [ ] Create a short demo script for the product review meeting",
+                                    "- [ ] Clean up the backlog by closing duplicates and stale tasks",
+                                    "- [ ] Confirm Friday's training session agenda with HR",
+                                    "- [ ] Compile the week-end summary and highlight blockers",
+                                    "- [ ] Recheck the budget spreadsheet totals before submission",
+                                    "- [ ] Pair with QA to verify the fix for login redirect issue",
+                                    "- [ ] Schedule next week's planning session and send invites",
+                                    "- [ ] Archive completed project docs to the shared drive"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "file_name": "work_plan_todo.md",
+                "expected_content": "- [ ] Triage overnight support tickets and assign owners\n- [ ] Update the sprint board statuses for all in-progress items\n- [ ] Prepare talking points for the 2pm stakeholder check-in\n- [ ] Review PR #4821 and leave code feedback\n- [ ] Send the weekly metrics snapshot to leadership\n- [ ] Draft the migration risk assessment for the payments service\n- [ ] Meet with the data team to confirm the new event schema\n- [ ] Audit the top 10 slow API endpoints and note quick wins\n- [ ] Follow up with procurement about the laptop order statuses\n- [ ] Write the release notes for version 3.8.0\n- [ ] Run the regression checklist on the staging build\n- [ ] Coordinate with Customer Success on the rollout email timing\n- [ ] Update the incident postmortem doc with action items\n- [ ] Review the updated UI mockups and add comments\n- [ ] Validate the new SSO configuration with IT\n- [ ] Create a short demo script for the product review meeting\n- [ ] Clean up the backlog by closing duplicates and stale tasks\n- [ ] Confirm Friday's training session agenda with HR\n- [ ] Compile the week-end summary and highlight blockers\n- [ ] Recheck the budget spreadsheet totals before submission\n- [ ] Pair with QA to verify the fix for login redirect issue\n- [ ] Schedule next week's planning session and send invites\n- [ ] Archive completed project docs to the shared drive\n"
+            },
+            "rationale": "Hard tier follows the template difficulty control: 5 target SMS messages from Mike, each with 4–5 numbered work-plan tasks (23 total checklist lines). Noise is 25 SMS messages, including several highly confusable senders with Mike-like names (e.g., Mike (Sales), Mike (Gym), Mike (Dentist), Mikee, Mikey, Michael) to increase filtering difficulty without changing the workflow. Expected content includes only Mike (+13661234567) tasks, one '- [ ]' line per numbered item, preserving message and item order."
+        }
+    ]
+}

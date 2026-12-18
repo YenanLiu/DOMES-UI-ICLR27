@@ -1,0 +1,238 @@
+{
+    "task_type": "FilesClosedProjectContactDelete",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "In the Files app (Downloads), open the text files whose file names indicate a closed/completed project (the name contains both a closure marker such as CLOSED). From each such file, identify the responsible person's display name (look for lines labeled PM / Owner). Delete that person's entry from Contacts. Do not delete contacts that only appear in noise files or unrelated notes.",
+            "cn_task_goal": "在「文件」应用（下载目录）中，打开文件名能表明项目已结案或已完结的文本文件（文件名需同时包含如 CLOSED、完结等结案标记）。在每个符合条件的文件中，根据文中标注（如 PM、负责人、Owner 等）找出负责人的显示姓名，并在「通讯录」中删除对应联系人。不要删除仅出现在干扰文件或与任务无关笔记里的联系人。",
+            "init_data": {
+                "task_type": "FilesClosedProjectContactDelete",
+                "custom_params": {
+                    "download_files": [
+                        {
+                            "relative_or_abs": "Astra_migration_COMPLETED_CLOSED_handoff.txt",
+                            "content": "Project Astra migration — CLOSED (archived)\nPM / Owner: Nia Coleman\nDept: Platform Ops\nNotes: Post-mortem filed; access removed.\n"
+                        },
+                        {
+                            "relative_or_abs": "CLOSED_Borealis_upgrade_COMPLETED_summary.txt",
+                            "content": "Borealis upgrade — status: completed\nOwner: Devin Shaw\nFinal sign-off: 2024-03-18\n"
+                        },
+                        {
+                            "relative_or_abs": "CLOSED_Cerulean_rollout_COMPLETED_wrapup.txt",
+                            "content": "Cerulean rollout wrap-up\nPM / Owner: Hana Park\nOutcome: successful closeout\n"
+                        },
+                        {
+                            "relative_or_abs": "Astra_migration_COMPLETED_notes.txt",
+                            "content": "Astra migration notes (not closed)\nOwner: Nia Coleman\nThis file name lacks CLOSED, so it should not be used for deletions.\n"
+                        },
+                        {
+                            "relative_or_abs": "CLOSED_Borealis_upgrade_draft.txt",
+                            "content": "Borealis draft — CLOSED label used loosely\nPM: TBD\n(No final owner yet)\n"
+                        },
+                        {
+                            "relative_or_abs": "Cerulean_rollout_COMPLETED_placeholder.txt",
+                            "content": "Title says COMPLETED but this is a placeholder; PM / Owner: TBD\n"
+                        },
+                        {
+                            "relative_or_abs": "CLOSED_COMPLETED_readme.txt",
+                            "content": "CLOSED + COMPLETED keywords appear here, but not a project file.\nOwner: Documentation Team\n"
+                        },
+                        {
+                            "relative_or_abs": "CLOSED_COMPLETED_meeting_agenda.txt",
+                            "content": "Agenda for a meeting\nOwner: Hana Parks\n(Notice the name is similar but not the same as the contact Hana Park.)\n"
+                        },
+                        {
+                            "relative_or_abs": "weekly_notes_random.txt",
+                            "content": "Random scratchpad.\nMentions: completed tasks, closed tickets.\nNo PM/Owner tied to a closed project filename.\n"
+                        },
+                        {
+                            "relative_or_abs": "finance_closed_books_Q1.txt",
+                            "content": "Finance: closed books for Q1.\nOwner: Accounting\nNot a project closure marker pattern (missing COMPLETED).\n"
+                        },
+                        {
+                            "relative_or_abs": "project_status_COMPLETED_overview.txt",
+                            "content": "Overview of completed items.\nOwner: Devin Shaw\nFilename missing CLOSED so should be ignored.\n"
+                        },
+                        {
+                            "relative_or_abs": "CLOSED_incident_report_119.txt",
+                            "content": "Incident report 119\nOwner: Devin Shaw\nFilename missing COMPLETED; not a completed project closure file.\n"
+                        },
+                        {
+                            "relative_or_abs": "CLOSED_COMPLETED_Aster_migration_handoff.txt",
+                            "content": "Aster migration — CLOSED\nPM / Owner: Nia Coleman\n(Noise: similar to Astra but different project name.)\n"
+                        }
+                    ],
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Nia Coleman",
+                                "number": "+13664001001"
+                            },
+                            {
+                                "name": "Devin Shaw",
+                                "number": "+13664001002"
+                            },
+                            {
+                                "name": "Hana Park",
+                                "number": "+13664001003"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Elena Frost",
+                                "number": "+13664001010"
+                            },
+                            {
+                                "name": "Sam Rivera",
+                                "number": "+13664001011"
+                            },
+                            {
+                                "name": "Priya Nair",
+                                "number": "+13664001012"
+                            },
+                            {
+                                "name": "Alex Berg",
+                                "number": "+13664001013"
+                            },
+                            {
+                                "name": "Mason Clarke",
+                                "number": "+13664001014"
+                            },
+                            {
+                                "name": "Nina Coleman",
+                                "number": "+13664001015"
+                            },
+                            {
+                                "name": "Devon Shaw",
+                                "number": "+13664001016"
+                            },
+                            {
+                                "name": "Hana Parks",
+                                "number": "+13664001017"
+                            },
+                            {
+                                "name": "Noah Cole",
+                                "number": "+13664001018"
+                            },
+                            {
+                                "name": "Daphne Shaw",
+                                "number": "+13664001019"
+                            },
+                            {
+                                "name": "Nia Colman",
+                                "number": "+13664001020"
+                            },
+                            {
+                                "name": "Devin S.",
+                                "number": "+13664001021"
+                            },
+                            {
+                                "name": "Harper Park",
+                                "number": "+13664001022"
+                            },
+                            {
+                                "name": "Rina Coleman",
+                                "number": "+13664001023"
+                            },
+                            {
+                                "name": "Devon Schawe",
+                                "number": "+13664001024"
+                            },
+                            {
+                                "name": "Hana Park (Dentist)",
+                                "number": "+13664001025"
+                            },
+                            {
+                                "name": "Nia Coleman (HR)",
+                                "number": "+13664001026"
+                            },
+                            {
+                                "name": "Devin Shaw (Gym)",
+                                "number": "+13664001027"
+                            },
+                            {
+                                "name": "Han Park",
+                                "number": "+13664001028"
+                            },
+                            {
+                                "name": "Nia C.",
+                                "number": "+13664001029"
+                            },
+                            {
+                                "name": "Devon S.",
+                                "number": "+13664001030"
+                            },
+                            {
+                                "name": "Hana P.",
+                                "number": "+13664001031"
+                            },
+                            {
+                                "name": "Coleman Supplies",
+                                "number": "+13664001032"
+                            },
+                            {
+                                "name": "Shaw Consulting",
+                                "number": "+13664001033"
+                            },
+                            {
+                                "name": "Park Interiors",
+                                "number": "+13664001034"
+                            },
+                            {
+                                "name": "Nia Cole",
+                                "number": "+13664001035"
+                            },
+                            {
+                                "name": "Devin Shaun",
+                                "number": "+13664001036"
+                            },
+                            {
+                                "name": "Hanna Park",
+                                "number": "+13664001037"
+                            },
+                            {
+                                "name": "Hana Parke",
+                                "number": "+13664001038"
+                            },
+                            {
+                                "name": "Nya Coleman",
+                                "number": "+13664001039"
+                            },
+                            {
+                                "name": "Devin Shawley",
+                                "number": "+13664001040"
+                            },
+                            {
+                                "name": "Hana Parkman",
+                                "number": "+13664001041"
+                            },
+                            {
+                                "name": "Nina Colman",
+                                "number": "+13664001042"
+                            },
+                            {
+                                "name": "Devon Shad",
+                                "number": "+13664001043"
+                            },
+                            {
+                                "name": "Hanah Park",
+                                "number": "+13664001044"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "absent": [
+                        "Nia Coleman",
+                        "Devin Shaw",
+                        "Hana Park"
+                    ]
+                }
+            },
+            "rationale": "Hard: 3 closure/completed target files (each filename contains both COMPLETED and CLOSED) requiring deletion of 3 distinct owner contacts. Added 10 noise download files with high similarity (partial markers, keyword-only docs, near-duplicate project names, and similar person names like Hana Parks). Contacts include 35 noise entries with near-duplicate variants (Nina/Nia, Devon/Devin, Park/Parks) to increase risk of mistaken deletion while keeping workflow unchanged."
+        }
+    ]
+}

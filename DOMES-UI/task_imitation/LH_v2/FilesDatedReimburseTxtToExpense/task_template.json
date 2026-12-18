@@ -1,0 +1,178 @@
+{
+    "task_type": "FilesDatedReimburseTxtToExpense",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Under Downloads, the last three calendar days of reimbursement drafts live in separate folders (folder name = date). Company policy: only taxi rides that start at or after 9:00 p.m., and lunch expenses, are reimbursable; other lines are not. Open those text files in Files, extract every eligible line, and add them to Pro Expense (Expense Tracking) with clear names and notes.",
+            "init_data": {
+                "task_type": "FilesDatedReimburseTxtToExpense",
+                "custom_params": {
+                    "_task_counts": {
+                        "draft_day_folders": 3,
+                        "primary_report_files": 3,
+                        "draft_dates_iso": [
+                            "2023-11-06",
+                            "2023-11-07",
+                            "2023-11-08"
+                        ],
+                        "additional_download_files": 5,
+                        "existing_expense_rows": 3
+                    },
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "reimburse_drafts/2023-11-06/report.txt",
+                                "content": "# Draft 2023-11-06\nTaxi to client site 18:40 CNY 39 — skip (before 21:00)\n[ELIGIBLE] Night taxi 11/06  21:05  CNY 76  Transportation\n[ELIGIBLE] Lunch 11/06 noodle shop  CNY 49  Food\nCoffee 15:10 CNY 22 — skip (not lunch)\n"
+                            },
+                            {
+                                "relative_path": "reimburse_drafts/2023-11-07/report.txt",
+                                "content": "# Draft 2023-11-07\nTaxi 20:55 CNY 44 — skip (before 21:00)\n[ELIGIBLE] Night taxi 11/07  22:30  CNY 91  Transportation\n[ELIGIBLE] Lunch 11/07 sandwich bar  CNY 55  Food\nDinner 19:20 CNY 88 — skip\n"
+                            },
+                            {
+                                "relative_path": "reimburse_drafts/2023-11-08/report.txt",
+                                "content": "# Draft 2023-11-08\n[ELIGIBLE] Lunch 11/08 bistro  CNY 63  Food\nTaxi 09:10 CNY 28 — skip (before 21:00)\nParking 17:30 CNY 12 — skip\n[ELIGIBLE] Night taxi 11/08  23:10  CNY 104  Transportation\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "reimburse_drafts/2023-11-06/supplement.txt",
+                                "content": "# 2023-11-06 supplement\nAirport shuttle 06:20 CNY 120 — skip\nTeam dinner 19:10 CNY 210 — skip\n"
+                            },
+                            {
+                                "relative_path": "reimburse_drafts/2023-11-05/week_summary.txt",
+                                "content": "# Week summary\nLate night taxi 22:15 CNY 98\nLunch Wed cafe CNY 41\n"
+                            },
+                            {
+                                "relative_path": "reimburse_drafts/2023-11-07/notes.txt",
+                                "content": "Reminder: submit receipts by Friday.\n"
+                            },
+                            {
+                                "relative_path": "personal/reading_list.txt",
+                                "content": "Finish quarterly report\nRead: Effective Meetings\n"
+                            },
+                            {
+                                "relative_path": "downloads/misc_receipt.txt",
+                                "content": "Store receipt\nTotal CNY 66\n"
+                            }
+                        ]
+                    },
+                    "expense_seed": {
+                        "target_records": [],
+                        "existing_records": [
+                            {
+                                "name": "Printer ink refill",
+                                "amount": 899,
+                                "category": 1,
+                                "note": "office consumables",
+                                "created_date": 1698600000000,
+                                "modified_date": 1698600000000,
+                                "expense_id": -1
+                            },
+                            {
+                                "name": "Cloud storage subscription",
+                                "amount": 1200,
+                                "category": 6,
+                                "note": "annual plan",
+                                "created_date": 1698686400000,
+                                "modified_date": 1698686400000,
+                                "expense_id": -1
+                            },
+                            {
+                                "name": "Client gift wrap",
+                                "amount": 350,
+                                "category": 2,
+                                "note": "packaging",
+                                "created_date": 1698772800000,
+                                "modified_date": 1698772800000,
+                                "expense_id": -1
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "min_row_count": 6,
+                                "jaccard_count_each_must_contain": true,
+                                "name_note_must_contain_each": [
+                                    "Night taxi 11/06",
+                                    "Lunch 11/06 noodle shop",
+                                    "Night taxi 11/07",
+                                    "Lunch 11/07 sandwich bar",
+                                    "Lunch 11/08 bistro",
+                                    "Night taxi 11/08"
+                                ],
+                                "item_amounts": [
+                                    7600,
+                                    4900,
+                                    9100,
+                                    5500,
+                                    6300,
+                                    10400
+                                ],
+                                "amounts_must_include": [
+                                    7600,
+                                    4900,
+                                    9100,
+                                    5500,
+                                    6300,
+                                    10400
+                                ],
+                                "categories_must_include": [
+                                    7,
+                                    3,
+                                    7,
+                                    3,
+                                    3,
+                                    7
+                                ],
+                                "category_count_minimum": {
+                                    "7": 3,
+                                    "3": 3
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "expenses_added": [
+                    {
+                        "name_note_contains": "Night taxi 11/06",
+                        "category": 7,
+                        "amount": 7600
+                    },
+                    {
+                        "name_note_contains": "Lunch 11/06 noodle shop",
+                        "category": 3,
+                        "amount": 4900
+                    },
+                    {
+                        "name_note_contains": "Night taxi 11/07",
+                        "category": 7,
+                        "amount": 9100
+                    },
+                    {
+                        "name_note_contains": "Lunch 11/07 sandwich bar",
+                        "category": 3,
+                        "amount": 5500
+                    },
+                    {
+                        "name_note_contains": "Lunch 11/08 bistro",
+                        "category": 3,
+                        "amount": 6300
+                    },
+                    {
+                        "name_note_contains": "Night taxi 11/08",
+                        "category": 7,
+                        "amount": 10400
+                    }
+                ]
+            },
+            "rationale": "Medium variant: 3 dated draft folders with 3 primary report.txt files. Six eligible lines total (3 late-night taxis at/after 21:00 and 3 lunches). Added noise via 5 additional download files, including similar-looking summaries/receipts and a supplement file containing non-eligible items. Pro Expense seeded with 3 existing records that must remain; agent adds exactly the 6 derived eligible expenses with transportation (7) and food/lunch (3) categories."
+        }
+    ]
+}

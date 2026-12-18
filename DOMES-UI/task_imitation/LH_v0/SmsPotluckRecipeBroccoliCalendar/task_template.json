@@ -1,0 +1,131 @@
+{
+    "task_type": "SmsPotluckRecipeBroccoliCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Coworkers sent **several texts** about the **same office potluck**. When a message contains a **recipe**, add it to **Broccoli** from that text (title, ingredients, steps). Read **Downloads/office/potluck_kitchen.txt** if present and fold **building and floor** details into the calendar event **notes** together with the SMS highlights. Create a **new calendar event** on the **potluck day** in the **correct time window**, with **Potluck** in the title. **Do not remove** unrelated personal events already on the calendar. **Send your colleagues an SMS** that includes the **kitchen notice wording** (building/floor and any rules from that file) so the group shares the same details.",
+            "init_data": {
+                "task_type": "SmsPotluckRecipeBroccoliCalendar",
+                "custom_params": {
+                    "download_nested_files": [],
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+14155550126",
+                                "message": "Office potluck is Fri Dec 20 at 6:00pm in the Cedar Annex 4F shared kitchen. Bring a vegetarian dish. Kitchen notice: wipe counters after cooking. Recipe detail — Chickpea herb patties: chickpeas 300g, breadcrumbs 80g, parsley, garlic, salt. Mash, mix, shape into patties, then bake at 400F for 25 min.",
+                                "timestamp": 1734000000000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+14155550981",
+                                "message": "Your library book is due Monday. Renew it online if needed.",
+                                "timestamp": 1734010000000
+                            }
+                        ]
+                    },
+                    "calendar_events": {
+                        "target_events": [],
+                        "noise_events": [
+                            {
+                                "year": 2024,
+                                "month": 12,
+                                "day": 18,
+                                "hour": 10,
+                                "title": "Annual eye exam",
+                                "location": "Northside Clinic",
+                                "duration_mins": 30
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 1,
+                                "max_row_count": 1,
+                                "title_must_contain_each": [
+                                    "Chickpea herb patties"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "chickpeas",
+                                    "breadcrumbs",
+                                    "parsley",
+                                    "garlic"
+                                ]
+                            },
+                            {
+                                "kind": "calendar_state",
+                                "events_required": [
+                                    {
+                                        "title_must_contain_all": [
+                                            "Potluck"
+                                        ],
+                                        "description_contains_all": [
+                                            "6:00",
+                                            "vegetarian",
+                                            "Cedar Annex",
+                                            "4F"
+                                        ],
+                                        "start_ts_exact": 1734717600
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+14155550126",
+                                "body_contains_all": [
+                                    "Cedar Annex",
+                                    "4F",
+                                    "shared kitchen",
+                                    "wipe counters"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipes_added": [
+                    {
+                        "title": "Chickpea herb patties",
+                        "ingredients": "chickpeas 300g, breadcrumbs 80g, parsley, garlic, salt",
+                        "directions": "Mash, mix, shape into patties, then bake at 400F for 25 min."
+                    }
+                ],
+                "calendar_events": {
+                    "events_required": [
+                        {
+                            "title_must_contain_all": [
+                                "Potluck"
+                            ],
+                            "start_ts_exact": 1734717600,
+                            "description_contains_all": [
+                                "6:00",
+                                "vegetarian",
+                                "Cedar Annex",
+                                "4F"
+                            ]
+                        }
+                    ]
+                },
+                "sms_sent": [
+                    {
+                        "to": "+14155550126",
+                        "body_must_contain": [
+                            "Cedar Annex",
+                            "4F",
+                            "shared kitchen",
+                            "wipe counters"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_1 uses one target SMS, one clearly unrelated SMS, one unrelated calendar event, and no download file, staying at roughly half of the easy-tier ceilings. The single target message supplies the potluck schedule, recipe, kitchen location, and a simple kitchen rule without traps or near-duplicates."
+        }
+    ]
+}

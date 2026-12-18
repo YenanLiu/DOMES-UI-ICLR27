@@ -1,0 +1,81 @@
+{
+    "task_type": "SmsAlbumQueueRetroMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Open **Simple SMS Messenger**, find the thread from producer **Li (+8618811003344)**, read which songs Li intends to use, and add those songs to **Retro Music**'s **current playback queue** **in the order written**. Then create **radio_show_notes.txt** in **Markor** listing **all** those song titles so Li can verify at a glance.",
+            "init_data": {
+                "task_type": "SmsAlbumQueueRetroMarkor",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Signal Fade.mp3",
+                                "title": "Signal Fade"
+                            },
+                            {
+                                "filename": "Neon Boulevard.mp3",
+                                "title": "Neon Boulevard"
+                            }
+                        ],
+                        "noise_tracks": []
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] FINAL bumper queue for current playback, in this order: 1) Signal Fade → 2) Neon Boulevard. Add them to the current queue and include both titles in the show notes.",
+                                "timestamp": 1701196500000
+                            }
+                        ],
+                        "noise_sms": []
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_queue_state",
+                                "app": "retro music",
+                                "queue_titles_in_order": [
+                                    "Signal Fade",
+                                    "Neon Boulevard"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "radio_show_notes.txt",
+                                "must_contain_substrings": [
+                                    "Signal Fade",
+                                    "Neon Boulevard"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_queue": {
+                    "queue_titles_in_order": [
+                        "Signal Fade",
+                        "Neon Boulevard"
+                    ]
+                },
+                "markor_files": [
+                    {
+                        "file_name": "radio_show_notes.txt",
+                        "must_contain_substrings": [
+                            "Signal Fade",
+                            "Neon Boulevard"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Exactly target_n=3 seeded target records: two Retro Music tracks and one SMS instruction from Li. Exactly noise_n=0 distractor records; both noise lists are empty. The expected output contains two ordered queue tracks and one Markor file."
+        }
+    ]
+}

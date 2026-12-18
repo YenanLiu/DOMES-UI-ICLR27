@@ -1,0 +1,68 @@
+{
+    "task_type": "FilesClosedProjectContactDelete",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "In the Files app (Downloads), open the text files whose file names indicate a closed/completed project (the name contains both a closure marker such as CLOSED). From each such file, identify the responsible person's display name (look for lines labeled PM / Owner). Delete that person's entry from Contacts. Do not delete contacts that only appear in noise files or unrelated notes.",
+            "cn_task_goal": "在「文件」应用（下载目录）中，打开文件名能表明项目已结案或已完结的文本文件（文件名需同时包含如 CLOSED、完结等结案标记）。在每个符合条件的文件中，根据文中标注（如 PM、负责人、Owner 等）找出负责人的显示姓名，并在「通讯录」中删除对应联系人。不要删除仅出现在干扰文件或与任务无关笔记里的联系人。",
+            "init_data": {
+                "task_type": "FilesClosedProjectContactDelete",
+                "custom_params": {
+                    "download_files": [
+                        {
+                            "relative_or_abs": "Aurora_proj_COMPLETED_CLOSED_handoff.txt",
+                            "content": "Project Aurora — COMPLETED + CLOSED\nPM / Owner: Dana Kim\nDepartment: Delivery Ops\nNotes: final handoff done; archive approved.\n"
+                        },
+                        {
+                            "relative_or_abs": "personal_grocery_list.txt",
+                            "content": "Grocery list:\n- oats\n- yogurt\n- coffee\n"
+                        },
+                        {
+                            "relative_or_abs": "meeting_notes_planning.txt",
+                            "content": "Planning notes (not closed):\nNext steps: draft scope, assign owner later.\n"
+                        },
+                        {
+                            "relative_or_abs": "how_to_export_contacts.txt",
+                            "content": "Guide: export contacts to vCard.\nThis is a general note, not a project closeout.\n"
+                        }
+                    ],
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Dana Kim",
+                                "number": "+13664000121"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Elena Frost",
+                                "number": "+13664000210"
+                            },
+                            {
+                                "name": "Sam Rivera",
+                                "number": "+13664000211"
+                            },
+                            {
+                                "name": "Priya Nair",
+                                "number": "+13664000212"
+                            },
+                            {
+                                "name": "Alex Berg",
+                                "number": "+13664000213"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "absent": [
+                        "Dana Kim"
+                    ]
+                }
+            },
+            "rationale": "Easy-ladder (easy_3) stays within the easy ceiling: 1 closure/completed target file (1 owner to delete) and 3 clearly unrelated noise text files in Downloads. Contacts include 1 target contact matching the owner line and 4 noise contacts that must remain. No near-duplicate filenames or trap files are introduced."
+        }
+    ]
+}

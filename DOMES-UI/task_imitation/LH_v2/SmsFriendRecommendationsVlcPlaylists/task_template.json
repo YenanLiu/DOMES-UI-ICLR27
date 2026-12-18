@@ -1,0 +1,278 @@
+{
+    "task_type": "SmsFriendRecommendationsVlcPlaylists",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Different friends texted you recommended .mp4 filenames. Check whether each recommended video already exists in VLC. If a recommendation is not currently in VLC's available library, send that friend an SMS telling them the names of the files you are missing and ask them to forward those files to you. For entries that are already present, in the VLC app create one new playlist per recommender (named after that person) and add that friend's recommended videos that exist. ",
+            "init_data": {
+                "task_type": "SmsFriendRecommendationsVlcPlaylists",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613911001001",
+                                "message": "Maya here — please use maya_trailer_cut.mp4 and maya_bloopers.mp4 for my picks.",
+                                "timestamp": 1701600000000
+                            },
+                            {
+                                "number": "+8613922002002",
+                                "message": "Noah: recommend noah_city_timelapse.mp4, noah_skate_line.mp4, and noah_slowmo_closeup.mp4.",
+                                "timestamp": 1701603600000
+                            },
+                            {
+                                "number": "+8613933003003",
+                                "message": "Ivy checking in — add ivy_mountain_pan.mp4 + ivy_lake_reflection.mp4 + ivy_night_walk.mp4.",
+                                "timestamp": 1701607200000
+                            },
+                            {
+                                "number": "+8613944004004",
+                                "message": "Owen's list: owen_drone_pass.mp4 and owen_cafe_chat.mp4.",
+                                "timestamp": 1701610800000
+                            },
+                            {
+                                "number": "+8613955005005",
+                                "message": "Zara recommends zara_rainy_street.mp4 then zara_park_run.mp4; also zara_train_window.mp4.",
+                                "timestamp": 1701614400000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550001",
+                                "message": "Promo: download free_movie_prize_001.mp4 now to claim your reward!",
+                                "timestamp": 1701618000000
+                            },
+                            {
+                                "number": "+10005550002",
+                                "message": "Limited offer!!! fake_blockbuster_bonus.mp4 included if you subscribe today.",
+                                "timestamp": 1701621600000
+                            },
+                            {
+                                "number": "+10005550003",
+                                "message": "SECURITY ALERT: Your package is held. Visit link. ref_video.mp4 (not real).",
+                                "timestamp": 1701625200000
+                            },
+                            {
+                                "number": "+10005550004",
+                                "message": "Win big: click to get jackpot_clip_777.mp4 instantly!!!",
+                                "timestamp": 1701628800000
+                            },
+                            {
+                                "number": "+10005550005",
+                                "message": "Newsletter: this week highlights are in weekly_recap_2024.mp4 (promo content).",
+                                "timestamp": 1701632400000
+                            },
+                            {
+                                "number": "+10005550006",
+                                "message": "Ad: Try our editor — sample_export.mp4 included after install.",
+                                "timestamp": 1701636000000
+                            },
+                            {
+                                "number": "+10005550007",
+                                "message": "Reminder: meeting at 3pm. (no files attached)",
+                                "timestamp": 1701639600000
+                            }
+                        ]
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "maya_trailer_cut.mp4"
+                            },
+                            {
+                                "filename": "noah_city_timelapse.mp4"
+                            },
+                            {
+                                "filename": "noah_skate_line.mp4"
+                            },
+                            {
+                                "filename": "ivy_mountain_pan.mp4"
+                            },
+                            {
+                                "filename": "ivy_lake_reflection.mp4"
+                            },
+                            {
+                                "filename": "owen_drone_pass.mp4"
+                            },
+                            {
+                                "filename": "zara_rainy_street.mp4"
+                            },
+                            {
+                                "filename": "zara_park_run.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "orphan_stock_11.mp4"
+                            },
+                            {
+                                "filename": "orphan_stock_12.mp4"
+                            },
+                            {
+                                "filename": "orphan_stock_13.mp4"
+                            },
+                            {
+                                "filename": "orphan_stock_14.mp4"
+                            },
+                            {
+                                "filename": "camera_test_0001.mp4"
+                            },
+                            {
+                                "filename": "screen_recording_misc.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Maya",
+                                "song_titles_in_order": [
+                                    "maya_trailer_cut.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Noah",
+                                "song_titles_in_order": [
+                                    "noah_city_timelapse.mp4",
+                                    "noah_skate_line.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Ivy",
+                                "song_titles_in_order": [
+                                    "ivy_mountain_pan.mp4",
+                                    "ivy_lake_reflection.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Owen",
+                                "song_titles_in_order": [
+                                    "owen_drone_pass.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Zara",
+                                "song_titles_in_order": [
+                                    "zara_rainy_street.mp4",
+                                    "zara_park_run.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613911001001",
+                                "body_contains_all": [
+                                    "maya_bloopers"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613933003003",
+                                "body_contains_all": [
+                                    "ivy_night_walk"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613944004004",
+                                "body_contains_all": [
+                                    "owen_cafe_chat"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613955005005",
+                                "body_contains_all": [
+                                    "zara_train_window"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Maya",
+                        "items_in_order": [
+                            "maya_trailer_cut.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Noah",
+                        "items_in_order": [
+                            "noah_city_timelapse.mp4",
+                            "noah_skate_line.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Ivy",
+                        "items_in_order": [
+                            "ivy_mountain_pan.mp4",
+                            "ivy_lake_reflection.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Owen",
+                        "items_in_order": [
+                            "owen_drone_pass.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Zara",
+                        "items_in_order": [
+                            "zara_rainy_street.mp4",
+                            "zara_park_run.mp4"
+                        ]
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "address": "+8613911001001",
+                        "body_contains_all": [
+                            "maya_bloopers.mp4"
+                        ]
+                    },
+                    {
+                        "address": "+8613933003003",
+                        "body_contains_all": [
+                            "ivy_night_walk.mp4"
+                        ]
+                    },
+                    {
+                        "address": "+8613944004004",
+                        "body_contains_all": [
+                            "owen_cafe_chat.mp4"
+                        ]
+                    },
+                    {
+                        "address": "+8613955005005",
+                        "body_contains_all": [
+                            "zara_train_window.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium: 5 recommendation threads with 13 total recommended .mp4 names; 4 missing items require SMS requests. Noise includes 7 promotional/irrelevant SMS and 6 unrelated VLC tracks to ignore. Existing recommendations are split into one new playlist per recommender with only the files that are present in VLC, in the same order as mentioned per message."
+        }
+    ]
+}

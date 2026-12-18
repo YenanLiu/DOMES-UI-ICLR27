@@ -1,0 +1,88 @@
+{
+    "task_type": "FilesPartyMenuRecipesToBroccoli",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Two-day party menu for **next weekend** (**Saturday mains** and **Sunday desserts**): they sit in **date-named folders** under Downloads. In **Files**, open each txt and add to Broccoli **only** lines that **start with `MENU:`** — each such line is one dish (name, **Ingredients**, **Directions**). **Do not** treat headings, bullet lists, or other text as dishes if the line does not begin with `MENU:`. Finally write **party_menu_list.md** in Markor listing **all dish names** from the party menu, **one name per line**.",
+            "init_data": {
+                "task_type": "FilesPartyMenuRecipesToBroccoli",
+                "custom_params": {
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "party_menu/2026-11-14/sat_mains.txt",
+                                "content": "# Saturday — mains\nMENU: Maple mustard baked chicken — Ingredients: chicken thighs 800g, maple syrup 3 tbsp, Dijon mustard 2 tbsp, garlic 3 cloves, olive oil 1 tbsp, salt, black pepper — Directions: whisk the glaze, coat the chicken, and bake at 400F for 35 minutes until cooked through.\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "party_menu/2026-11-07/archived_mains.txt",
+                                "content": "# Previous Saturday — archived mains\nMENU: Rosemary pork roast — Ingredients: pork loin, rosemary, garlic, olive oil, salt — Directions: season and roast until cooked through.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-08/archived_desserts.txt",
+                                "content": "# Previous Sunday — archived desserts\nMENU: Cinnamon pear crumble — Ingredients: pears, cinnamon, flour, butter, brown sugar — Directions: assemble and bake until golden.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-14/table_setup.txt",
+                                "content": "# Saturday table setup\nArrange serving plates\nFold napkins\nFill water pitchers\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-15/sun_desserts.txt",
+                                "content": "# Sunday — dessert notes\n- chill the serving bowls\n- prepare coffee before guests arrive\nChocolate truffles are only a possible future idea.\n"
+                            },
+                            {
+                                "relative_path": "notes/weekend_errands.txt",
+                                "content": "Weekend errands\n- collect dry cleaning\n- buy printer paper\n- return library books\n"
+                            }
+                        ]
+                    },
+                    "recipe_app_records": [],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 1,
+                                "title_must_contain_each": [
+                                    "Maple mustard baked chicken"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "chicken thighs 800g"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "party_menu_list.md",
+                                "must_contain_substrings": [
+                                    "Maple mustard baked chicken"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipes_added": [
+                    {
+                        "title": "Maple mustard baked chicken",
+                        "ingredients": "chicken thighs 800g, maple syrup 3 tbsp, Dijon mustard 2 tbsp, garlic 3 cloves, olive oil 1 tbsp, salt, black pepper",
+                        "directions": "whisk the glaze, coat the chicken, and bake at 400F for 35 minutes until cooked through."
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "party_menu_list.md",
+                        "must_contain": [
+                            "Maple mustard baked chicken"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "target_n=1 and noise_n=5. The single target file contains one actionable MENU recipe. Five additional same-schema text files provide archived menus, setup notes, Sunday notes without a MENU line, and unrelated errands. The workflow remains Files → Broccoli → Markor."
+        }
+    ]
+}

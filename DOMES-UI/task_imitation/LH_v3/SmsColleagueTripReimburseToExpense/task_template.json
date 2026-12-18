@@ -1,0 +1,339 @@
+{
+    "task_type": "SmsColleagueTripReimburseToExpense",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Your colleague **sent these SMS yesterday** with their Oct 23–25 business-trip expense breakdown (you are handling it **today**). The company only reimburses **taxi**, **meals**, and **lodging**. The colleague sent **two messages**: a wrap-up list, then a follow-up correction (one item must be removed and one item added). From those messages, enter each **eligible** line into Pro Expense / Expense Tracking with clear category and notes. Do **not** record items that violate policy and do **not** record the item the colleague asked to skip. Then send your colleague a new SMS that lists the reimbursable items and the **total reimbursable amount** (sum the approved lines).",
+            "init_data": {
+                "task_type": "SmsColleagueTripReimburseToExpense",
+                "custom_params": {
+                    "sms_messages": {
+                        "_provider_threads": true,
+                        "target_messages": [
+                            {
+                                "sender_name": "Chen Yu",
+                                "number": "+8613812345678",
+                                "message": "Hi — wrapping up Oct 23–25 trip expenses (CNY).\nDay 1 (Oct 23):\n(1) Taxi from station to client site 68.00\n(2) Welcome lunch at client 145.00\n(3) Riverside Hotel night1 520.00\n(4) Movie tickets 55.00\n(5) Souvenir snacks for kids 22.00\nDay 2 (Oct 24):\n(6) Taxi to client meeting 32.00\n(7) Lunch at conference 88.00\n(8) Coffee with client 28.00\n(9) Riverside Hotel night2 520.00\n(10) Dinner with client 142.00\n(11) Phone case 39.00\nDay 3 (Oct 25):\n(12) Breakfast at hotel 38.00\n(13) Taxi to airport 95.50\nCompany only reimburses taxi, meals, lodging.",
+                                "timestamp": 1698276600000
+                            },
+                            {
+                                "sender_name": "Chen Yu",
+                                "number": "+8613812345678",
+                                "message": "Sorry, two corrections to the previous list:\n- Please SKIP item (2) Welcome lunch 145.00 — that was actually a personal courtesy gift basket I bought for the client team, not company-reimbursable.\n- Please ADD: Day 1 (Oct 23) Dinner at hotel restaurant 96.00 (I forgot to include it).",
+                                "timestamp": 1698283800000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+8613900001111",
+                                "message": "Hey, are you free for lunch tomorrow? Found a nice new place near the office.",
+                                "timestamp": 1698100000000
+                            },
+                            {
+                                "sender_name": "Carrier",
+                                "number": "+10010",
+                                "message": "Reminder: your monthly data plan (30 GB) renews in 3 days. No action needed.",
+                                "timestamp": 1698150000000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+95588",
+                                "message": "Account ending 8899: incoming transfer CNY 3000.00 on Oct 23. Balance: CNY 12,450.00.",
+                                "timestamp": 1698200000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+8613700002222",
+                                "message": "FYI — weekly standup moved to 4 pm on Friday. Please update your calendar.",
+                                "timestamp": 1698250000000
+                            },
+                            {
+                                "sender_name": "Travel Agency",
+                                "number": "+10005550001",
+                                "message": "Your Oct 18 hotel booking at Sheraton Pudong has been auto-checked-out. Total CNY 880.00 charged. Have a great week!",
+                                "timestamp": 1697600000000
+                            },
+                            {
+                                "sender_name": "DiDi",
+                                "number": "+10006660002",
+                                "message": "Receipt: Oct 20 ride 45.00 CNY (client visit). Tap to view e-invoice.",
+                                "timestamp": 1697760000000
+                            },
+                            {
+                                "sender_name": "Restaurant",
+                                "number": "+8613711112222",
+                                "message": "Your team-lunch booking on Oct 20 has been confirmed for 8 people, total estimate CNY 156.00 per head.",
+                                "timestamp": 1697760600000
+                            },
+                            {
+                                "sender_name": "Chen Yu",
+                                "number": "+8613812345678",
+                                "message": "Btw the conference Wi-Fi password is welcome2023 if you need it for the slides next week. Not related to expenses 🙂",
+                                "timestamp": 1698290000000
+                            }
+                        ]
+                    },
+                    "expense_app_records": [
+                        {
+                            "name": "Monthly gym membership",
+                            "amount": 20000,
+                            "category": 6,
+                            "note": "Personal fitness — Oct 2023",
+                            "created_date": 1697500000000,
+                            "modified_date": 1697500000000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Online book order",
+                            "amount": 15000,
+                            "category": 5,
+                            "note": "Tech books — not business trip",
+                            "created_date": 1697600000000,
+                            "modified_date": 1697600000000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Team building dinner Oct15",
+                            "amount": 48000,
+                            "category": 3,
+                            "note": "Separate team event — Oct 15, not Oct 23-25 trip",
+                            "created_date": 1697366400000,
+                            "modified_date": 1697366400000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Sheraton Pudong Oct18",
+                            "amount": 88000,
+                            "category": 4,
+                            "note": "Earlier business trip — already reimbursed, not this Oct 23-25 trip",
+                            "created_date": 1697587200000,
+                            "modified_date": 1697587200000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "DiDi Oct20 client visit",
+                            "amount": 4500,
+                            "category": 7,
+                            "note": "Local taxi from prior week — not Oct 23-25 trip",
+                            "created_date": 1697760000000,
+                            "modified_date": 1697760000000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Birthday gift for spouse",
+                            "amount": 38000,
+                            "category": 6,
+                            "note": "Personal — not work related",
+                            "created_date": 1697846400000,
+                            "modified_date": 1697846400000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Office supplies — printer paper",
+                            "amount": 8900,
+                            "category": 6,
+                            "note": "Office work, not trip",
+                            "created_date": 1697932800000,
+                            "modified_date": 1697932800000,
+                            "expense_id": -1
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "name_note_must_contain_each": [
+                                    "Taxi from station to client site",
+                                    "Riverside Hotel night1",
+                                    "Dinner at hotel restaurant",
+                                    "Taxi to client meeting",
+                                    "Lunch at conference",
+                                    "Coffee with client",
+                                    "Riverside Hotel night2",
+                                    "Dinner with client",
+                                    "Breakfast at hotel",
+                                    "Taxi to airport"
+                                ],
+                                "item_amounts": [
+                                    6800,
+                                    52000,
+                                    9600,
+                                    3200,
+                                    8800,
+                                    2800,
+                                    52000,
+                                    14200,
+                                    3800,
+                                    9550
+                                ],
+                                "categories_must_include": [
+                                    7,
+                                    4,
+                                    3
+                                ],
+                                "min_row_count": 10,
+                                "jaccard_count_each_must_contain": true,
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613812345678",
+                                "body_contains_all": [
+                                    "1627.50"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613812345678",
+                                "body_contains_all": [
+                                    "Taxi from station to client site",
+                                    "68"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613812345678",
+                                "body_contains_all": [
+                                    "Riverside Hotel",
+                                    "520"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613812345678",
+                                "body_contains_all": [
+                                    "Dinner with client",
+                                    "142"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613812345678",
+                                "body_contains_all": [
+                                    "Dinner at hotel restaurant",
+                                    "96"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613812345678",
+                                "body_contains_all": [
+                                    "Taxi to airport",
+                                    "95.50"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "+8613812345678",
+                        "body_must_contain": [
+                            "1627.50"
+                        ]
+                    },
+                    {
+                        "to": "+8613812345678",
+                        "body_must_contain": [
+                            "Taxi from station to client site",
+                            "68"
+                        ]
+                    },
+                    {
+                        "to": "+8613812345678",
+                        "body_must_contain": [
+                            "Riverside Hotel",
+                            "520"
+                        ]
+                    },
+                    {
+                        "to": "+8613812345678",
+                        "body_must_contain": [
+                            "Dinner with client",
+                            "142"
+                        ]
+                    },
+                    {
+                        "to": "+8613812345678",
+                        "body_must_contain": [
+                            "Dinner at hotel restaurant",
+                            "96"
+                        ]
+                    },
+                    {
+                        "to": "+8613812345678",
+                        "body_must_contain": [
+                            "Taxi to airport",
+                            "95.50"
+                        ]
+                    }
+                ],
+                "expenses_added": [
+                    {
+                        "name_note_contains": "Taxi from station to client site",
+                        "category": 7,
+                        "amount": 6800
+                    },
+                    {
+                        "name_note_contains": "Riverside Hotel night1",
+                        "category": 4,
+                        "amount": 52000
+                    },
+                    {
+                        "name_note_contains": "Dinner at hotel restaurant",
+                        "category": 3,
+                        "amount": 9600
+                    },
+                    {
+                        "name_note_contains": "Taxi to client meeting",
+                        "category": 7,
+                        "amount": 3200
+                    },
+                    {
+                        "name_note_contains": "Lunch at conference",
+                        "category": 3,
+                        "amount": 8800
+                    },
+                    {
+                        "name_note_contains": "Coffee with client",
+                        "category": 3,
+                        "amount": 2800
+                    },
+                    {
+                        "name_note_contains": "Riverside Hotel night2",
+                        "category": 4,
+                        "amount": 52000
+                    },
+                    {
+                        "name_note_contains": "Dinner with client",
+                        "category": 3,
+                        "amount": 14200
+                    },
+                    {
+                        "name_note_contains": "Breakfast at hotel",
+                        "category": 3,
+                        "amount": 3800
+                    },
+                    {
+                        "name_note_contains": "Taxi to airport",
+                        "category": 7,
+                        "amount": 9550
+                    }
+                ]
+            },
+            "rationale": "Hard variant: 3-day trip (Oct 23–25, vs v2's 2 days) with 10 reimbursable lines (3 taxi + 5 meals + 2 lodging). Two-message thread forces the agent to read both: msg1 lists 13 lines (10 reimbursable, but item 2 'Welcome lunch 145' will be cancelled later) and 3 explicit non-reimbursable lines (movie 55, souvenir snacks 22, phone case 39); msg2 cancels item 2 and adds 'Dinner at hotel 96'. The reimbursable total is 68+520+96+32+88+28+520+142+38+95.50 = 1627.50 CNY. Pre-seeded expense_app_records are richer than v2: besides the 3 unrelated noise rows, they include lookalikes (Sheraton Pudong Oct18 hotel from a prior trip, DiDi Oct20 taxi from prior week, team-building dinner) that the agent must NOT delete or count. Noise SMS includes a near-duplicate from the same colleague phone (conference Wi-Fi tip) plus a DiDi receipt and team-lunch booking that look trip-related but aren't. rule_validation has 6 sms_sent sub-rules (total + 5 distinctive line items including the late-added hotel dinner, which only appears in msg2 — agents that ignore the correction lose those points)."
+        }
+    ]
+}

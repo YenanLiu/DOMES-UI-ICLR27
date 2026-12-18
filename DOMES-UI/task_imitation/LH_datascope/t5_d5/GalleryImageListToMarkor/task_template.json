@@ -1,0 +1,105 @@
+{
+    "task_type": "GalleryImageListToMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "In Simple Gallery Pro (DCIM), open every photo whose filename starts with the given prefix (e.g. agent_batch_). Read the visible text shown on each target image. In Markor, create one markdown file per category that appears in those notes, named `gallery_screen_todos_<category_slug>.md` using a lowercase slug for `<category_slug>`. In each file, list the todos for that category as unchecked checklist items: `- [ ] ...`, transcribing the on-image wording accurately. ",
+            "init_data": {
+                "task_type": "GalleryImageListToMarkor",
+                "custom_params": {
+                    "gallery_images": {
+                        "target_images": [
+                            {
+                                "file_name": "agent_batch_021.jpg",
+                                "label_on_image": "Category: Home\nReplace porch light bulb",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_022.jpg",
+                                "label_on_image": "Category: Home\nClean refrigerator shelves",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_023.jpg",
+                                "label_on_image": "Category: Home\nWater the indoor plants",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_024.jpg",
+                                "label_on_image": "Category: Home\nOrganize the hallway closet",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "agent_batch_025.jpg",
+                                "label_on_image": "Category: Home\nWash the guest room sheets",
+                                "font_size": 20
+                            }
+                        ],
+                        "noise_images": [
+                            {
+                                "file_name": "IMG_20250712_lake.jpg",
+                                "label_on_image": "Summer lake view",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "receipt_coffee_june.png",
+                                "label_on_image": "Total: $12.75",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "wallpaper_mountains.jpg",
+                                "label_on_image": "Mountain sunrise",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "screenshot_weather.png",
+                                "label_on_image": "Forecast: Sunny",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "family_picnic_2025.jpg",
+                                "label_on_image": "Picnic at the park",
+                                "font_size": 20
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_home.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Replace porch light bulb",
+                                    "- [ ] Clean refrigerator shelves",
+                                    "- [ ] Water the indoor plants",
+                                    "- [ ] Organize the hallway closet",
+                                    "- [ ] Wash the guest room sheets"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "gallery_screen_todos_home.md",
+                        "must_contain": [
+                            "- [ ] Replace porch light bulb",
+                            "- [ ] Clean refrigerator shelves",
+                            "- [ ] Water the indoor plants",
+                            "- [ ] Organize the hallway closet",
+                            "- [ ] Wash the guest room sheets"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "target_n=5 target images share one clear category and require exactly five unchecked todos in one Markor file. noise_n=5 same-schema gallery images use nonmatching filenames and unrelated visible text, so they should be ignored by prefix filtering."
+        }
+    ]
+}

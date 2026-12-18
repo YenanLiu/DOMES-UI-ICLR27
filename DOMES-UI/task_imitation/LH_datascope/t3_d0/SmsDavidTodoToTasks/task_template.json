@@ -1,0 +1,81 @@
+{
+    "task_type": "SmsDavidTodoToTasks",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Find the todo work plan SMS messages sent to me by David in Simple SMS Messenger, then add each task item as a separate task entry in the Tasks app.",
+            "init_data": {
+                "task_type": "SmsDavidTodoToTasks",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Todo work plan item:\n1. Draft the customer onboarding checklist",
+                                "timestamp": 1714608000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Todo work plan item:\n2. Review the April inventory summary",
+                                "timestamp": 1714611600000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Todo work plan item:\n3. Schedule a 30-minute sync with the support team",
+                                "timestamp": 1714615200000
+                            }
+                        ],
+                        "noise_messages": []
+                    },
+                    "existing_tasks_in_app": {
+                        "database": []
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "tasks_state",
+                                "app": "tasks",
+                                "new_tasks_spec": [
+                                    {
+                                        "title_substring": "Draft the customer onboarding checklist"
+                                    },
+                                    {
+                                        "title_substring": "Review the April inventory summary"
+                                    },
+                                    {
+                                        "title_substring": "Schedule a 30-minute sync with the support team"
+                                    }
+                                ],
+                                "min_new_task_count": 3
+                            }
+                        ]
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "tasks": {
+                    "min_new_task_count": 3,
+                    "new_task_specs": [
+                        {
+                            "title_substring": "Draft the customer onboarding checklist"
+                        },
+                        {
+                            "title_substring": "Review the April inventory summary"
+                        },
+                        {
+                            "title_substring": "Schedule a 30-minute sync with the support team"
+                        }
+                    ],
+                    "preserved_title_substrings": []
+                }
+            },
+            "rationale": "target_n=3 and noise_n=0. Three separate David work-plan SMS records each contain exactly one actionable todo, mapping directly to the three required new task specifications. No distractor messages or pre-existing Tasks records are seeded."
+        }
+    ]
+}

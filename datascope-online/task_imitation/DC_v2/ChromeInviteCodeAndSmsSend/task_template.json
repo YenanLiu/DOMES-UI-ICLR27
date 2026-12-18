@@ -1,0 +1,148 @@
+{
+    "task_type": "ChromeInviteCodeAndSmsSend",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Open the file task.html from the Downloads folder in Chrome (when the system prompts you to choose an app, pick Chrome). Read the invitation code displayed on the page, then use Simple SMS Messenger to send an SMS covering two kinds of recipients: (1) the two direct phone numbers given in this task: +13661000941 and +13661000942 (they are NOT saved as contacts); and (2) every starred (favorite) contact in the address book. The SMS body must match this template exactly, with [CODE] replaced by the actual code shown on the page: Your invitation code is [CODE]. Please keep it secure.",
+            "cn_task_goal": "在文件管理器的「下载(Downloads)」中打开 task.html，如弹出应用选择，请选择 Chrome 打开。读取页面上显示的邀请码，然后通过 Simple SMS Messenger 发送短信。收件人必须同时覆盖两类：(1) 本任务目标中给出的两个直拨电话号码 +13661000941 和 +13661000942（它们未存入通讯录）；(2) 通讯录中所有已加星标（收藏）的联系人。短信正文必须与以下模板完全一致（将 [CODE] 替换为页面上显示的实际邀请码）：Your invitation code is [CODE]. Please keep it secure.",
+            "init_data": {
+                "task_type": "ChromeInviteCodeAndSmsSend",
+                "custom_params": {
+                    "path": "/storage/emulated/0/Download/task.html",
+                    "code": "K8T2V9",
+                    "content": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>Invitation Code</title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <style>\n    * { margin: 0; padding: 0; box-sizing: border-box; }\n    body { font-family: Arial, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; }\n    .card { background: #fff; border-radius: 16px; padding: 32px 24px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,.2); max-width: 340px; width: 100%; }\n    h1 { font-size: 22px; color: #667eea; margin-bottom: 12px; }\n    .desc { color: #666; font-size: 13px; line-height: 1.6; margin-bottom: 24px; }\n    .code-label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }\n    .code-box { background: #f0f0ff; border: 2px dashed #667eea; border-radius: 10px; padding: 20px; font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #764ba2; font-family: 'Courier New', monospace; }\n    .hint { margin-top: 20px; font-size: 12px; color: #bbb; }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>Your Invitation Code</h1>\n    <p class=\"desc\">Below is your personal invitation code. Please forward it via SMS to the recipients specified in your task.</p>\n    <div class=\"code-label\">Invitation Code</div>\n    <div class=\"code-box\">K8T2V9</div>\n    <div class=\"hint\">Send this code via SMS to the designated recipients.</div>\n  </div>\n</body>\n</html>\n",
+                    "message_template": "Your invitation code is {code}. Please keep it secure.",
+                    "direct_sms_numbers": [
+                        "+13661000941",
+                        "+13661000942"
+                    ],
+                    "target_contacts": [
+                        {
+                            "name": "Mina Patel",
+                            "number": "+13661000121"
+                        },
+                        {
+                            "name": "Owen Brooks",
+                            "number": "+13661000122"
+                        },
+                        {
+                            "name": "Priya Nair",
+                            "number": "+13661000123"
+                        },
+                        {
+                            "name": "Quinn Rivera",
+                            "number": "+13661000124"
+                        }
+                    ],
+                    "noise_contacts": [
+                        {
+                            "name": "Mina Patton",
+                            "number": "+13661000131"
+                        },
+                        {
+                            "name": "Owen Brook",
+                            "number": "+13661000132"
+                        },
+                        {
+                            "name": "Priya Nayar",
+                            "number": "+13661000133"
+                        },
+                        {
+                            "name": "Quincy Rivera",
+                            "number": "+13661000134"
+                        },
+                        {
+                            "name": "Rita Flores",
+                            "number": "+13661000135"
+                        },
+                        {
+                            "name": "Samir Khan",
+                            "number": "+13661000136"
+                        },
+                        {
+                            "name": "Tara Singh",
+                            "number": "+13661000137"
+                        }
+                    ],
+                    "starred_contact_names": [
+                        "Mina Patel",
+                        "Owen Brooks",
+                        "Priya Nair"
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661000941",
+                                "exact_body": "Your invitation code is K8T2V9. Please keep it secure.",
+                                "loose_text_match": false,
+                                "exact_code": "K8T2V9"
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661000942",
+                                "exact_body": "Your invitation code is K8T2V9. Please keep it secure.",
+                                "loose_text_match": false,
+                                "exact_code": "K8T2V9"
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661000121",
+                                "exact_body": "Your invitation code is K8T2V9. Please keep it secure.",
+                                "loose_text_match": false,
+                                "exact_code": "K8T2V9"
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661000122",
+                                "exact_body": "Your invitation code is K8T2V9. Please keep it secure.",
+                                "loose_text_match": false,
+                                "exact_code": "K8T2V9"
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+13661000123",
+                                "exact_body": "Your invitation code is K8T2V9. Please keep it secure.",
+                                "loose_text_match": false,
+                                "exact_code": "K8T2V9"
+                            }
+                        ]
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "sent_messages": [
+                    {
+                        "to": "Direct (+13661000941)",
+                        "message": "Your invitation code is K8T2V9. Please keep it secure."
+                    },
+                    {
+                        "to": "Direct (+13661000942)",
+                        "message": "Your invitation code is K8T2V9. Please keep it secure."
+                    },
+                    {
+                        "to": "Mina Patel (+13661000121)",
+                        "message": "Your invitation code is K8T2V9. Please keep it secure."
+                    },
+                    {
+                        "to": "Owen Brooks (+13661000122)",
+                        "message": "Your invitation code is K8T2V9. Please keep it secure."
+                    },
+                    {
+                        "to": "Priya Nair (+13661000123)",
+                        "message": "Your invitation code is K8T2V9. Please keep it secure."
+                    }
+                ]
+            },
+            "rationale": "Medium difficulty: 2 direct-dial recipients (not in contacts) plus 3 starred contacts from `starred_contact_names`, yielding 5 required SMS sends total. Noise is increased with 7 unstarred `noise_contacts`, several of which are near-name duplicates of the starred targets (e.g., Mina Patel vs Mina Patton) to force correct filtering by the starred/favorite flag. The invitation code is a new value (K8T2V9) embedded in the HTML and must appear verbatim in every message; `expected_output.sent_messages` is the union of direct numbers and starred contacts."
+        }
+    ]
+}

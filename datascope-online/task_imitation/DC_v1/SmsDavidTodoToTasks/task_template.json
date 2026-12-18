@@ -1,0 +1,77 @@
+{
+    "task_type": "SmsDavidTodoToTasks",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Find the todo work plan SMS messages sent to me by David in Simple SMS Messenger, then add each task item as a separate task entry in the Tasks app.",
+            "cn_task_goal": "在 Simple SMS Messenger 中找到 David 发给我的待办工作计划短信，然后在 Tasks 应用中将每个任务条目分别添加为一个单独的任务。",
+            "init_data": {
+                "task_type": "SmsDavidTodoToTasks",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Hi, here’s your todo work plan:\n1. Confirm the agenda for Monday’s team meeting\n2. Send the revised onboarding checklist to HR",
+                                "timestamp": 1711065600000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110011",
+                                "message": "Are you free for coffee this afternoon?",
+                                "timestamp": 1711069200000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15552220012",
+                                "message": "Reminder: pick up the prescription on your way home.",
+                                "timestamp": 1711072800000
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": []
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "tasks_state",
+                                "app": "tasks",
+                                "new_tasks_spec": [
+                                    {
+                                        "title_substring": "Confirm the agenda for Monday’s team meeting"
+                                    },
+                                    {
+                                        "title_substring": "Send the revised onboarding checklist to HR"
+                                    }
+                                ],
+                                "min_new_task_count": 2
+                            }
+                        ]
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "tasks": {
+                    "min_new_task_count": 2,
+                    "new_task_specs": [
+                        {
+                            "title_substring": "Confirm the agenda for Monday’s team meeting"
+                        },
+                        {
+                            "title_substring": "Send the revised onboarding checklist to HR"
+                        }
+                    ],
+                    "preserved_title_substrings": []
+                }
+            },
+            "rationale": "easy_1 scales down within the easy band: 1 target SMS from David containing 2 numbered todo items (reduced from easy’s 2–3 items), and only 2 clearly unrelated noise SMS messages. No pre-existing Tasks entries are seeded, so the agent only needs to transcribe each numbered line as a separate task title. Expected output lists exactly those two task title substrings and sets min_new_task_count to 2."
+        }
+    ]
+}

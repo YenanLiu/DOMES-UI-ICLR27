@@ -1,0 +1,536 @@
+{
+    "task_type": "MarkorTaskAssignmentDistribute",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Open the task assignment table in Markor file assignments.md. For each person listed, look up their phone number in Contacts and send them their assigned tasks via Simple SMS Messenger. Also add each task to the Tasks app with the assignee's name noted in the task notes and the correct due date.",
+            "cn_task_goal": "在 Markor 中打开 assignments.md 文件里的任务分配表。对表中列出的每个人，在联系人中查找他们的电话号码，并通过 Simple SMS Messenger 将分配给他们的任务发送给他们。同时在 Tasks 应用中添加每条任务，在任务备注中注明负责人姓名，并设置正确的截止日期。",
+            "init_data": {
+                "task_type": "MarkorTaskAssignmentDistribute",
+                "custom_params": {
+                    "markor_file": {
+                        "file_name": "assignments.md",
+                        "content": "# Task Assignments - Week of 2023-04-10\n\n| Assignee | Task | Deadline | Priority |\n|----------|------|----------|----------|\n| Maya Patel | Draft the partner outreach email sequence | 2023-03-20 | High |\n| Maya Patel | Compile the Q2 launch FAQ from stakeholder notes | 2023-03-21 | Medium |\n| Ethan Brooks | Review the analytics dashboard permissions | 2023-03-18 | Critical |\n| Ethan Brooks | Fix the broken link on the pricing page | 2023-03-19 | High |\n| Ethan Brooks | Update the onboarding checklist for new hires | 2023-03-21 | Low |\n| Sofia Ramirez | Prepare slides for the customer success sync | 2023-03-22 | Medium |\n| Sofia Ramirez | Write the incident postmortem summary | 2023-03-22 | Low |\n| Liam Chen | Create the release checklist for version 1.8 | 2023-03-20 | High |\n| Liam Chen | Set up error alert thresholds for the API | 2023-03-21 | Medium |\n| Liam Chen | Verify backup restore procedure in staging | 2023-03-19 | High |\n"
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Maya Patel",
+                                "number": "+13661201001"
+                            },
+                            {
+                                "name": "Ethan Brooks",
+                                "number": "+13661201002"
+                            },
+                            {
+                                "name": "Sofia Ramirez",
+                                "number": "+13661201003"
+                            },
+                            {
+                                "name": "Liam Chen",
+                                "number": "+13661201004"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Mia Patel",
+                                "number": "+13661201101"
+                            },
+                            {
+                                "name": "Maya Patil",
+                                "number": "+13661201102"
+                            },
+                            {
+                                "name": "Ethan Brooke",
+                                "number": "+13661201103"
+                            },
+                            {
+                                "name": "Evan Brooks",
+                                "number": "+13661201104"
+                            },
+                            {
+                                "name": "Sophia Ramirez",
+                                "number": "+13661201105"
+                            },
+                            {
+                                "name": "Sofia Ramírez",
+                                "number": "+13661201106"
+                            },
+                            {
+                                "name": "Liam Chan",
+                                "number": "+13661201107"
+                            },
+                            {
+                                "name": "Lian Chen",
+                                "number": "+13661201108"
+                            },
+                            {
+                                "name": "Noah Parker",
+                                "number": "+13661201109"
+                            },
+                            {
+                                "name": "Olivia Stone",
+                                "number": "+13661201110"
+                            },
+                            {
+                                "name": "Ava Nguyen",
+                                "number": "+13661201111"
+                            },
+                            {
+                                "name": "Benjamin Hall",
+                                "number": "+13661201112"
+                            },
+                            {
+                                "name": "Chloe Turner",
+                                "number": "+13661201113"
+                            },
+                            {
+                                "name": "Daniel Kim",
+                                "number": "+13661201114"
+                            },
+                            {
+                                "name": "Ella Morgan",
+                                "number": "+13661201115"
+                            },
+                            {
+                                "name": "Felix Johnson",
+                                "number": "+13661201116"
+                            },
+                            {
+                                "name": "Grace Lin",
+                                "number": "+13661201117"
+                            },
+                            {
+                                "name": "Henry Zhao",
+                                "number": "+13661201118"
+                            },
+                            {
+                                "name": "Isabella Cruz",
+                                "number": "+13661201119"
+                            },
+                            {
+                                "name": "Jack Wilson",
+                                "number": "+13661201120"
+                            },
+                            {
+                                "name": "Karen Liu",
+                                "number": "+13661201121"
+                            },
+                            {
+                                "name": "Leo Wang",
+                                "number": "+13661201122"
+                            },
+                            {
+                                "name": "Mason Reed",
+                                "number": "+13661201123"
+                            },
+                            {
+                                "name": "Nina Shah",
+                                "number": "+13661201124"
+                            },
+                            {
+                                "name": "Omar Davis",
+                                "number": "+13661201125"
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": [
+                            {
+                                "_id": 2001,
+                                "title": "Prepare monthly newsletter",
+                                "importance": 1,
+                                "dueDate": 1679270400000,
+                                "hideUntil": 0,
+                                "created": 1678665600000,
+                                "modified": 1678665600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Send by end of month.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000001",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2002,
+                                "title": "Book conference room for next month",
+                                "importance": 0,
+                                "dueDate": 1679529600000,
+                                "hideUntil": 0,
+                                "created": 1678752000000,
+                                "modified": 1678752000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000002",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2003,
+                                "title": "Renew software licenses",
+                                "importance": 2,
+                                "dueDate": 1679097600000,
+                                "hideUntil": 0,
+                                "created": 1678838400000,
+                                "modified": 1678838400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Finance team to be notified.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000003",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2004,
+                                "title": "Clean up old Jira tickets",
+                                "importance": 0,
+                                "dueDate": 1679184000000,
+                                "hideUntil": 0,
+                                "created": 1678665600000,
+                                "modified": 1678665600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Archive anything older than 6 months.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000004",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2005,
+                                "title": "Schedule 1:1 meetings for May",
+                                "importance": 1,
+                                "dueDate": 1679356800000,
+                                "hideUntil": 0,
+                                "created": 1678752000000,
+                                "modified": 1678752000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000005",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2006,
+                                "title": "Audit access to shared drive",
+                                "importance": 2,
+                                "dueDate": 1679270400000,
+                                "hideUntil": 0,
+                                "created": 1678838400000,
+                                "modified": 1678838400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Remove contractors no longer on project.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000006",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2007,
+                                "title": "Reconcile vendor invoices",
+                                "importance": 1,
+                                "dueDate": 1679443200000,
+                                "hideUntil": 0,
+                                "created": 1678924800000,
+                                "modified": 1678924800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Check March invoices vs PO.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000007",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2008,
+                                "title": "Update team handbook",
+                                "importance": 0,
+                                "dueDate": 1679097600000,
+                                "hideUntil": 0,
+                                "created": 1679011200000,
+                                "modified": 1679011200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000008",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2009,
+                                "title": "Test mobile build on Android 13",
+                                "importance": 2,
+                                "dueDate": 1679184000000,
+                                "hideUntil": 0,
+                                "created": 1679097600000,
+                                "modified": 1679097600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Focus on push notifications.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000009",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 2010,
+                                "title": "Organize Q2 roadmap review",
+                                "importance": 1,
+                                "dueDate": 1679356800000,
+                                "hideUntil": 0,
+                                "created": 1679184000000,
+                                "modified": 1679184000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Invite PMs and engineering leads.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "200100000000000000000000000000000010",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ]
+                    },
+                    "task_idx": 0
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "Maya Patel (+13661201001)",
+                        "body_contains_all": [
+                            "Draft the partner outreach email sequence",
+                            "2023-03-20"
+                        ]
+                    },
+                    {
+                        "to": "Maya Patel (+13661201001)",
+                        "body_contains_all": [
+                            "Compile the Q2 launch FAQ from stakeholder notes",
+                            "2023-03-21"
+                        ]
+                    },
+                    {
+                        "to": "Ethan Brooks (+13661201002)",
+                        "body_contains_all": [
+                            "Review the analytics dashboard permissions",
+                            "2023-03-18"
+                        ]
+                    },
+                    {
+                        "to": "Ethan Brooks (+13661201002)",
+                        "body_contains_all": [
+                            "Fix the broken link on the pricing page",
+                            "2023-03-19"
+                        ]
+                    },
+                    {
+                        "to": "Ethan Brooks (+13661201002)",
+                        "body_contains_all": [
+                            "Update the onboarding checklist for new hires",
+                            "2023-03-21"
+                        ]
+                    },
+                    {
+                        "to": "Sofia Ramirez (+13661201003)",
+                        "body_contains_all": [
+                            "Prepare slides for the customer success sync",
+                            "2023-03-22"
+                        ]
+                    },
+                    {
+                        "to": "Sofia Ramirez (+13661201003)",
+                        "body_contains_all": [
+                            "Write the incident postmortem summary",
+                            "2023-03-22"
+                        ]
+                    },
+                    {
+                        "to": "Liam Chen (+13661201004)",
+                        "body_contains_all": [
+                            "Create the release checklist for version 1.8",
+                            "2023-03-20"
+                        ]
+                    },
+                    {
+                        "to": "Liam Chen (+13661201004)",
+                        "body_contains_all": [
+                            "Set up error alert thresholds for the API",
+                            "2023-03-21"
+                        ]
+                    },
+                    {
+                        "to": "Liam Chen (+13661201004)",
+                        "body_contains_all": [
+                            "Verify backup restore procedure in staging",
+                            "2023-03-19"
+                        ]
+                    }
+                ],
+                "tasks_new_specs": [
+                    {
+                        "title_substring": "Draft the partner outreach email sequence",
+                        "notes_must_contain": "Assigned to: Maya Patel",
+                        "dueDate_exact": 1679270400000
+                    },
+                    {
+                        "title_substring": "Compile the Q2 launch FAQ from stakeholder notes",
+                        "notes_must_contain": "Assigned to: Maya Patel",
+                        "dueDate_exact": 1679356800000
+                    },
+                    {
+                        "title_substring": "Review the analytics dashboard permissions",
+                        "notes_must_contain": "Assigned to: Ethan Brooks",
+                        "dueDate_exact": 1679097600000
+                    },
+                    {
+                        "title_substring": "Fix the broken link on the pricing page",
+                        "notes_must_contain": "Assigned to: Ethan Brooks",
+                        "dueDate_exact": 1679184000000
+                    },
+                    {
+                        "title_substring": "Update the onboarding checklist for new hires",
+                        "notes_must_contain": "Assigned to: Ethan Brooks",
+                        "dueDate_exact": 1679356800000
+                    },
+                    {
+                        "title_substring": "Prepare slides for the customer success sync",
+                        "notes_must_contain": "Assigned to: Sofia Ramirez",
+                        "dueDate_exact": 1679443200000
+                    },
+                    {
+                        "title_substring": "Write the incident postmortem summary",
+                        "notes_must_contain": "Assigned to: Sofia Ramirez",
+                        "dueDate_exact": 1679443200000
+                    },
+                    {
+                        "title_substring": "Create the release checklist for version 1.8",
+                        "notes_must_contain": "Assigned to: Liam Chen",
+                        "dueDate_exact": 1679270400000
+                    },
+                    {
+                        "title_substring": "Set up error alert thresholds for the API",
+                        "notes_must_contain": "Assigned to: Liam Chen",
+                        "dueDate_exact": 1679356800000
+                    },
+                    {
+                        "title_substring": "Verify backup restore procedure in staging",
+                        "notes_must_contain": "Assigned to: Liam Chen",
+                        "dueDate_exact": 1679184000000
+                    }
+                ],
+                "preserved_task_title_substrings": [
+                    "Prepare monthly newsletter",
+                    "Book conference room for next month",
+                    "Renew software licenses",
+                    "Clean up old Jira tickets",
+                    "Schedule 1:1 meetings for May",
+                    "Audit access to shared drive",
+                    "Reconcile vendor invoices",
+                    "Update team handbook",
+                    "Test mobile build on Android 13",
+                    "Organize Q2 roadmap review"
+                ]
+            },
+            "rationale": "Medium tier seeds 4 assignees with 2–3 tasks each (10 total table rows) to require iterative cross-app linking and per-task creation. Contacts includes 25 noise entries with several near-name confounders (e.g., Mia/Maya, Liam/Lian, Sofia/Sophia) to increase lookup ambiguity without changing the workflow. Tasks is prepopulated with 10 unrelated historical tasks that must be preserved. expected_output is derived directly from the Markor table + exact name matches in target_contacts: one aggregated SMS per assignee listing all their task titles and deadlines, and one Tasks entry per row with notes containing “Assigned to: <assignee>” and dueDate at UTC midnight for the given deadline."
+        }
+    ]
+}

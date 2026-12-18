@@ -1,0 +1,134 @@
+{
+    "task_type": "VlcPlaylistsToMarkorMdFiles",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Internal Memory/VLCVideos already holds many clips; keep distractors out of every playlist. In VLC, create exactly two playlists whose titles and track order match the evaluation rules. The first playlist must contain the road_mile*.mp4 files; the second must contain the studio_take*.mp4 files, in the prescribed order. Name the playlists exactly as in the rules (same spelling as the matching contacts). Then send each matching contact an SMS that includes every video filename from that playlist and tells them the program has been confirmed. ",
+            "cn_task_goal": "在 VLC 中构建两个播放列表，分别包含【road_mile01.mp4、road_mile02.mp4】与【studio_take01.mp4、studio_take02.mp4】；列表分别命名为「韩杰」「许宁」。再将各播放列表里的视频文件名通过短信发送给与歌单同名的联系人，告知对方节目已确认。",
+            "init_data": {
+                "task_type": "VlcPlaylistsToMarkorMdFiles",
+                "custom_params": {
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Jie Han",
+                                "number": "+8613711112233"
+                            },
+                            {
+                                "name": "Ning Xu",
+                                "number": "+8613722223344"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Mia Gao",
+                                "number": "+8613733334455"
+                            }
+                        ]
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "road_mile01.mp4"
+                            },
+                            {
+                                "filename": "road_mile02.mp4"
+                            },
+                            {
+                                "filename": "studio_take01.mp4"
+                            },
+                            {
+                                "filename": "studio_take02.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "broll_city_day_01.mp4"
+                            },
+                            {
+                                "filename": "stock_filler_2023.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Jie Han",
+                                "song_titles_in_order": [
+                                    "road_mile01.mp4",
+                                    "road_mile02.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Ning Xu",
+                                "song_titles_in_order": [
+                                    "studio_take01.mp4",
+                                    "studio_take02.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613711112233",
+                                "body_contains_all": [
+                                    "road_mile01.mp4",
+                                    "road_mile02.mp4",
+                                    "confirmed"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613722223344",
+                                "body_contains_all": [
+                                    "studio_take01.mp4",
+                                    "studio_take02.mp4",
+                                    "confirmed"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "+8613711112233",
+                        "body_must_contain": [
+                            "road_mile01.mp4",
+                            "road_mile02.mp4",
+                            "confirmed"
+                        ]
+                    },
+                    {
+                        "to": "+8613722223344",
+                        "body_must_contain": [
+                            "studio_take01.mp4",
+                            "studio_take02.mp4",
+                            "confirmed"
+                        ]
+                    }
+                ],
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Jie Han",
+                        "items_in_order": [
+                            "road_mile01.mp4",
+                            "road_mile02.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Ning Xu",
+                        "items_in_order": [
+                            "studio_take01.mp4",
+                            "studio_take02.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_1 scales down within the easy band: still exactly 2 playlists (fixed by task class), with 2 target items per playlist (easy min) and only 2 clearly distinct noise tracks plus 1 noise contact. No near-duplicate filenames or trap items are introduced; targets remain road_mile*.mp4 and studio_take*.mp4, and SMS bodies must include all playlist filenames and the word \"confirmed\"."
+        }
+    ]
+}

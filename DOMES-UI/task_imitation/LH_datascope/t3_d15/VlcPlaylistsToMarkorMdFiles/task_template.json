@@ -1,0 +1,136 @@
+{
+    "task_type": "VlcPlaylistsToMarkorMdFiles",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Internal Memory/VLCVideos already holds many clips; keep distractors out of every playlist. In VLC, create exactly two playlists whose titles and track order match the evaluation rules. The first playlist must contain the road_mile*.mp4 files; the second must contain the studio_take*.mp4 files, in the prescribed order. Name the playlists exactly as in the rules (same spelling as the matching contacts). Then send each matching contact an SMS that includes every video filename from that playlist and tells them the program has been confirmed. ",
+            "init_data": {
+                "task_type": "VlcPlaylistsToMarkorMdFiles",
+                "custom_params": {
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Lei Wang",
+                                "number": "+8613911100101"
+                            }
+                        ],
+                        "noise_contacts": []
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "road_mile01.mp4"
+                            },
+                            {
+                                "filename": "studio_take01.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "broll_city_night_01.mp4"
+                            },
+                            {
+                                "filename": "stock_filler_2024.mp4"
+                            },
+                            {
+                                "filename": "unused_scene_clip.mp4"
+                            },
+                            {
+                                "filename": "orphan_footage_x.mp4"
+                            },
+                            {
+                                "filename": "documentary_outtake_02.mp4"
+                            },
+                            {
+                                "filename": "garden_timelapse_03.mp4"
+                            },
+                            {
+                                "filename": "harbor_wide_shot_04.mp4"
+                            },
+                            {
+                                "filename": "museum_walkthrough_05.mp4"
+                            },
+                            {
+                                "filename": "forest_ambience_06.mp4"
+                            },
+                            {
+                                "filename": "kitchen_camera_test_07.mp4"
+                            },
+                            {
+                                "filename": "train_station_broll_08.mp4"
+                            },
+                            {
+                                "filename": "sunset_stock_clip_09.mp4"
+                            },
+                            {
+                                "filename": "office_lighting_test_10.mp4"
+                            },
+                            {
+                                "filename": "river_drone_sample_11.mp4"
+                            },
+                            {
+                                "filename": "unused_trailer_cut_12.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Lei Wang",
+                                "song_titles_in_order": [
+                                    "road_mile01.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Lei Wang",
+                                "song_titles_in_order": [
+                                    "studio_take01.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613911100101",
+                                "body_contains_all": [
+                                    "road_mile01.mp4",
+                                    "studio_take01.mp4",
+                                    "confirmed"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "+8613911100101",
+                        "body_must_contain": [
+                            "road_mile01.mp4",
+                            "studio_take01.mp4",
+                            "confirmed"
+                        ]
+                    }
+                ],
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Lei Wang",
+                        "items_in_order": [
+                            "road_mile01.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Lei Wang",
+                        "items_in_order": [
+                            "studio_take01.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "The seed contains target_n=3: one matching contact and two target tracks. It contains noise_n=15, all as distinct same-schema VLC video distractors. Both required playlists have a non-empty ordered item list, and the single matching contact receives one confirmation SMS containing both playlist filenames."
+        }
+    ]
+}

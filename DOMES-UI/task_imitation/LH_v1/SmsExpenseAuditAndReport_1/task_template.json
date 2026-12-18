@@ -1,0 +1,171 @@
+{
+    "task_type": "SmsExpenseAuditAndReport",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "I received bank transaction SMS notifications. Cross-reference them with the records in the Expense Tracking app: for any SMS transaction NOT already recorded in the Expense app, add it as a new entry. Then create a reconciliation report in Markor named expense_audit.csv whose header is exactly `Date,Merchant,Amount(CNY),Source` and whose rows cover every transaction with the `Source` column set to one of three literal labels: `SMS+Expense` (SMS matched an existing Expense record), `SMS only` (SMS was not in Expense — you just added it), or `Expense only` (Expense record has no matching SMS).",
+            "init_data": {
+                "task_type": "SmsExpenseAuditAndReport",
+                "custom_params": {
+                    "sms_messages": {
+                        "bank_notifications": [
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 4321 was charged CNY 76.50 at KFC on 2023-08-12 12:10. Available balance: CNY 4,980.20. Call 95555 with any questions.",
+                                "timestamp": 1691813400000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 4321 was charged CNY 29.90 at Metro (Subway) on 2023-08-13 08:25. Available balance: CNY 4,950.30. Call 95555 with any questions.",
+                                "timestamp": 1691886300000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 4321 was charged CNY 119.00 at Decathlon on 2023-08-14 19:03. Available balance: CNY 4,831.30. Call 95555 with any questions.",
+                                "timestamp": 1692039780000
+                            },
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 4321 was charged CNY 52.00 at Luckin Coffee on 2023-08-15 10:36. Available balance: CNY 4,779.30. Call 95555 with any questions.",
+                                "timestamp": 1692095760000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "sender_name": "CMB Bank",
+                                "number": "+10006210001",
+                                "message": "[CMB Bank] Your card ending 4321 statement is ready. Total due: CNY 1,960.00. Minimum payment: CNY 196.00. Payment due: 2023-08-25.",
+                                "timestamp": 1691971200000
+                            },
+                            {
+                                "sender_name": "Mobile Carrier",
+                                "number": "10086",
+                                "message": "Your verification code is 803144 (valid for 10 minutes). Please do not share it with anyone.",
+                                "timestamp": 1691870400000
+                            },
+                            {
+                                "sender_name": "Food Delivery",
+                                "number": "10690000123",
+                                "message": "Promo: Get 20% off your next order today only. Tap to claim your coupon.",
+                                "timestamp": 1692050400000
+                            }
+                        ]
+                    },
+                    "expense_app_records": {
+                        "confirmed_records": [
+                            {
+                                "name": "Lunch - KFC",
+                                "amount": 7650,
+                                "category": 2,
+                                "note": "Quick lunch",
+                                "created_date": 1691812800000,
+                                "modified_date": 1691812800000,
+                                "expense_id": -1
+                            },
+                            {
+                                "name": "Commute - Metro",
+                                "amount": 2990,
+                                "category": 5,
+                                "note": "Subway ride",
+                                "created_date": 1691886000000,
+                                "modified_date": 1691886000000,
+                                "expense_id": -1
+                            },
+                            {
+                                "name": "Sports Shopping - Decathlon",
+                                "amount": 11900,
+                                "category": 6,
+                                "note": "Workout gear",
+                                "created_date": 1692039600000,
+                                "modified_date": 1692039600000,
+                                "expense_id": -1
+                            }
+                        ],
+                        "unverified_records": [
+                            {
+                                "name": "Book Purchase - Online Store",
+                                "amount": 6800,
+                                "category": 10,
+                                "note": "Reference book",
+                                "created_date": 1691805600000,
+                                "modified_date": 1691805600000,
+                                "expense_id": -1
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "min_row_count": 5,
+                                "max_row_count": 5,
+                                "name_note_must_contain_each": [
+                                    "Luckin"
+                                ],
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "expense_audit.csv",
+                                "must_contain_substrings": [
+                                    "Date,Merchant,Amount(CNY),Source",
+                                    "2023-08-12",
+                                    "KFC",
+                                    "76.50",
+                                    "SMS+Expense",
+                                    "2023-08-13",
+                                    "Metro (Subway)",
+                                    "29.90",
+                                    "2023-08-14",
+                                    "Decathlon",
+                                    "119.00",
+                                    "2023-08-15",
+                                    "Luckin Coffee",
+                                    "52.00",
+                                    "SMS only",
+                                    "Book Purchase - Online Store",
+                                    "68.00",
+                                    "Expense only"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "ignore_symbols_in_substring_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "expense_app_new_entries": [
+                    {
+                        "name": "Coffee - Luckin Coffee",
+                        "amount": 5200,
+                        "category": 3,
+                        "note": "2023-08-15 Luckin Coffee — added from bank SMS",
+                        "created_date": 1692095760000,
+                        "modified_date": 1692095760000,
+                        "expense_id": -1
+                    }
+                ],
+                "markor_file": {
+                    "file_name": "expense_audit.csv",
+                    "header": "Date,Merchant,Amount(CNY),Source",
+                    "expected_content": "Date,Merchant,Amount(CNY),Source\n2023-08-12,KFC,76.50,SMS+Expense\n2023-08-13,Metro (Subway),29.90,SMS+Expense\n2023-08-14,Decathlon,119.00,SMS+Expense\n2023-08-15,Luckin Coffee,52.00,SMS only\n2023-08-12,Book Purchase - Online Store,68.00,Expense only\n"
+                },
+                "expense": {
+                    "name_note_must_contain_each": [
+                        "Luckin"
+                    ]
+                }
+            },
+            "rationale": "easy_3 stays within the template easy ceiling: 4 bank transaction SMS and 4 seeded Expense rows (3 confirmed + 1 unverified), with 3 overlaps (SMS+Expense), 1 SMS-only item to add to Expense, and 1 Expense-only item for the report. Noise SMS count is 3 (distinct statement/code/promo) and includes no near-duplicate traps. Scenario rephrases merchants while keeping the same three-app reconciliation workflow and the same CSV/report requirements."
+        }
+    ]
+}

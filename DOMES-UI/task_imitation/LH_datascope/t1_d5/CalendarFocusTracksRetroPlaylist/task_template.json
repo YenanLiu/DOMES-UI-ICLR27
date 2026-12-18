@@ -1,0 +1,126 @@
+{
+    "task_type": "CalendarFocusTracksRetroPlaylist",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Prepare a **focus playlist** from a downloaded note. In **Downloads**, open `focus_session/2025-02-03/flowmix.txt`. In **Retro Music**, create a playlist whose **name is the setlist file's base name** (no extension)—here that is **`flowmix`**—and add **only** the tracks **in the order** listed; ignore every other MP3 on the phone. Promo SMS in the inbox aren't part of the music list. **Export** that playlist to **Downloads** as `focus_session/2025-02-03/flowmix.m3u` (same folder as the txt, filename matches the playlist). Finally, in **Markor**, create **`my favorite sons.md`** and write the **names of the playlists you finished organizing**, **one playlist name per line** (for this task, a single line `flowmix` is enough; if you ever curate several playlists, list each name on its own line).",
+            "init_data": {
+                "task_type": "CalendarFocusTracksRetroPlaylist",
+                "custom_params": {
+                    "sms_messages": {
+                        "noise_sms": [
+                            {
+                                "number": "+10005550881",
+                                "message": "FLASH SALE: 70% off phone cases today only.",
+                                "timestamp": 1706900000000
+                            }
+                        ],
+                        "provider_threads": true
+                    },
+                    "download_nested_files": [
+                        {
+                            "relative_path": "focus_session/2025-02-03/flowmix.txt",
+                            "content": "# Focus block — keep it steady\nORDER:\n1. Clear Skies\n"
+                        }
+                    ],
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Clear Skies.mp3",
+                                "title": "Clear Skies"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "City Pop.mp3",
+                                "title": "City Pop"
+                            },
+                            {
+                                "filename": "Ocean Breeze.mp3",
+                                "title": "Ocean Breeze"
+                            },
+                            {
+                                "filename": "Coffee Break.mp3",
+                                "title": "Coffee Break"
+                            },
+                            {
+                                "filename": "Workout Anthem.mp3",
+                                "title": "Workout Anthem"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "flowmix",
+                                "song_titles_in_order": [
+                                    "Clear Skies"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "focus_session/2025-02-03/flowmix.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Clear Skies.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "my favorite sons.md",
+                                "must_contain_substrings": [
+                                    "flowmix"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_file_rows": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "flowmix",
+                        "song_titles_in_order": [
+                            "Clear Skies"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "relative_or_abs": "focus_session/2025-02-03/flowmix.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Clear Skies.mp3"
+                        ]
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "my favorite sons.md",
+                        "must_contain_substrings": [
+                            "flowmix"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "target_n=1 and noise_n=5. The single actionable track is listed in the authoritative setlist. Four unrelated MP3s and one promotional SMS provide same-schema distractors while preserving the Files-to-Retro-to-Markor workflow."
+        }
+    ]
+}

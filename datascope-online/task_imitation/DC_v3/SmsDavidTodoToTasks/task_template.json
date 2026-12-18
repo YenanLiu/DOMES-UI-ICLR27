@@ -1,0 +1,672 @@
+{
+    "task_type": "SmsDavidTodoToTasks",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Find the todo work plan SMS messages sent to me by David in Simple SMS Messenger, then add each task item as a separate task entry in the Tasks app.",
+            "cn_task_goal": "在 Simple SMS Messenger 中找到 David 发给我的待办工作计划短信，然后在 Tasks 应用中将每个任务条目分别添加为一个单独的任务。",
+            "init_data": {
+                "task_type": "SmsDavidTodoToTasks",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Work plan — please add each numbered line as its own task:\n1. Finalize the Q3 roadmap doc and send to leadership\n2. URGENT: Fix the onboarding checklist gaps for new hires\n3. Book a 45-minute sync with the mobile team lead about release scope\n4. Prepare a one-page summary of customer feedback themes for last month",
+                                "timestamp": 1711843200000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "More items for the same work plan:\n5. Review the security audit findings and list action items\n6. Update the sprint board statuses for all in-progress tickets\n7. Draft the agenda for Friday's cross-team meeting\n8. Confirm vendor renewal details with procurement",
+                                "timestamp": 1711929600000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Last batch of tasks:\n9. Compile a shortlist of candidates for the intern role\n10. QA the new settings screen flow and note any regressions\n11. Write a status update for the client about the milestone timeline\n12. Clean up the shared drive folder structure for the project",
+                                "timestamp": 1712016000000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15550100001",
+                                "message": "Can you review the deck before the afternoon call?",
+                                "timestamp": 1711846800000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15550100002",
+                                "message": "Lunch at 12:30 still good?",
+                                "timestamp": 1711850400000
+                            },
+                            {
+                                "sender_name": "Evelyn",
+                                "number": "+15550100003",
+                                "message": "Your delivery is scheduled for tomorrow.",
+                                "timestamp": 1711854000000
+                            },
+                            {
+                                "sender_name": "IT Support",
+                                "number": "+15550100004",
+                                "message": "Reminder: password rotation required this week.",
+                                "timestamp": 1711857600000
+                            },
+                            {
+                                "sender_name": "David Chen",
+                                "number": "+15550100005",
+                                "message": "Hey! Are you free to grab coffee next week?",
+                                "timestamp": 1711861200000
+                            },
+                            {
+                                "sender_name": "David (Gym)",
+                                "number": "+15550100006",
+                                "message": "Your membership payment processed successfully.",
+                                "timestamp": 1711864800000
+                            },
+                            {
+                                "sender_name": "Dana",
+                                "number": "+15550100007",
+                                "message": "Please send the updated invoice when you have a moment.",
+                                "timestamp": 1711868400000
+                            },
+                            {
+                                "sender_name": "Calendar Bot",
+                                "number": "+15550100008",
+                                "message": "Meeting moved to 3pm; check your calendar invite.",
+                                "timestamp": 1711872000000
+                            },
+                            {
+                                "sender_name": "Davidson",
+                                "number": "+15550100009",
+                                "message": "Project update: we shipped the patch.",
+                                "timestamp": 1711875600000
+                            },
+                            {
+                                "sender_name": "Sam",
+                                "number": "+15550100010",
+                                "message": "Can you pick up milk on the way home?",
+                                "timestamp": 1711879200000
+                            },
+                            {
+                                "sender_name": "David R.",
+                                "number": "+15550100011",
+                                "message": "Work plan:\n1. Finish reading the book\n2. Buy groceries\n3. Call mom",
+                                "timestamp": 1711882800000
+                            },
+                            {
+                                "sender_name": "Alicia",
+                                "number": "+15550100012",
+                                "message": "The report draft looks good; minor edits only.",
+                                "timestamp": 1711886400000
+                            },
+                            {
+                                "sender_name": "HR",
+                                "number": "+15550100013",
+                                "message": "Please complete the annual compliance training.",
+                                "timestamp": 1711890000000
+                            },
+                            {
+                                "sender_name": "Delivery",
+                                "number": "+15550100014",
+                                "message": "Your package is out for delivery.",
+                                "timestamp": 1711893600000
+                            },
+                            {
+                                "sender_name": "David Chen",
+                                "number": "+15550100015",
+                                "message": "Following up on last week's note—thanks!",
+                                "timestamp": 1711897200000
+                            },
+                            {
+                                "sender_name": "Marketing",
+                                "number": "+15550100016",
+                                "message": "Draft tagline options are ready for review.",
+                                "timestamp": 1711900800000
+                            },
+                            {
+                                "sender_name": "Dad",
+                                "number": "+15550100017",
+                                "message": "Call me when you can.",
+                                "timestamp": 1711904400000
+                            },
+                            {
+                                "sender_name": "David (Bank)",
+                                "number": "+15550100018",
+                                "message": "Your statement is available online.",
+                                "timestamp": 1711908000000
+                            },
+                            {
+                                "sender_name": "Sofia",
+                                "number": "+15550100019",
+                                "message": "I updated the doc with comments.",
+                                "timestamp": 1711911600000
+                            },
+                            {
+                                "sender_name": "Service Desk",
+                                "number": "+15550100020",
+                                "message": "Ticket #4821 has been resolved.",
+                                "timestamp": 1711915200000
+                            },
+                            {
+                                "sender_name": "David A.",
+                                "number": "+15550100021",
+                                "message": "Reminder: team dinner Thursday.",
+                                "timestamp": 1711918800000
+                            },
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15550100022",
+                                "message": "Can you send me the meeting notes?",
+                                "timestamp": 1711922400000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15550100023",
+                                "message": "FYI: the build finished successfully.",
+                                "timestamp": 1711926000000
+                            },
+                            {
+                                "sender_name": "Unknown",
+                                "number": "+15550100024",
+                                "message": "Free prize: reply YES to claim.",
+                                "timestamp": 1711927200000
+                            },
+                            {
+                                "sender_name": "David Chen",
+                                "number": "+15550100025",
+                                "message": "Work plan — ignore: this is for someone else.\n1. Call the electrician\n2. Schedule car service",
+                                "timestamp": 1711930800000
+                            }
+                        ]
+                    },
+                    "existing_tasks_in_app": {
+                        "database": [
+                            {
+                                "_id": 9001,
+                                "title": "Finalize the Q3 roadmap deck (draft)",
+                                "importance": 1,
+                                "dueDate": 1712016000000,
+                                "hideUntil": 0,
+                                "created": 1711756800000,
+                                "modified": 1711756800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "900100000000000000000000000000000001",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9002,
+                                "title": "Update sprint board (old project)",
+                                "importance": 2,
+                                "dueDate": 1711584000000,
+                                "hideUntil": 0,
+                                "created": 1711411200000,
+                                "modified": 1711411200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Not for current sprint.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "900200000000000000000000000000000002",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9003,
+                                "title": "Buy groceries",
+                                "importance": 1,
+                                "dueDate": 1712102400000,
+                                "hideUntil": 0,
+                                "created": 1711756800000,
+                                "modified": 1711756800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "900300000000000000000000000000000003",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9004,
+                                "title": "Review vendor contract amendments (legal)",
+                                "importance": 3,
+                                "dueDate": 1712198800000,
+                                "hideUntil": 0,
+                                "created": 1711497600000,
+                                "modified": 1711497600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "From last quarter.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "900400000000000000000000000000000004",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9005,
+                                "title": "Draft agenda for Friday meeting (template)",
+                                "importance": 1,
+                                "dueDate": 1711929600000,
+                                "hideUntil": 0,
+                                "created": 1711670400000,
+                                "modified": 1711670400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "900500000000000000000000000000000005",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9006,
+                                "title": "Clean up drive folders",
+                                "importance": 2,
+                                "dueDate": 1712275200000,
+                                "hideUntil": 0,
+                                "created": 1711584000000,
+                                "modified": 1711584000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Personal files.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "900600000000000000000000000000000006",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9007,
+                                "title": "Confirm vendor renewal details (FYI)",
+                                "importance": 1,
+                                "dueDate": 1712361600000,
+                                "hideUntil": 0,
+                                "created": 1711756800000,
+                                "modified": 1711756800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Just information, no action.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "900700000000000000000000000000000007",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9008,
+                                "title": "Status update for client (old milestone)",
+                                "importance": 2,
+                                "dueDate": 1711670400000,
+                                "hideUntil": 0,
+                                "created": 1711324800000,
+                                "modified": 1711324800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Already sent.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "900800000000000000000000000000000008",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9009,
+                                "title": "QA settings flow (beta)",
+                                "importance": 3,
+                                "dueDate": 1711756800000,
+                                "hideUntil": 0,
+                                "created": 1711240000000,
+                                "modified": 1711240000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Beta 0.9.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "900900000000000000000000000000000009",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9010,
+                                "title": "Fix onboarding checklist formatting",
+                                "importance": 2,
+                                "dueDate": 1711843200000,
+                                "hideUntil": 0,
+                                "created": 1711153600000,
+                                "modified": 1711153600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901000000000000000000000000000000010",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9011,
+                                "title": "Compile candidate shortlist (contractors)",
+                                "importance": 1,
+                                "dueDate": 1712102400000,
+                                "hideUntil": 0,
+                                "created": 1711411200000,
+                                "modified": 1711411200000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Different role.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901100000000000000000000000000000011",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9012,
+                                "title": "Prepare customer feedback summary (notes)",
+                                "importance": 1,
+                                "dueDate": 1712198800000,
+                                "hideUntil": 0,
+                                "created": 1711756800000,
+                                "modified": 1711756800000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Just brainstorm.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901200000000000000000000000000000012",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9013,
+                                "title": "Book sync with design team",
+                                "importance": 2,
+                                "dueDate": 1712016000000,
+                                "hideUntil": 0,
+                                "created": 1711497600000,
+                                "modified": 1711497600000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Not mobile team.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901300000000000000000000000000000013",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9014,
+                                "title": "Renewal: confirm vendor details (personal)",
+                                "importance": 1,
+                                "dueDate": 1712448000000,
+                                "hideUntil": 0,
+                                "created": 1711584000000,
+                                "modified": 1711584000000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": null,
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901400000000000000000000000000000014",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            },
+                            {
+                                "_id": 9015,
+                                "title": "Write weekly status update",
+                                "importance": 2,
+                                "dueDate": 1711933200000,
+                                "hideUntil": 0,
+                                "created": 1711670400000,
+                                "modified": 1711670400000,
+                                "completed": 0,
+                                "deleted": 0,
+                                "notes": "Internal only.",
+                                "estimatedSeconds": 0,
+                                "elapsedSeconds": 0,
+                                "timerStart": 0,
+                                "notificationFlags": 0,
+                                "lastNotified": 0,
+                                "recurrence": null,
+                                "repeat_from": 0,
+                                "calendarUri": null,
+                                "remoteId": "901500000000000000000000000000000015",
+                                "collapsed": 0,
+                                "parent": 0,
+                                "order": null,
+                                "read_only": 0
+                            }
+                        ]
+                    },
+                    "task_reference_file": {
+                        "relative_or_abs": "david_plan_ref.txt",
+                        "content": "Work plan batch ID — paste into the Notes field for every task you create from David's SMS:\nWP-2026-H2\n"
+                    },
+                    "eval_flow_options": {
+                        "clear_all_skip_kinds": [
+                            "tasks_state"
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "tasks_state",
+                                "app": "tasks",
+                                "new_tasks_spec": [
+                                    {
+                                        "title_substring": "Finalize the Q3 roadmap doc and send to leadership"
+                                    },
+                                    {
+                                        "title_substring": "URGENT: Fix the onboarding checklist gaps for new hires"
+                                    },
+                                    {
+                                        "title_substring": "Book a 45-minute sync with the mobile team lead about release scope"
+                                    },
+                                    {
+                                        "title_substring": "Prepare a one-page summary of customer feedback themes for last month"
+                                    },
+                                    {
+                                        "title_substring": "Review the security audit findings and list action items"
+                                    },
+                                    {
+                                        "title_substring": "Update the sprint board statuses for all in-progress tickets"
+                                    },
+                                    {
+                                        "title_substring": "Draft the agenda for Friday's cross-team meeting"
+                                    },
+                                    {
+                                        "title_substring": "Confirm vendor renewal details with procurement"
+                                    },
+                                    {
+                                        "title_substring": "Compile a shortlist of candidates for the intern role"
+                                    },
+                                    {
+                                        "title_substring": "QA the new settings screen flow and note any regressions"
+                                    },
+                                    {
+                                        "title_substring": "Write a status update for the client about the milestone timeline"
+                                    },
+                                    {
+                                        "title_substring": "Clean up the shared drive folder structure for the project"
+                                    }
+                                ],
+                                "min_new_task_count": 12
+                            }
+                        ]
+                    }
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "tasks": {
+                    "min_new_task_count": 12,
+                    "new_task_specs": [
+                        {
+                            "title_substring": "Finalize the Q3 roadmap doc and send to leadership"
+                        },
+                        {
+                            "title_substring": "URGENT: Fix the onboarding checklist gaps for new hires"
+                        },
+                        {
+                            "title_substring": "Book a 45-minute sync with the mobile team lead about release scope"
+                        },
+                        {
+                            "title_substring": "Prepare a one-page summary of customer feedback themes for last month"
+                        },
+                        {
+                            "title_substring": "Review the security audit findings and list action items"
+                        },
+                        {
+                            "title_substring": "Update the sprint board statuses for all in-progress tickets"
+                        },
+                        {
+                            "title_substring": "Draft the agenda for Friday's cross-team meeting"
+                        },
+                        {
+                            "title_substring": "Confirm vendor renewal details with procurement"
+                        },
+                        {
+                            "title_substring": "Compile a shortlist of candidates for the intern role"
+                        },
+                        {
+                            "title_substring": "QA the new settings screen flow and note any regressions"
+                        },
+                        {
+                            "title_substring": "Write a status update for the client about the milestone timeline"
+                        },
+                        {
+                            "title_substring": "Clean up the shared drive folder structure for the project"
+                        }
+                    ],
+                    "preserved_title_substrings": []
+                }
+            },
+            "rationale": "Hard variant: 3 target SMS from David (+13662000001) with 12 total numbered task items (4 per SMS), plus 25 noise SMS including multiple Davids/David-like names and even a fake “Work plan” from a different number to increase ambiguity. Tasks app is pre-populated with 15 existing items, several with similar phrasing to target tasks to raise duplication/search noise, but the correct output still requires adding all 12 new tasks derived from David’s messages. Expected_output matches the reference schema using title_substring only; min_new_task_count equals the 12 required new tasks."
+        }
+    ]
+}

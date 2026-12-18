@@ -1,0 +1,182 @@
+{
+    "task_type": "SmsDavidBugfixToCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In Simple SMS Messenger, read David's (+13662000001) messages about bug fixes: treat each relevant engineering item as one triage entry. For each such item, create a separate event in Simple Calendar Pro—the title should reflect the bug fix or module, and you should parse the date/time from the message body. Read the text to infer how many bugs that item involves; use that count to set the event's priority (more bugs in that item ⇒ higher priority for that event). In each event's notes/description, briefly record the count you inferred and the priority you assigned so the rationale is auditable.",
+            "init_data": {
+                "task_type": "SmsDavidBugfixToCalendar",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: Search indexing — 2 critical bugs. Hotfix review Oct 22, 2023 at 11:15 UTC (45m).",
+                                "timestamp": 1697973300000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: Notifications — 4 flaky failures in prod. Triage Oct 23, 2023 16:00 UTC.",
+                                "timestamp": 1698076800000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: Billing export — 7 regressions after last release. War room Oct 24, 2023 09:30 UTC.",
+                                "timestamp": 1698139800000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Bug fix: Mobile login — 3 blocking bugs reported by QA. Fix window Oct 25, 2023 at 14:10 UTC (1h).",
+                                "timestamp": 1698243000000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Lunch today?",
+                                "timestamp": 1697990000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "Can you resend the meeting link?",
+                                "timestamp": 1698000000000
+                            },
+                            {
+                                "sender_name": "David",
+                                "number": "+13662000001",
+                                "message": "FYI the coffee machine is finally fixed.",
+                                "timestamp": 1698010000000
+                            },
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110011",
+                                "message": "Can you take a look at my doc when you have time?",
+                                "timestamp": 1698020000000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15551110012",
+                                "message": "Deploy completed successfully; nothing for you to do.",
+                                "timestamp": 1698030000000
+                            },
+                            {
+                                "sender_name": "Sarah",
+                                "number": "+15551110013",
+                                "message": "Reminder: team standup moved to 10am.",
+                                "timestamp": 1698040000000
+                            },
+                            {
+                                "sender_name": "Dave",
+                                "number": "+15551110014",
+                                "message": "Bug fix lunch idea: tacos?",
+                                "timestamp": 1698050000000
+                            },
+                            {
+                                "sender_name": "David Chen",
+                                "number": "+15551110015",
+                                "message": "Bug fix notes from last week attached (not urgent).",
+                                "timestamp": 1698060000000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "calendar_state",
+                                "min_event_count": 4,
+                                "titles_must_contain": [
+                                    "fix",
+                                    "search",
+                                    "notifications",
+                                    "billing",
+                                    "login"
+                                ],
+                                "events_required": [
+                                    {
+                                        "title_contains": "search",
+                                        "description_contains_all": [
+                                            "2 critical",
+                                            "medium"
+                                        ]
+                                    },
+                                    {
+                                        "title_contains": "notifications",
+                                        "description_contains_all": [
+                                            "4 flaky",
+                                            "high"
+                                        ]
+                                    },
+                                    {
+                                        "title_contains": "billing",
+                                        "description_contains_all": [
+                                            "7 regressions",
+                                            "high"
+                                        ]
+                                    },
+                                    {
+                                        "title_contains": "login",
+                                        "description_contains_all": [
+                                            "3 blocking",
+                                            "medium"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "calendar_events": {
+                    "min_event_count": 4,
+                    "titles_must_contain": [
+                        "fix",
+                        "search",
+                        "notifications",
+                        "billing",
+                        "login"
+                    ],
+                    "events_required": [
+                        {
+                            "title_contains": "search",
+                            "description_contains_all": [
+                                "2 critical",
+                                "medium"
+                            ]
+                        },
+                        {
+                            "title_contains": "notifications",
+                            "description_contains_all": [
+                                "4 flaky",
+                                "high"
+                            ]
+                        },
+                        {
+                            "title_contains": "billing",
+                            "description_contains_all": [
+                                "7 regressions",
+                                "high"
+                            ]
+                        },
+                        {
+                            "title_contains": "login",
+                            "description_contains_all": [
+                                "3 blocking",
+                                "medium"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "rationale": "Medium tier: 4 target bug-fix SMS from David (each a distinct module/time) and 8 noise SMS. Noise includes same sender (David) chatter and similar-looking distractions (e.g., other Davids, messages mentioning 'Bug fix' but not actual triage items). Targets require parsing date/time and inferring per-item bug counts to set relative priority; expected_output anchors titles and notes with count+priority tokens."
+        }
+    ]
+}

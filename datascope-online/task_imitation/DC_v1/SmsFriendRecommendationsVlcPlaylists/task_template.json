@@ -1,0 +1,88 @@
+{
+    "task_type": "SmsFriendRecommendationsVlcPlaylists",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Different friends texted you recommended .mp4 filenames. Check whether each recommended video already exists in VLC. If a recommendation is not currently in VLC's available library, send that friend an SMS telling them the names of the files you are missing and ask them to forward those files to you. For entries that are already present, in the VLC app create one new playlist per recommender (named after that person) and add that friend's recommended videos that exist. ",
+            "cn_task_goal": "不同朋友用短信推荐了若干 .mp4 文件名。请判断他们推荐的视频是否已在 VLC 里存在。若某条推荐当前不在 VLC 可用片库中，请给对应朋友发短信，告诉他缺少的文件的名字，让他转发给我。对已经有的条目，请在 VLC 应用内按推荐人姓名各新建播放列表，把相应的这个朋友推荐的视频加进来。",
+            "init_data": {
+                "task_type": "SmsFriendRecommendationsVlcPlaylists",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613812345678",
+                                "message": "Hi, for the travel cut please use mia_morning_walk.mp4 and mia_river_pan.mp4. — Mia",
+                                "timestamp": 1700700000000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10001112222",
+                                "message": "Promo: download prize_movie_bonus.mp4 now to claim your reward!",
+                                "timestamp": 1700705000000
+                            }
+                        ]
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "mia_morning_walk.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "unclaimed_clip_ambient_03.mp4"
+                            },
+                            {
+                                "filename": "unclaimed_clip_broll_07.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "app": "vlc",
+                                "playlist_name": "Mia",
+                                "song_titles_in_order": [
+                                    "mia_morning_walk.mp4"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613812345678",
+                                "body_contains_all": [
+                                    "mia_river_pan"
+                                ],
+                                "jaccard_count_each_body_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Mia",
+                        "items_in_order": [
+                            "mia_morning_walk.mp4"
+                        ]
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "address": "+8613812345678",
+                        "body_contains_all": [
+                            "mia_river_pan.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_1 scales down within the easy band: 1 recommendation thread (single friend) with 2 recommended .mp4 filenames total, 1 missing file to request via SMS, and only 1 clearly promotional noise SMS. VLC is seeded with 1 relevant existing track plus 2 unrelated on-device noise tracks that must not be added to any playlist."
+        }
+    ]
+}

@@ -1,0 +1,77 @@
+{
+    "task_type": "GalleryImageListToMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "In Simple Gallery Pro (DCIM), open every photo whose filename starts with the given prefix (e.g. agent_batch_). Read the visible text shown on each target image. In Markor, create one markdown file per category that appears in those notes, named `gallery_screen_todos_<category_slug>.md` using a lowercase slug for `<category_slug>`. In each file, list the todos for that category as unchecked checklist items: `- [ ] ...`, transcribing the on-image wording accurately. ",
+            "init_data": {
+                "task_type": "GalleryImageListToMarkor",
+                "custom_params": {
+                    "gallery_images": {
+                        "target_images": [
+                            {
+                                "file_name": "agent_batch_021.jpg",
+                                "label_on_image": "Category: Home\nWater the balcony herbs",
+                                "font_size": 20
+                            }
+                        ],
+                        "noise_images": [
+                            {
+                                "file_name": "IMG_20260712_lake.jpg",
+                                "label_on_image": "Morning at the lake",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "receipt_cafe_july.png",
+                                "label_on_image": "Total: $14.75",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "wallpaper_mountains.jpg",
+                                "label_on_image": "Mountain panorama",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "scan_library_card.png",
+                                "label_on_image": "Library membership card",
+                                "font_size": 20
+                            },
+                            {
+                                "file_name": "photo_birthday_cake.jpg",
+                                "label_on_image": "Happy Birthday",
+                                "font_size": 20
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "gallery_screen_todos_home.md",
+                                "must_contain_substrings": [
+                                    "- [ ] Water the balcony herbs"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "gallery_screen_todos_home.md",
+                        "must_contain": [
+                            "- [ ] Water the balcony herbs"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Contains target_n=1 matching-prefix image with one Home todo and noise_n=5 same-schema gallery images whose filenames do not match the prefix. The expected output requires exactly one actionable checklist item in one category file."
+        }
+    ]
+}

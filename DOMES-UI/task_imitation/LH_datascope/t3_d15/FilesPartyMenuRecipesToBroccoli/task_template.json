@@ -1,0 +1,154 @@
+{
+    "task_type": "FilesPartyMenuRecipesToBroccoli",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Two-day party menu for **next weekend** (**Saturday mains** and **Sunday desserts**): they sit in **date-named folders** under Downloads. In **Files**, open each txt and add to Broccoli **only** lines that **start with `MENU:`** — each such line is one dish (name, **Ingredients**, **Directions**). **Do not** treat headings, bullet lists, or other text as dishes if the line does not begin with `MENU:`. Finally write **party_menu_list.md** in Markor listing **all dish names** from the party menu, **one name per line**.",
+            "init_data": {
+                "task_type": "FilesPartyMenuRecipesToBroccoli",
+                "custom_params": {
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "party_menu/2026-11-14/sat_mains_a.txt",
+                                "content": "# Saturday — mains\nMENU: Maple mustard chicken — Ingredients: chicken thighs 800g, maple syrup 3 tbsp, Dijon mustard 2 tbsp, garlic 3 cloves, olive oil, salt, black pepper — Directions: whisk glaze, coat chicken, bake 400F for 30 minutes until cooked, rest and serve.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-14/sat_mains_b.txt",
+                                "content": "# Saturday — vegetarian main\nMENU: Roasted vegetable couscous — Ingredients: couscous 2 cups, zucchini 2, red bell peppers 2, chickpeas 1 can, vegetable stock 2 cups, lemon, parsley, olive oil — Directions: roast vegetables and chickpeas, prepare couscous with stock, combine, finish with lemon and parsley.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-15/sun_desserts.txt",
+                                "content": "# Sunday — desserts\nMENU: Cinnamon apple crumble — Ingredients: apples 6, rolled oats 1 cup, flour 1/2 cup, brown sugar 3/4 cup, butter 100g, cinnamon 2 tsp, salt — Directions: slice apples, top with oat crumble mixture, bake 375F for 35 minutes until bubbling and golden.\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "party_menu/2026-11-07/archived_mains.txt",
+                                "content": "# Previous Saturday\nMENU: Rosemary pork roast — Ingredients: pork loin, rosemary, garlic, olive oil — Directions: season and roast until cooked.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-08/archived_desserts.txt",
+                                "content": "# Previous Sunday\nMENU: Chocolate pudding cups — Ingredients: milk, cocoa, sugar, cornstarch — Directions: whisk and cook until thick.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-10-31/halloween_mains.txt",
+                                "content": "# Archived celebration\nMENU: Pumpkin baked pasta — Ingredients: pasta, pumpkin puree, cheese — Directions: combine and bake until golden.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-01/halloween_sweets.txt",
+                                "content": "# Archived celebration\nMENU: Caramel pear cake — Ingredients: pears, flour, sugar, caramel — Directions: assemble and bake.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-14/table_setup.txt",
+                                "content": "# Saturday setup\nMove the dining table\nArrange twelve chairs\nPlace napkins beside plates\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-14/drink_station.txt",
+                                "content": "# Beverage station\nFill ice buckets\nSet out glasses\nLabel sparkling and still water\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-14/music_notes.txt",
+                                "content": "# Music notes\nTest the patio speaker\nUse the dinner playlist\nKeep volume low during dessert\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-15/cleanup_plan.txt",
+                                "content": "# Sunday cleanup\nCollect serving dishes\nLoad the dishwasher\nFold table linens\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-15/dessert_labels.txt",
+                                "content": "# Dessert table labels\nWrite labels in black ink\nMark allergens clearly\nPlace cards by serving plates\n"
+                            },
+                            {
+                                "relative_path": "notes/weekend_packing.txt",
+                                "content": "Weekend packing list\n- sweater\n- phone charger\n- reusable bottle\n"
+                            },
+                            {
+                                "relative_path": "notes/grocery_ideas.txt",
+                                "content": "Possible groceries\nfresh fruit\nsparkling water\npaper towels\n"
+                            },
+                            {
+                                "relative_path": "personal/sunday_brunch.txt",
+                                "content": "Personal brunch ideas\nAvocado toast\nYogurt bowl\nCold brew coffee\n"
+                            },
+                            {
+                                "relative_path": "events/birthday_reminder.txt",
+                                "content": "Birthday reminder\nBuy a card\nWrap the present\nCall before traveling\n"
+                            },
+                            {
+                                "relative_path": "recipes/weekday_soup.txt",
+                                "content": "# Weeknight recipe note\nTomato soup with grilled cheese is planned for Tuesday.\n"
+                            },
+                            {
+                                "relative_path": "party_menu/2026-11-14/serving_inventory.txt",
+                                "content": "# Serving inventory\nTwo large platters\nThree salad bowls\nOne cake stand\n"
+                            }
+                        ]
+                    },
+                    "recipe_app_records": [],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 3,
+                                "title_must_contain_each": [
+                                    "Maple mustard chicken",
+                                    "Roasted vegetable couscous",
+                                    "Cinnamon apple crumble"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "chicken thighs 800g",
+                                    "couscous 2 cups",
+                                    "apples 6"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "party_menu_list.md",
+                                "must_contain_substrings": [
+                                    "Maple mustard chicken",
+                                    "Roasted vegetable couscous",
+                                    "Cinnamon apple crumble"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipes_added": [
+                    {
+                        "title": "Maple mustard chicken",
+                        "ingredients": "chicken thighs 800g, maple syrup 3 tbsp, Dijon mustard 2 tbsp, garlic 3 cloves, olive oil, salt, black pepper",
+                        "directions": "whisk glaze, coat chicken, bake 400F for 30 minutes until cooked, rest and serve."
+                    },
+                    {
+                        "title": "Roasted vegetable couscous",
+                        "ingredients": "couscous 2 cups, zucchini 2, red bell peppers 2, chickpeas 1 can, vegetable stock 2 cups, lemon, parsley, olive oil",
+                        "directions": "roast vegetables and chickpeas, prepare couscous with stock, combine, finish with lemon and parsley."
+                    },
+                    {
+                        "title": "Cinnamon apple crumble",
+                        "ingredients": "apples 6, rolled oats 1 cup, flour 1/2 cup, brown sugar 3/4 cup, butter 100g, cinnamon 2 tsp, salt",
+                        "directions": "slice apples, top with oat crumble mixture, bake 375F for 35 minutes until bubbling and golden."
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "party_menu_list.md",
+                        "must_contain": [
+                            "Maple mustard chicken",
+                            "Roasted vegetable couscous",
+                            "Cinnamon apple crumble"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Seeds target_n=3 actionable target files, each containing one qualifying MENU recipe across next weekend’s Saturday and Sunday folders. Seeds noise_n=15 same-schema additional text files, including archived menus and non-recipe notes that must be ignored. The workflow remains Files to Broccoli, followed by the Markor dish-name list."
+        }
+    ]
+}

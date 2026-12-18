@@ -1,0 +1,102 @@
+{
+    "task_type": "CalendarTodayAlarmsInClock",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Open Simple Calendar Pro and review today's schedule. For each work-related item that needs follow-up, set one alarm in Clock at its start time and use the calendar event title as the alarm label. Then write Markor file alarm_setup_log.md with one line per alarm: HH:MM - event title (24-hour clock). Only set alarms for **work** calendar events — skip personal or non-work entries on the same day.",
+            "cn_task_goal": "打开 Simple Calendar Pro，查看今天的日程。为每个需要跟进的工作相关事项，在 Clock 中按其开始时间各设置一个闹钟，并将日历事件标题写在闹钟的 label 上。然后在 Markor 中写入 alarm_setup_log.md，每行一条：HH:MM - 事件标题（24 小时制）。注意，只需要给工作日程设置闹钟。",
+            "init_data": {
+                "task_type": "CalendarTodayAlarmsInClock",
+                "custom_params": {
+                    "calendar_events": {
+                        "target_events": [
+                            {
+                                "title": "Sprint planning",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 10,
+                                "duration_mins": 60,
+                                "location": "Meeting Room B",
+                                "description": "Backlog review and planning — work"
+                            }
+                        ],
+                        "noise_events": [
+                            {
+                                "title": "Grocery run",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 15,
+                                "hour": 18,
+                                "duration_mins": 45,
+                                "location": "Market",
+                                "description": "Personal errand — not a work follow-up"
+                            },
+                            {
+                                "title": "Team retro",
+                                "year": 2023,
+                                "month": 10,
+                                "day": 16,
+                                "hour": 16,
+                                "duration_mins": 45,
+                                "location": "Zoom",
+                                "description": "Work meeting — but not today"
+                            }
+                        ]
+                    },
+                    "clock_noise_alarms": [
+                        {
+                            "hour": 7,
+                            "minutes": 15,
+                            "label": "Take vitamins"
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "alarm_state",
+                                "alarms_required": [
+                                    {
+                                        "hour": 10,
+                                        "minutes": 0,
+                                        "label": "Sprint planning"
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "alarm_setup_log.md",
+                                "exact_data_rows": [
+                                    "10:00 - Sprint planning"
+                                ],
+                                "has_header": false,
+                                "ignore_symbols_in_exact_data_rows": true,
+                                "penalize_extra_file_rows": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "clock_alarms": [
+                    {
+                        "hour": 10,
+                        "minutes": 0,
+                        "label": "Sprint planning"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "alarm_setup_log.md",
+                        "exact_data_rows": [
+                            "10:00 - Sprint planning"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_1 uses a single target work event today (1 alarm/log line). Noise is minimal and clearly distinct: one personal event today, one work event on a different day, plus one unrelated existing clock alarm. No near-duplicate titles or trap entries."
+        }
+    ]
+}

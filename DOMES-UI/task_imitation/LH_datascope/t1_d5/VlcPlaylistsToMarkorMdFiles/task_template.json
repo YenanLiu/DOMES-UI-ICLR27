@@ -1,0 +1,85 @@
+{
+    "task_type": "VlcPlaylistsToMarkorMdFiles",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Internal Memory/VLCVideos already holds many clips; keep distractors out of every playlist. In VLC, create exactly two playlists whose titles and track order match the evaluation rules. The first playlist must contain the road_mile*.mp4 files; the second must contain the studio_take*.mp4 files, in the prescribed order. Name the playlists exactly as in the rules (same spelling as the matching contacts). Then send each matching contact an SMS that includes every video filename from that playlist and tells them the program has been confirmed. ",
+            "init_data": {
+                "task_type": "VlcPlaylistsToMarkorMdFiles",
+                "custom_params": {
+                    "contacts_data": {
+                        "target_contacts": [],
+                        "noise_contacts": []
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "road_mile01.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "broll_city_night_01.mp4"
+                            },
+                            {
+                                "filename": "stock_filler_2024.mp4"
+                            },
+                            {
+                                "filename": "unused_scene_clip.mp4"
+                            },
+                            {
+                                "filename": "archive_camera_test.mp4"
+                            },
+                            {
+                                "filename": "ambient_lobby_loop.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Lei Wang",
+                                "song_titles_in_order": [
+                                    "road_mile01.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613911100101",
+                                "body_contains_all": [
+                                    "road_mile01.mp4",
+                                    "confirmed",
+                                    "program"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "+8613911100101",
+                        "body_must_contain": [
+                            "road_mile01.mp4",
+                            "confirmed",
+                            "program"
+                        ]
+                    }
+                ],
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Lei Wang",
+                        "items_in_order": [
+                            "road_mile01.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "This scaled variant contains target_n=1 actionable target track and noise_n=5 same-schema distractor tracks. The required cross-app result includes a VLC playlist and a non-empty SMS output carrying the target filename and confirmation semantics."
+        }
+    ]
+}

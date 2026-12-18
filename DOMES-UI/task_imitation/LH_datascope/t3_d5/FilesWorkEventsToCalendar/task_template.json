@@ -1,0 +1,130 @@
+{
+    "task_type": "FilesWorkEventsToCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "In **Files**, look in Downloads for text files whose name contains **\"work\"** (case-insensitive). Each non-comment line follows the format `EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION`; create one **Simple Calendar Pro** event per line using that title, start time, and location. Also read **Simple SMS Messenger** — messages from the last two days from family members ask you to handle personal items; add those to the calendar too (extract event name, time, and location from the message). **Prefix all calendar titles**: work items → `[Work]`, personal/family items → `[Life]`. Ignore files not matching the name pattern, noise files, and non-actionable messages.",
+            "init_data": {
+                "task_type": "FilesWorkEventsToCalendar",
+                "custom_params": {
+                    "download_files": {
+                        "target_files": [
+                            {
+                                "relative_or_abs": "work_partner_sync.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nPartner status sync|2023-10-23|10:00|30|Conference Room A\n"
+                            },
+                            {
+                                "relative_or_abs": "Q4_WORK_review.txt",
+                                "content": "# Format: EVENT_NAME|DATE|TIME|DURATION_MINS|LOCATION\nReview quarterly roadmap|2023-10-23|14:30|60|Boardroom\n"
+                            }
+                        ],
+                        "noise_files": [
+                            {
+                                "relative_or_abs": "garden_plan.txt",
+                                "content": "Autumn garden plan:\n- Plant tulip bulbs\n- Trim the hedges\n"
+                            },
+                            {
+                                "relative_or_abs": "book_club_notes.txt",
+                                "content": "October reading notes:\nDiscuss chapters five through eight at the next meeting.\n"
+                            },
+                            {
+                                "relative_or_abs": "travel_checklist.txt",
+                                "content": "Packing checklist:\n- Passport\n- Charger\n- Walking shoes\n"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Mom",
+                                "number": "+15550003101",
+                                "message": "Please pick up Grandma's prescription at Northside Pharmacy on Oct 24 at 6:00pm. Meet me by the pharmacy counter.",
+                                "timestamp": 1698048000000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Cousin Leah",
+                                "number": "+15550003102",
+                                "message": "The photos from our picnic turned out great! I'll send them later.",
+                                "timestamp": 1697976000000
+                            },
+                            {
+                                "sender_name": "Mobile Carrier",
+                                "number": "+15550003103",
+                                "message": "Your monthly data summary is now available. No action is required.",
+                                "timestamp": 1698044400000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "calendar_state",
+                                "events_required": [
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Partner status sync"
+                                        ],
+                                        "start_ts_exact": 1698055200,
+                                        "location_contains": "Conference Room A"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Work]",
+                                            "Review quarterly roadmap"
+                                        ],
+                                        "start_ts_exact": 1698071400,
+                                        "location_contains": "Boardroom"
+                                    },
+                                    {
+                                        "title_must_contain_all": [
+                                            "[Life]",
+                                            "Grandma's prescription"
+                                        ],
+                                        "start_ts_exact": 1698170400,
+                                        "location_contains": "Northside Pharmacy"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "calendar_events": {
+                    "events_required": [
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Partner status sync"
+                            ],
+                            "start_ts_exact": 1698055200,
+                            "location_contains": "Conference Room A"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Work]",
+                                "Review quarterly roadmap"
+                            ],
+                            "start_ts_exact": 1698071400,
+                            "location_contains": "Boardroom"
+                        },
+                        {
+                            "title_must_contain_all": [
+                                "[Life]",
+                                "Grandma's prescription"
+                            ],
+                            "start_ts_exact": 1698170400,
+                            "location_contains": "Northside Pharmacy"
+                        }
+                    ]
+                }
+            },
+            "rationale": "Seeds target_n=3 actionable records: two single-event work files and one actionable family SMS. Seeds noise_n=5 same-schema distractors: three unrelated download files and two non-actionable SMS. The workflow and output remain calendar-event creation across Files, Simple SMS Messenger, and Simple Calendar Pro."
+        }
+    ]
+}

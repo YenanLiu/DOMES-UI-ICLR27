@@ -1,0 +1,477 @@
+{
+    "task_type": "RetroLightMusicPartyMarkorSms",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "In **Retro Music**, use **only playlists whose name contains \"light\"** (case-insensitive). In those playlists, put **only tracks strictly under 3:00 min** into your list. **Sort** rows by **playlist name A→Z**, then **original order inside each playlist**. Create **Markor** file **light_music.csv** with **no header**; column 1 = index from **1**, column 2 = duration as **m:ss**, column 3 = song title (must match the library). Send **all qualifying song titles** by SMS to **every contact in Contacts whose label is `player night`**. Ignore playlists that do **not** contain \"light\" in their name.",
+            "cn_task_goal": "在 **Retro Music** 里，**只处理歌单名称里含有「light」**（不区分大小写）的歌单。在这些歌单中，只把**时长严格小于 3 分钟**的曲目写进清单。在 **Markor** 新建 **light_music.csv**，**不要表头**；第 1 列序号从 1 递增；第 2 列时长用 **分:秒**；第 3 列曲名（须与库里标题一致）。把**符合要求的歌曲名字**都发给通讯录中 **label 为 `player night`** 的联系人。",
+            "init_data": {
+                "task_type": "RetroLightMusicPartyMarkorSms",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Light Rain.mp3",
+                                "title": "Light Rain",
+                                "duration_ms": 150000
+                            },
+                            {
+                                "filename": "Light Mist.mp3",
+                                "title": "Light Mist",
+                                "duration_ms": 120000
+                            },
+                            {
+                                "filename": "Neon Lightstep.mp3",
+                                "title": "Neon Lightstep",
+                                "duration_ms": 175000
+                            },
+                            {
+                                "filename": "Light Breeze.mp3",
+                                "title": "Light Breeze",
+                                "duration_ms": 168000
+                            },
+                            {
+                                "filename": "Daylight Drip.mp3",
+                                "title": "Daylight Drip",
+                                "duration_ms": 140000
+                            },
+                            {
+                                "filename": "Sunlit Alley.mp3",
+                                "title": "Sunlit Alley",
+                                "duration_ms": 155000
+                            },
+                            {
+                                "filename": "Moonlight Postcard.mp3",
+                                "title": "Moonlight Postcard",
+                                "duration_ms": 170000
+                            },
+                            {
+                                "filename": "Glowing Lights.mp3",
+                                "title": "Glowing Lights",
+                                "duration_ms": 178000
+                            },
+                            {
+                                "filename": "Calm Ocean.mp3",
+                                "title": "Calm Ocean",
+                                "duration_ms": 330000
+                            },
+                            {
+                                "filename": "Night Jazz Long.mp3",
+                                "title": "Night Jazz Long",
+                                "duration_ms": 240000
+                            },
+                            {
+                                "filename": "Light Parade (Extended).mp3",
+                                "title": "Light Parade (Extended)",
+                                "duration_ms": 210000
+                            },
+                            {
+                                "filename": "Light Parade.mp3",
+                                "title": "Light Parade",
+                                "duration_ms": 181000
+                            },
+                            {
+                                "filename": "Candlelight Sonata.mp3",
+                                "title": "Candlelight Sonata",
+                                "duration_ms": 305000
+                            },
+                            {
+                                "filename": "Streetlight Nocturne.mp3",
+                                "title": "Streetlight Nocturne",
+                                "duration_ms": 260000
+                            },
+                            {
+                                "filename": "Flashlight Jam.mp3",
+                                "title": "Flashlight Jam",
+                                "duration_ms": 300000
+                            },
+                            {
+                                "filename": "Lightyear Lullaby.mp3",
+                                "title": "Lightyear Lullaby",
+                                "duration_ms": 195000
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Heavy Riff.mp3",
+                                "title": "Heavy Riff",
+                                "duration_ms": 300000
+                            },
+                            {
+                                "filename": "Bright Morning Run.mp3",
+                                "title": "Bright Morning Run",
+                                "duration_ms": 145000
+                            },
+                            {
+                                "filename": "Night Drive 3AM.mp3",
+                                "title": "Night Drive 3AM",
+                                "duration_ms": 310000
+                            }
+                        ]
+                    },
+                    "retro_playlists": [
+                        {
+                            "playlist_id": 201,
+                            "playlist_name": "Candlelight cafe [light music]",
+                            "songs": [
+                                {
+                                    "filename": "Light Rain.mp3",
+                                    "title": "Light Rain",
+                                    "duration_ms": 150000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Candlelight Sonata.mp3",
+                                    "title": "Candlelight Sonata",
+                                    "duration_ms": 305000,
+                                    "track_number": 2
+                                },
+                                {
+                                    "filename": "Light Mist.mp3",
+                                    "title": "Light Mist",
+                                    "duration_ms": 120000,
+                                    "track_number": 3
+                                },
+                                {
+                                    "filename": "Streetlight Nocturne.mp3",
+                                    "title": "Streetlight Nocturne",
+                                    "duration_ms": 260000,
+                                    "track_number": 4
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 202,
+                            "playlist_name": "Daylight lo-fi desk [light music]",
+                            "songs": [
+                                {
+                                    "filename": "Daylight Drip.mp3",
+                                    "title": "Daylight Drip",
+                                    "duration_ms": 140000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Light Parade (Extended).mp3",
+                                    "title": "Light Parade (Extended)",
+                                    "duration_ms": 210000,
+                                    "track_number": 2
+                                },
+                                {
+                                    "filename": "Sunlit Alley.mp3",
+                                    "title": "Sunlit Alley",
+                                    "duration_ms": 155000,
+                                    "track_number": 3
+                                },
+                                {
+                                    "filename": "Flashlight Jam.mp3",
+                                    "title": "Flashlight Jam",
+                                    "duration_ms": 300000,
+                                    "track_number": 4
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 203,
+                            "playlist_name": "Moonlight sketchbook [light music]",
+                            "songs": [
+                                {
+                                    "filename": "Moonlight Postcard.mp3",
+                                    "title": "Moonlight Postcard",
+                                    "duration_ms": 170000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Lightyear Lullaby.mp3",
+                                    "title": "Lightyear Lullaby",
+                                    "duration_ms": 195000,
+                                    "track_number": 2
+                                },
+                                {
+                                    "filename": "Night Jazz Long.mp3",
+                                    "title": "Night Jazz Long",
+                                    "duration_ms": 240000,
+                                    "track_number": 3
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 204,
+                            "playlist_name": "Neon light grooves [light music]",
+                            "songs": [
+                                {
+                                    "filename": "Neon Lightstep.mp3",
+                                    "title": "Neon Lightstep",
+                                    "duration_ms": 175000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Glowing Lights.mp3",
+                                    "title": "Glowing Lights",
+                                    "duration_ms": 178000,
+                                    "track_number": 2
+                                },
+                                {
+                                    "filename": "Light Parade.mp3",
+                                    "title": "Light Parade",
+                                    "duration_ms": 181000,
+                                    "track_number": 3
+                                },
+                                {
+                                    "filename": "Calm Ocean.mp3",
+                                    "title": "Calm Ocean",
+                                    "duration_ms": 330000,
+                                    "track_number": 4
+                                },
+                                {
+                                    "filename": "Light Breeze.mp3",
+                                    "title": "Light Breeze",
+                                    "duration_ms": 168000,
+                                    "track_number": 5
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 205,
+                            "playlist_name": "Gym metal crush",
+                            "songs": [
+                                {
+                                    "filename": "Heavy Riff.mp3",
+                                    "title": "Heavy Riff",
+                                    "duration_ms": 300000,
+                                    "track_number": 1
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 206,
+                            "playlist_name": "Late night coding",
+                            "songs": [
+                                {
+                                    "filename": "Bright Morning Run.mp3",
+                                    "title": "Bright Morning Run",
+                                    "duration_ms": 145000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Night Drive 3AM.mp3",
+                                    "title": "Night Drive 3AM",
+                                    "duration_ms": 310000,
+                                    "track_number": 2
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 207,
+                            "playlist_name": "Soft piano FM",
+                            "songs": [
+                                {
+                                    "filename": "Sunlit Alley.mp3",
+                                    "title": "Sunlit Alley",
+                                    "duration_ms": 155000,
+                                    "track_number": 1
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 208,
+                            "playlist_name": "Rock arena hits",
+                            "songs": [
+                                {
+                                    "filename": "Light Breeze.mp3",
+                                    "title": "Light Breeze",
+                                    "duration_ms": 168000,
+                                    "track_number": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Morgan Lee",
+                                "number": "+8613911110001",
+                                "note": "player night"
+                            },
+                            {
+                                "name": "Riley Park",
+                                "number": "+8613922220002",
+                                "note": "player night"
+                            },
+                            {
+                                "name": "Jordan Sun",
+                                "number": "+8613955550005",
+                                "note": "player night"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Casey Wu",
+                                "number": "+8613933330003",
+                                "note": "day shift only"
+                            },
+                            {
+                                "name": "Taylor Chen",
+                                "number": "+8613966660006",
+                                "note": "playlist helper"
+                            },
+                            {
+                                "name": "Avery Lin",
+                                "number": "+8613977770007",
+                                "note": "player-night (typo)"
+                            },
+                            {
+                                "name": "Quinn Zhao",
+                                "number": "+8613988880008",
+                                "note": "night player"
+                            },
+                            {
+                                "name": "Skyler Han",
+                                "number": "+8613999990009",
+                                "note": "party planner"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "light_music.csv",
+                                "must_contain_substrings": [
+                                    "Light Rain",
+                                    "Light Mist",
+                                    "Daylight Drip",
+                                    "Sunlit Alley",
+                                    "Moonlight Postcard",
+                                    "Lightyear Lullaby",
+                                    "Neon Lightstep",
+                                    "Glowing Lights",
+                                    "Light Parade",
+                                    "Light Breeze"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_file_rows": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+8613911110001",
+                                "body_contains_all": [
+                                    "Light Rain",
+                                    "Light Mist",
+                                    "Daylight Drip",
+                                    "Sunlit Alley",
+                                    "Moonlight Postcard",
+                                    "Lightyear Lullaby",
+                                    "Neon Lightstep",
+                                    "Glowing Lights",
+                                    "Light Parade",
+                                    "Light Breeze"
+                                ],
+                                "ignore_symbols_in_body_match": true,
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+8613922220002",
+                                "body_contains_all": [
+                                    "Light Rain",
+                                    "Light Mist",
+                                    "Daylight Drip",
+                                    "Sunlit Alley",
+                                    "Moonlight Postcard",
+                                    "Lightyear Lullaby",
+                                    "Neon Lightstep",
+                                    "Glowing Lights",
+                                    "Light Parade",
+                                    "Light Breeze"
+                                ],
+                                "ignore_symbols_in_body_match": true,
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+8613955550005",
+                                "body_contains_all": [
+                                    "Light Rain",
+                                    "Light Mist",
+                                    "Daylight Drip",
+                                    "Sunlit Alley",
+                                    "Moonlight Postcard",
+                                    "Lightyear Lullaby",
+                                    "Neon Lightstep",
+                                    "Glowing Lights",
+                                    "Light Parade",
+                                    "Light Breeze"
+                                ],
+                                "ignore_symbols_in_body_match": true,
+                                "jaccard_count_each_body_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "light_music.csv",
+                        "content": "1,2:30,Light Rain\n2,2:00,Light Mist\n3,2:20,Daylight Drip\n4,2:35,Sunlit Alley\n5,2:50,Moonlight Postcard\n6,2:55,Lightyear Lullaby\n7,2:55,Neon Lightstep\n8,2:58,Glowing Lights\n9,2:59,Light Parade\n10,2:48,Light Breeze"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+8613911110001",
+                        "body_must_contain": [
+                            "Light Rain",
+                            "Light Mist",
+                            "Daylight Drip",
+                            "Sunlit Alley",
+                            "Moonlight Postcard",
+                            "Lightyear Lullaby",
+                            "Neon Lightstep",
+                            "Glowing Lights",
+                            "Light Parade",
+                            "Light Breeze"
+                        ]
+                    },
+                    {
+                        "to": "+8613922220002",
+                        "body_must_contain": [
+                            "Light Rain",
+                            "Light Mist",
+                            "Daylight Drip",
+                            "Sunlit Alley",
+                            "Moonlight Postcard",
+                            "Lightyear Lullaby",
+                            "Neon Lightstep",
+                            "Glowing Lights",
+                            "Light Parade",
+                            "Light Breeze"
+                        ]
+                    },
+                    {
+                        "to": "+8613955550005",
+                        "body_must_contain": [
+                            "Light Rain",
+                            "Light Mist",
+                            "Daylight Drip",
+                            "Sunlit Alley",
+                            "Moonlight Postcard",
+                            "Lightyear Lullaby",
+                            "Neon Lightstep",
+                            "Glowing Lights",
+                            "Light Parade",
+                            "Light Breeze"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard tier: 4 target playlists containing \"light\" (case-insensitive) with 10 qualifying tracks <3:00, and 8 distracting tracks ≥3:00 within those same playlists. Added 4 untagged/noise playlists. Contacts include 3 recipients with note exactly `player night` plus 5 noise contacts with similar but non-matching notes (e.g., typos/word order). CSV rows are sorted by playlist name A→Z and keep original track order within each playlist; indices run 1..10."
+        }
+    ]
+}

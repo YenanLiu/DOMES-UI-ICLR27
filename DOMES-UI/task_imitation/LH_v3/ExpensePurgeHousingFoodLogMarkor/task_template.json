@@ -1,0 +1,173 @@
+{
+    "task_type": "ExpensePurgeHousingFoodLogMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "In Pro Expense / Expense Tracking, delete all expenses in categories Housing and Food. For each deleted item, use a new Markor file named delete-{category}-item.txt (e.g. delete-house-item.txt for Housing, delete-food-item.txt for Food) and append one line per deletion with that item's name, amount, and note.",
+            "init_data": {
+                "task_type": "ExpensePurgeHousingFoodLogMarkor",
+                "custom_params": {
+                    "expense_app_records": [
+                        {
+                            "name": "Furnished sublet",
+                            "amount": 72500,
+                            "category": 4,
+                            "note": "temporary relocation",
+                            "created_date": 1700438400000,
+                            "modified_date": 1700438400000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Hostel stay",
+                            "amount": 16500,
+                            "category": 4,
+                            "note": "late arrival",
+                            "created_date": 1700524800000,
+                            "modified_date": 1700524800000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Apartment deposit",
+                            "amount": 200000,
+                            "category": 4,
+                            "note": "new lease",
+                            "created_date": 1700611200000,
+                            "modified_date": 1700611200000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Groceries - week 1",
+                            "amount": 8600,
+                            "category": 3,
+                            "note": "staples",
+                            "created_date": 1700697600000,
+                            "modified_date": 1700697600000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Team lunch",
+                            "amount": 5400,
+                            "category": 3,
+                            "note": "project kickoff",
+                            "created_date": 1700784000000,
+                            "modified_date": 1700784000000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Coffee beans",
+                            "amount": 1750,
+                            "category": 3,
+                            "note": "office pantry",
+                            "created_date": 1700870400000,
+                            "modified_date": 1700870400000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Metro card refill",
+                            "amount": 2500,
+                            "category": 7,
+                            "note": "commute",
+                            "created_date": 1700956800000,
+                            "modified_date": 1700956800000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Taxi to station",
+                            "amount": 3200,
+                            "category": 7,
+                            "note": "early train",
+                            "created_date": 1701043200000,
+                            "modified_date": 1701043200000,
+                            "expense_id": -1
+                        },
+                        {
+                            "name": "Parking meter",
+                            "amount": 900,
+                            "category": 7,
+                            "note": "downtown",
+                            "created_date": 1701129600000,
+                            "modified_date": 1701129600000,
+                            "expense_id": -1
+                        }
+                    ],
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "expense_state",
+                                "app": "pro expense",
+                                "min_row_count": 3,
+                                "max_row_count": 3,
+                                "name_note_must_contain_each": [
+                                    "Metro card refill",
+                                    "Taxi to station",
+                                    "Parking meter"
+                                ],
+                                "categories_must_not_include": [
+                                    3,
+                                    4
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "delete-house-item.txt",
+                                "must_contain_substrings": [
+                                    "Furnished sublet $725.00 temporary relocation",
+                                    "Hostel stay $165.00 late arrival",
+                                    "Apartment deposit $2000.00 new lease"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "delete-food-item.txt",
+                                "must_contain_substrings": [
+                                    "Groceries - week 1 $86.00 staples",
+                                    "Team lunch $54.00 project kickoff",
+                                    "Coffee beans $17.50 office pantry"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "expense_remaining": [
+                    {
+                        "name": "Metro card refill",
+                        "amount": 2500,
+                        "category": 7,
+                        "note": "commute"
+                    },
+                    {
+                        "name": "Taxi to station",
+                        "amount": 3200,
+                        "category": 7,
+                        "note": "early train"
+                    },
+                    {
+                        "name": "Parking meter",
+                        "amount": 900,
+                        "category": 7,
+                        "note": "downtown"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "delete-house-item.txt",
+                        "content": "Furnished sublet $725.00 temporary relocation\nHostel stay $165.00 late arrival\nApartment deposit $2000.00 new lease"
+                    },
+                    {
+                        "file_name": "delete-food-item.txt",
+                        "content": "Groceries - week 1 $86.00 staples\nTeam lunch $54.00 project kickoff\nCoffee beans $17.50 office pantry"
+                    }
+                ]
+            },
+            "rationale": "Hard tier: 6 target deletions total (3 Housing + 3 Food) and 3 noise expenses (Transportation) that must remain. Noise entries are same record format and similar daily-life domain, requiring careful category filtering. Scenario uses different concrete expense names/amounts/notes while preserving the exact workflow and Markor logging requirements."
+        }
+    ]
+}

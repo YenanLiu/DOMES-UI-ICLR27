@@ -1,0 +1,181 @@
+{
+    "task_type": "FilesSetlistExportRetroM3u",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Under Downloads/setlists/, two txt files each define a separate event playlist. In **Files**, open each txt and read the track order. In **Retro Music**, create a playlist for each file whose **name is the txt file's base name** (no extension), adding **only** the listed tracks **in the exact listed order** — do not mix tracks between setlists or add extra library MP3s. Then **export each playlist** as an M3U file saved back to **Downloads/setlists/** with **the same base name** (e.g. `indie_night.m3u`). Ignore setlists in any other folder.",
+            "init_data": {
+                "task_type": "FilesSetlistExportRetroM3u",
+                "custom_params": {
+                    "download_nested_files": [
+                        {
+                            "relative_path": "setlists/cozy_cafe.txt",
+                            "content": "# Cozy Cafe — acoustic set\nORDER:\n1. Warm Lanterns\n2. Quiet Corner\n3. Cinnamon Air\n# Export as cozy_cafe.m3u in this same folder.\n"
+                        },
+                        {
+                            "relative_path": "setlists/city_commute.txt",
+                            "content": "# City Commute — morning ride\nORDER:\n1. Platform Pulse\n2. Green Line Groove\n3. Crosswalk Lights\n# Export as city_commute.m3u in this same folder.\n"
+                        },
+                        {
+                            "relative_path": "setlists/archive/last_year_notes.txt",
+                            "content": "# Archive — last year notes (do not use)\nORDER:\n1. Warm Lanterns\n2. Midnight Jazz\n3. Ocean Breeze\n"
+                        },
+                        {
+                            "relative_path": "setlists/shared/readme.txt",
+                            "content": "This folder contains setlists for events. Only use the two txt files directly under Downloads/setlists/.\n"
+                        }
+                    ],
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Warm Lanterns.mp3",
+                                "title": "Warm Lanterns",
+                                "duration_ms": 209000
+                            },
+                            {
+                                "filename": "Quiet Corner.mp3",
+                                "title": "Quiet Corner",
+                                "duration_ms": 196000
+                            },
+                            {
+                                "filename": "Cinnamon Air.mp3",
+                                "title": "Cinnamon Air",
+                                "duration_ms": 233000
+                            },
+                            {
+                                "filename": "Platform Pulse.mp3",
+                                "title": "Platform Pulse",
+                                "duration_ms": 184000
+                            },
+                            {
+                                "filename": "Green Line Groove.mp3",
+                                "title": "Green Line Groove",
+                                "duration_ms": 221000
+                            },
+                            {
+                                "filename": "Crosswalk Lights.mp3",
+                                "title": "Crosswalk Lights",
+                                "duration_ms": 207000
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Midnight Jazz.mp3",
+                                "title": "Midnight Jazz",
+                                "duration_ms": 318000
+                            },
+                            {
+                                "filename": "Ocean Breeze.mp3",
+                                "title": "Ocean Breeze",
+                                "duration_ms": 276000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "cozy_cafe",
+                                "song_titles_in_order": [
+                                    "Warm Lanterns",
+                                    "Quiet Corner",
+                                    "Cinnamon Air"
+                                ]
+                            },
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "city_commute",
+                                "song_titles_in_order": [
+                                    "Platform Pulse",
+                                    "Green Line Groove",
+                                    "Crosswalk Lights"
+                                ]
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "setlists/cozy_cafe.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Warm Lanterns.mp3",
+                                    "/sdcard/Music/Quiet Corner.mp3",
+                                    "/sdcard/Music/Cinnamon Air.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "setlists/city_commute.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Platform Pulse.mp3",
+                                    "/sdcard/Music/Green Line Groove.mp3",
+                                    "/sdcard/Music/Crosswalk Lights.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "cozy_cafe",
+                        "song_titles_in_order": [
+                            "Warm Lanterns",
+                            "Quiet Corner",
+                            "Cinnamon Air"
+                        ]
+                    },
+                    {
+                        "playlist_name": "city_commute",
+                        "song_titles_in_order": [
+                            "Platform Pulse",
+                            "Green Line Groove",
+                            "Crosswalk Lights"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "relative_or_abs": "setlists/cozy_cafe.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Warm Lanterns.mp3",
+                            "/sdcard/Music/Quiet Corner.mp3",
+                            "/sdcard/Music/Cinnamon Air.mp3"
+                        ]
+                    },
+                    {
+                        "relative_or_abs": "setlists/city_commute.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Platform Pulse.mp3",
+                            "/sdcard/Music/Green Line Groove.mp3",
+                            "/sdcard/Music/Crosswalk Lights.mp3"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_3 keeps the same core requirement: two target setlist txt files in Downloads/setlists/ with 3 tracks each, then create two Retro Music playlists and export two M3U files. Noise is clearly distinct and limited: one txt in an archive subfolder plus a non-setlist readme in another subfolder, and two extra library tracks not referenced by targets. No near-duplicate trap titles or extra target sub-groups were added."
+        }
+    ]
+}

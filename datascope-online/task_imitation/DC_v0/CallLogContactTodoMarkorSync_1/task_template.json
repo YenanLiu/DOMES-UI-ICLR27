@@ -1,0 +1,59 @@
+{
+    "task_type": "CallLogContactTodoMarkorSync",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "This morning you spoke with some clients on the phone. Open Phone call history and find numbers that already have a call record this morning (connected / already reached). Then open contact_todo.md in Markor and delete the todo lines for those completed contacts; keep only items that are still pending. For each person you still need to contact, create one task in Tasks — the task title must contain both the person's name and their phone number, and the due date must be set to the day after tomorrow at noon (12:00).",
+            "cn_task_goal": "今天上午我和部分甲方通过电话。打开「电话」通话记录，找出今天上午已有通话记录（已对接）的号码。再打开 Markor 中的 contact_todo.md，删除这些已对接完成联系人对应的待办行，仅保留尚未完成的项。同时将仍需要联系的每个人在 Tasks 中各创建一条任务，任务标题须同时包含该联系人的姓名和电话号码，截止日期设置为后天中午（12:00）。",
+            "init_data": {
+                "task_type": "CallLogContactTodoMarkorSync",
+                "custom_params": {
+                    "call_log": {
+                        "call_specs": [
+                            {
+                                "number": "+13669000411",
+                                "call_count": 1,
+                                "duration_sec": 142,
+                                "type": 2
+                            }
+                        ]
+                    },
+                    "markor_file": {
+                        "file_name": "contact_todo.md",
+                        "content": "# Client follow-ups\n- [ ] Northwind Parts (+13669000411) — confirm delivery window\n- [ ] Skyline Design (+13669000412) — request updated quote\n- [ ] Redwood Health (+13669000413) — schedule onboarding call\n"
+                    }
+                }
+            },
+            "expected_output": {
+                "markor": {
+                    "file_name": "contact_todo.md",
+                    "header_line": "# Client follow-ups",
+                    "exact_data_rows": [
+                        "- [ ] Skyline Design (+13669000412) — request updated quote",
+                        "- [ ] Redwood Health (+13669000413) — schedule onboarding call"
+                    ]
+                },
+                "tasks": {
+                    "new_task_specs": [
+                        {
+                            "title": [
+                                "Skyline Design",
+                                "+13669000412"
+                            ],
+                            "dueDate": 1697544000000
+                        },
+                        {
+                            "title": [
+                                "Redwood Health",
+                                "+13669000413"
+                            ],
+                            "dueDate": 1697544000000
+                        }
+                    ]
+                }
+            },
+            "rationale": "Easy-ladder easy_3: stays within easy ceiling (todo_lines=3, completed_calls=1). One completed call this morning matches one todo line to delete; two remaining todo items are pending and each becomes one Tasks task due day-after-tomorrow at 12:00. No added steps or apps; no near-duplicate distractors."
+        }
+    ]
+}

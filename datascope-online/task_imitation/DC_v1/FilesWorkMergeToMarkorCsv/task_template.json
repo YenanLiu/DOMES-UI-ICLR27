@@ -1,0 +1,43 @@
+{
+    "task_type": "FilesWorkMergeToMarkorCsv",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "In Files → Downloads, find every text file whose **basename** matches exactly `work_ddmmyyyy` (eight-digit date in **ddmmyyyy** order, e.g. work_15102024.txt). Ignore noise files that look similar but do not match: extra suffixes (e.g. work_15102024_backup.txt), wrong date format such as yyyymmdd (e.g. work_20241015.txt), or a different prefix (e.g. meeting_notes.txt). Each matching file holds CSV-like rows. Merge **all data rows** into one CSV in Markor named work_merged.csv. The merged file must have **exactly one header row** at the top (field names consistent with data; typically `title,item`); **remove repeated header lines** inside each source file. If files use the same columns in different order, normalize to the canonical header. **Merge order**: sort by the **ddmmyyyy** date in the filename from earliest to latest, then append that file's data rows in file order. Skip blank lines.",
+            "cn_task_goal": "在「文件」应用的下载目录中，找出所有符合 work_ddmmyyyy 命名的文本文件（日期为 ddmmyyyy）。将这些文件中的表格行合并为一个 CSV，保存到 Markor 中的 work_merged.csv。整个合并文件只允许第一行作为表头（title 行，字段名与数据一致即可），各文件内重复的表头行要删掉。数据行按文件名中的 **ddmmyyyy** 日期从早到晚依次合并；若不同文件中列顺序不一致，需对齐到统一表头再输出。",
+            "init_data": {
+                "task_type": "FilesWorkMergeToMarkorCsv",
+                "custom_params": {
+                    "download_files": {
+                        "target_files": [
+                            {
+                                "relative_or_abs": "work_04042024.txt",
+                                "content": "title,item\nnotebook,12\npen,3\n"
+                            }
+                        ],
+                        "noise_files": [
+                            {
+                                "relative_or_abs": "meeting_notes.txt",
+                                "content": "Sprint retro notes:\n- What went well\n- What to improve\n"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "work_merged.csv",
+                        "header": "title,item",
+                        "exact_data_rows": [
+                            "notebook,12",
+                            "pen,3"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_1 scales down within the easy ceiling: 1 target work_ddmmyyyy file (below easy=2) and 1 clearly distinct noise file (within 1–2). No near-duplicate traps. The target file has a single header and two data rows, so merging requires keeping one header and outputting those rows in file order (only one date, so no multi-file sorting)."
+        }
+    ]
+}

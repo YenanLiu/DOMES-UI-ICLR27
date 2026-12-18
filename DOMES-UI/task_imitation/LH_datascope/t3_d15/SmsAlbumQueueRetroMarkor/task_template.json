@@ -1,0 +1,142 @@
+{
+    "task_type": "SmsAlbumQueueRetroMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Open **Simple SMS Messenger**, find the thread from producer **Li (+8618811003344)**, read which songs Li intends to use, and add those songs to **Retro Music**'s **current playback queue** **in the order written**. Then create **radio_show_notes.txt** in **Markor** listing **all** those song titles so Li can verify at a glance.",
+            "init_data": {
+                "task_type": "SmsAlbumQueueRetroMarkor",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Signal Fade.mp3",
+                                "title": "Signal Fade"
+                            },
+                            {
+                                "filename": "Neon Boulevard.mp3",
+                                "title": "Neon Boulevard"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Morning Paper.mp3",
+                                "title": "Morning Paper"
+                            },
+                            {
+                                "filename": "Cloud Atlas.mp3",
+                                "title": "Cloud Atlas"
+                            },
+                            {
+                                "filename": "Side Street.mp3",
+                                "title": "Side Street"
+                            },
+                            {
+                                "filename": "Amber Skyline.mp3",
+                                "title": "Amber Skyline"
+                            },
+                            {
+                                "filename": "Quiet Harbor.mp3",
+                                "title": "Quiet Harbor"
+                            },
+                            {
+                                "filename": "Silver Current.mp3",
+                                "title": "Silver Current"
+                            },
+                            {
+                                "filename": "Open Highway.mp3",
+                                "title": "Open Highway"
+                            },
+                            {
+                                "filename": "Velvet Sunrise.mp3",
+                                "title": "Velvet Sunrise"
+                            },
+                            {
+                                "filename": "Distant Lantern.mp3",
+                                "title": "Distant Lantern"
+                            },
+                            {
+                                "filename": "Paper Satellites.mp3",
+                                "title": "Paper Satellites"
+                            },
+                            {
+                                "filename": "Midnight Window.mp3",
+                                "title": "Midnight Window"
+                            },
+                            {
+                                "filename": "Falling Compass.mp3",
+                                "title": "Falling Compass"
+                            },
+                            {
+                                "filename": "Golden Static.mp3",
+                                "title": "Golden Static"
+                            },
+                            {
+                                "filename": "River Arcade.mp3",
+                                "title": "River Arcade"
+                            },
+                            {
+                                "filename": "Crimson Avenue.mp3",
+                                "title": "Crimson Avenue"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8618811003344",
+                                "message": "[Li] FINAL bumper queue for current playback (ONLY these songs, this order): 1) Signal Fade → 2) Neon Boulevard. Do not add extra tracks.",
+                                "timestamp": 1701196500000
+                            }
+                        ],
+                        "noise_sms": []
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_queue_state",
+                                "app": "retro music",
+                                "queue_titles_in_order": [
+                                    "Signal Fade",
+                                    "Neon Boulevard"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "radio_show_notes.txt",
+                                "must_contain_substrings": [
+                                    "Signal Fade",
+                                    "Neon Boulevard"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_queue": {
+                    "queue_titles_in_order": [
+                        "Signal Fade",
+                        "Neon Boulevard"
+                    ]
+                },
+                "markor_files": [
+                    {
+                        "file_name": "radio_show_notes.txt",
+                        "must_contain_substrings": [
+                            "Signal Fade",
+                            "Neon Boulevard"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "target_n=3: two target track records and one actionable SMS record support the required cross-app workflow. noise_n=15: fifteen unrelated same-schema music tracks provide ignorable library distractors. The expected output contains exactly three actionable output items: two ordered queue tracks and one Markor file."
+        }
+    ]
+}

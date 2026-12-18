@@ -1,0 +1,80 @@
+{
+    "task_type": "SmsAgentPhoneToMarkorTxt",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "In Simple SMS Messenger, collect every inbox message whose body contains the phrase \"agent phone\" (case-insensitive). For each matching message, write one header line in this pattern: `<sender> | <send_time>` — `<sender>` is the inbox display name, `<send_time>` is in **fixed format**: English month abbreviation, day, year, 12-hour clock with AM/PM, e.g. `Oct 30, 2023, 4:00 PM` (no leading zero in hour). Use **UTC** time from each message's stored timestamp. On the next line(s), write the full message body. Separate message blocks with a blank line. Save all of this into Markor as agent_phone_sms.txt. In Files, save the same text to Downloads as agent_phone_log.txt.",
+            "init_data": {
+                "task_type": "SmsAgentPhoneToMarkorTxt",
+                "custom_params": {
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "Dispatch",
+                                "number": "+13668001101",
+                                "message": "agent phone verified for courier route 12.",
+                                "timestamp": 1711929600000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "sender_name": "Dad",
+                                "number": "+15550003333",
+                                "message": "Are you free to talk later?",
+                                "timestamp": 1711933200000
+                            },
+                            {
+                                "sender_name": "Carrier",
+                                "number": "+10011",
+                                "message": "Your phone bill is ready to view online.",
+                                "timestamp": 1711936800000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "file_name": "agent_phone_sms.txt",
+                                "must_contain_substrings": [
+                                    "Dispatch | Apr 1, 2024, 12:00 AM"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "ignore_symbols_in_substring_match": true
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "agent_phone_log.txt",
+                                "must_contain_substrings": [
+                                    "Dispatch | Apr 1, 2024, 12:00 AM"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "agent_phone_sms.txt",
+                        "sms_header_items": [
+                            "Dispatch | Apr 1, 2024, 12:00 AM"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "path": "agent_phone_log.txt",
+                        "must_contain": [
+                            "Dispatch | Apr 1, 2024, 12:00 AM"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_1 stays below the easy ceiling (2 targets, 6 noise): 1 target SMS containing the contiguous phrase \"agent phone\" and only 2 clearly distinct noise SMS that do not contain that exact phrase. No near-duplicate traps; casing/formatting remains straightforward. Same dual-write workflow to Markor and Downloads with the same required header time format in UTC."
+        }
+    ]
+}

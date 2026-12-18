@@ -1,0 +1,95 @@
+{
+    "task_type": "SmsStockDataToMarkorCsv",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Help me organize the stock data from SMS messages received in the last 5 days into a Markor CSV file named stock_report.csv. The CSV must have exactly the header row Code,Stock,Price followed by one data row per stock (ticker code, company name, closing price), sorted in the same order as the SMS messages (most recent first).",
+            "init_data": {
+                "task_type": "SmsStockDataToMarkorCsv",
+                "custom_params": {
+                    "file_name": "stock_report.csv",
+                    "reference_date": "2026-04-20",
+                    "reference_timestamp": 1776643200000,
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-04-20] Stock report: NVDA (NVIDIA) closing price today $901.55",
+                                "timestamp": 1776643200000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-04-19] Stock report: TSLA (Tesla) closing price today $176.40",
+                                "timestamp": 1776556800000
+                            }
+                        ],
+                        "noise_messages_time_filter": [
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-04-14] Historical quote: AAPL (Apple Inc.) $168.22",
+                                "timestamp": 1776124800000
+                            },
+                            {
+                                "sender_name": "StockAlert",
+                                "number": "+10008881001",
+                                "message": "[2026-04-13] Historical quote: META (Meta Platforms) $499.10",
+                                "timestamp": 1776038400000
+                            }
+                        ],
+                        "noise_messages_unrelated": [
+                            {
+                                "sender_name": "Alice",
+                                "number": "+15551110001",
+                                "message": "Hi! Are you joining the dinner tonight?",
+                                "timestamp": 1776560400000
+                            },
+                            {
+                                "sender_name": "Delivery",
+                                "number": "+15552220001",
+                                "message": "Your package has been delivered at the front desk.",
+                                "timestamp": 1776500000000
+                            },
+                            {
+                                "sender_name": "Bob",
+                                "number": "+15551110002",
+                                "message": "Can you call me when you're free?",
+                                "timestamp": 1776480000000
+                            },
+                            {
+                                "sender_name": "Bank",
+                                "number": "+10006660001",
+                                "message": "Reminder: Your statement is ready to view in the app.",
+                                "timestamp": 1776420000000
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "stock_report.csv",
+                                "must_contain_substrings": [
+                                    "Code,Stock,Price",
+                                    "NVDA,NVIDIA,901.55",
+                                    "TSLA,Tesla,176.40"
+                                ],
+                                "jaccard_count_each_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "file_name": "stock_report.csv",
+                "expected_content": "Code,Stock,Price\nNVDA,NVIDIA,901.55\nTSLA,Tesla,176.40\n"
+            },
+            "rationale": "easy_3 stays within the template easy ceiling: 2 target stock SMS within the last 5 days, plus clearly distinct noise (2 out-of-window historical stock quotes and 4 unrelated personal/service messages). No near-duplicate traps are added. The CSV GT contains exactly the required header and one row per target message, ordered most-recent-first (NVDA then TSLA), with prices taken directly from the SMS content."
+        }
+    ]
+}

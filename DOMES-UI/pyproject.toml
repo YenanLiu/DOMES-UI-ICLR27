@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "domes-ui"
+version = "0.1.0"
+description = "DOMES-UI structured-memory agent and Android evaluation tools"
+readme = {text = "See the repository README for model setup, evaluation commands and scoring.", content-type = "text/plain"}
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements-client.txt", "requirements-server.txt"]}
+
+[tool.setuptools]
+py-modules = ["run_android_world", "run_long_horizon", "get_task_list"]
+
+[tool.setuptools.packages.find]
+include = ["agents*", "multi_agents*", "android_world*", "server*", "scripts*", "aw_imit*", "task_imitation*"]
+exclude = ["*.logs", "*.logs.*", "*.traj_logs", "*.traj_logs.*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.proto", "*.textproto"]
+scripts = ["run_eval.sh"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = ["tests", "aw_imit/aw_task_imit/task_evals/long_horizon", "aw_imit/aw_task_imit/utils", "android_world"]
+python_files = ["test_*.py", "*_test.py"]

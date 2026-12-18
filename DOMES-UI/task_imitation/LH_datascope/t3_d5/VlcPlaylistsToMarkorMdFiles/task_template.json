@@ -1,0 +1,120 @@
+{
+    "task_type": "VlcPlaylistsToMarkorMdFiles",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy",
+            "task_goal": "Internal Memory/VLCVideos already holds many clips; keep distractors out of every playlist. In VLC, create exactly two playlists whose titles and track order match the evaluation rules. The first playlist must contain the road_mile*.mp4 files; the second must contain the studio_take*.mp4 files, in the prescribed order. Name the playlists exactly as in the rules (same spelling as the matching contacts). Then send each matching contact an SMS that includes every video filename from that playlist and tells them the program has been confirmed. ",
+            "init_data": {
+                "task_type": "VlcPlaylistsToMarkorMdFiles",
+                "custom_params": {
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Lei Wang",
+                                "number": "+8613911100101"
+                            },
+                            {
+                                "name": "Ting Sun",
+                                "number": "+8613922200202"
+                            }
+                        ],
+                        "noise_contacts": []
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "road_mile01_studio_take01.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "road_mile01_practice.mp4"
+                            },
+                            {
+                                "filename": "studio_take01_scratch.mp4"
+                            },
+                            {
+                                "filename": "broll_city_night_01.mp4"
+                            },
+                            {
+                                "filename": "stock_filler_2024.mp4"
+                            },
+                            {
+                                "filename": "unused_scene_clip.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Lei Wang",
+                                "song_titles_in_order": [
+                                    "road_mile01_studio_take01.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Ting Sun",
+                                "song_titles_in_order": [
+                                    "road_mile01_studio_take01.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613911100101",
+                                "body_contains_all": [
+                                    "road_mile01_studio_take01.mp4",
+                                    "confirmed"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613922200202",
+                                "body_contains_all": [
+                                    "road_mile01_studio_take01.mp4",
+                                    "confirmed"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "+8613911100101",
+                        "body_must_contain": [
+                            "road_mile01_studio_take01.mp4",
+                            "confirmed"
+                        ]
+                    },
+                    {
+                        "to": "+8613922200202",
+                        "body_must_contain": [
+                            "road_mile01_studio_take01.mp4",
+                            "confirmed"
+                        ]
+                    }
+                ],
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Lei Wang",
+                        "items_in_order": [
+                            "road_mile01_studio_take01.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Ting Sun",
+                        "items_in_order": [
+                            "road_mile01_studio_take01.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Exactly target_n=3 actionable records are seeded: two uniquely named contacts and one target video used in the required playlists and messages. Exactly noise_n=5 same-schema video distractors are present and must remain outside both playlists. Both expected playlists contain a non-empty ordered item list."
+        }
+    ]
+}

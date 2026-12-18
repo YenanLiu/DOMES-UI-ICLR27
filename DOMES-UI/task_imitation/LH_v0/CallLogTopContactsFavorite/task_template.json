@@ -1,0 +1,89 @@
+{
+    "task_type": "CallLogTopContactsFavorite",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_1",
+            "task_goal": "Using the Phone app's call history for roughly the last seven days and your Contacts list, star (mark as favorite) exactly the three contacts who have the highest total call count with you in that window. If two numbers tie for third place, prefer the contact whose display name comes first alphabetically (A–Z) among the tied set. ",
+            "init_data": {
+                "task_type": "CallLogTopContactsFavorite",
+                "custom_params": {
+                    "call_log": {
+                        "call_specs": [
+                            {
+                                "number": "+13663001001",
+                                "call_count": 6,
+                                "duration_sec": 44,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001002",
+                                "call_count": 5,
+                                "duration_sec": 33,
+                                "type": 1
+                            },
+                            {
+                                "number": "+13663001003",
+                                "call_count": 3,
+                                "duration_sec": 58,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001004",
+                                "call_count": 2,
+                                "duration_sec": 21,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001005",
+                                "call_count": 1,
+                                "duration_sec": 16,
+                                "type": 3
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Noah Reed",
+                                "number": "+13663001001"
+                            },
+                            {
+                                "name": "Priya Nair",
+                                "number": "+13663001002"
+                            },
+                            {
+                                "name": "Sofia Alvarez",
+                                "number": "+13663001003"
+                            },
+                            {
+                                "name": "Ethan Brooks",
+                                "number": "+13663001004"
+                            },
+                            {
+                                "name": "Mina Cho",
+                                "number": "+13663001005"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "City Library",
+                                "number": "+13663001991"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "starred_must_include": [
+                        "Noah Reed",
+                        "Priya Nair",
+                        "Sofia Alvarez"
+                    ]
+                }
+            },
+            "rationale": "easy_1 scales down within the easy band: only one target group (top-3 ranking within 7 days) with reduced in-window call counts (6,5,3) and clear gaps; no ties for third and no out-of-window high-frequency distractors. Noise is kept minimal and clearly distinct (one irrelevant noise contact) to avoid near-duplicate traps."
+        }
+    ]
+}

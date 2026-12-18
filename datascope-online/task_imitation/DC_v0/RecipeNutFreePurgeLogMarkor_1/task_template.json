@@ -1,0 +1,168 @@
+{
+    "task_type": "RecipeNutFreePurgeLogMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Under Downloads you have **allergy_home/notice.txt** stating the kitchen must be **peanut-free**. Broccoli holds some **family traditional** recipes. **Delete every recipe that contains peanuts.** For each removed recipe, append **one line** to Markor **nut-removed-recipes.txt** (title + ingredients + short steps summary). Then send an SMS to the contact **\"Mom\"** that includes the **contents of notice.txt** and the **names of the dishes you will no longer prepare** (the peanut menus you removed).",
+            "cn_task_goal": "「下载」里有 allergy_home/notice.txt，说明厨房要 peanut-free。Broccoli 里有些家庭传统菜单。请删除所有含花生的食谱，每删一条在 Markor 的 nut-removed-recipes.txt 追加一行（标题+用料+步骤摘要）；短信发给联系人「妈妈」，需包含 notice.txt 的内容以及我们以后不再准备的菜单名字。",
+            "init_data": {
+                "task_type": "RecipeNutFreePurgeLogMarkor",
+                "custom_params": {
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "allergy_home/notice.txt",
+                                "content": "Family kitchen notice — keep all shared meals peanut-free this month.\nDo not use peanut oil, peanut butter, or chopped peanuts.\nPlease check every recipe before cooking.\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "travel/train_schedule.txt",
+                                "content": "Saturday train departs at 08:40.\nArrive at the station twenty minutes early.\n"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+14155550126",
+                                "message": "Please remember to review our traditional recipes before the family dinner.",
+                                "timestamp": 1704103200000
+                            }
+                        ],
+                        "noise_messages": [],
+                        "noise_sms": []
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Mom",
+                                "number": "+14155550126"
+                            }
+                        ],
+                        "additional_contacts": [
+                            {
+                                "name": "Library Help Desk",
+                                "number": "+14155550873"
+                            }
+                        ]
+                    },
+                    "recipe_seed": {
+                        "purge_targets": [
+                            {
+                                "title": "Peanut sesame noodles",
+                                "ingredients": "peanut butter, sesame oil, wheat noodles, cucumber",
+                                "directions": "Cook noodles; whisk the sauce; toss and serve.",
+                                "servings": "3",
+                                "preparationTime": "20 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Crunchy peanut chicken",
+                                "ingredients": "chicken, chopped peanuts, soy sauce, scallions",
+                                "directions": "Cook chicken; add sauce; garnish with peanuts.",
+                                "servings": "4",
+                                "preparationTime": "35 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Peanut banana toast",
+                                "ingredients": "bread, peanut butter, banana, cinnamon",
+                                "directions": "Toast bread; spread peanut butter; top with banana.",
+                                "servings": "2",
+                                "preparationTime": "10 min",
+                                "recipeId": -1
+                            }
+                        ],
+                        "retained_records": [
+                            {
+                                "title": "Lemon herb potatoes",
+                                "ingredients": "potatoes, lemon, rosemary, olive oil",
+                                "directions": "Season potatoes; roast until golden.",
+                                "servings": "4",
+                                "preparationTime": "40 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Cucumber dill salad",
+                                "ingredients": "cucumber, dill, yogurt, salt",
+                                "directions": "Slice cucumber; mix with dressing.",
+                                "servings": "4",
+                                "preparationTime": "12 min",
+                                "recipeId": -1
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 2,
+                                "max_row_count": 2,
+                                "all_ingredients_must_not_contain_each": [
+                                    "peanut"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "nut-removed-recipes.txt",
+                                "must_contain_substrings": [
+                                    "Peanut sesame noodles peanut butter, sesame oil, wheat noodles, cucumber Cook noodles; whisk the sauce; toss and serve.",
+                                    "Crunchy peanut chicken chicken, chopped peanuts, soy sauce, scallions Cook chicken; add sauce; garnish with peanuts.",
+                                    "Peanut banana toast bread, peanut butter, banana, cinnamon Toast bread; spread peanut butter; top with banana."
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+14155550126",
+                                "body_contains_all": [
+                                    "Family kitchen notice — keep all shared meals peanut-free this month",
+                                    "Peanut sesame noodles",
+                                    "Crunchy peanut chicken",
+                                    "Peanut banana toast"
+                                ],
+                                "jaccard_count_each_body_must_contain": true,
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipe_remaining": [
+                    {
+                        "title": "Lemon herb potatoes",
+                        "ingredients": "potatoes, lemon, rosemary, olive oil"
+                    },
+                    {
+                        "title": "Cucumber dill salad",
+                        "ingredients": "cucumber, dill, yogurt, salt"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "nut-removed-recipes.txt",
+                        "content": "Peanut sesame noodles peanut butter, sesame oil, wheat noodles, cucumber Cook noodles; whisk the sauce; toss and serve.\nCrunchy peanut chicken chicken, chopped peanuts, soy sauce, scallions Cook chicken; add sauce; garnish with peanuts.\nPeanut banana toast bread, peanut butter, banana, cinnamon Toast bread; spread peanut butter; top with banana.\n"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+14155550126",
+                        "body_must_contain": [
+                            "Family kitchen notice — keep all shared meals peanut-free this month",
+                            "Peanut sesame noodles",
+                            "Crunchy peanut chicken",
+                            "Peanut banana toast"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_3 uses one target recipe subgroup with three peanut recipes, near the easy ceiling. Four clearly distinct distractors are included: two safe recipes, one unrelated travel file, and one unrelated contact. No similar or trap records are present. The scenario retains the validated file-reading, recipe deletion, Markor logging, and SMS workflow."
+        }
+    ]
+}

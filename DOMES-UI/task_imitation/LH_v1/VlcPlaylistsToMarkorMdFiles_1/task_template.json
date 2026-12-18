@@ -1,0 +1,150 @@
+{
+    "task_type": "VlcPlaylistsToMarkorMdFiles",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Internal Memory/VLCVideos already holds many clips; keep distractors out of every playlist. In VLC, create exactly two playlists whose titles and track order match the evaluation rules. The first playlist must contain the road_mile*.mp4 files; the second must contain the studio_take*.mp4 files, in the prescribed order. Name the playlists exactly as in the rules (same spelling as the matching contacts). Then send each matching contact an SMS that includes every video filename from that playlist and tells them the program has been confirmed. ",
+            "init_data": {
+                "task_type": "VlcPlaylistsToMarkorMdFiles",
+                "custom_params": {
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Lei Wang",
+                                "number": "+8613911100101"
+                            },
+                            {
+                                "name": "Ting Sun",
+                                "number": "+8613922200202"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Qi Zhou",
+                                "number": "+8613933300303"
+                            }
+                        ]
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "road_mile01.mp4"
+                            },
+                            {
+                                "filename": "road_mile02.mp4"
+                            },
+                            {
+                                "filename": "road_mile03.mp4"
+                            },
+                            {
+                                "filename": "studio_take01.mp4"
+                            },
+                            {
+                                "filename": "studio_take02.mp4"
+                            },
+                            {
+                                "filename": "studio_take03.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "broll_city_night_01.mp4"
+                            },
+                            {
+                                "filename": "stock_filler_2024.mp4"
+                            },
+                            {
+                                "filename": "unused_scene_clip.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Lei Wang",
+                                "song_titles_in_order": [
+                                    "road_mile01.mp4",
+                                    "road_mile02.mp4",
+                                    "road_mile03.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Ting Sun",
+                                "song_titles_in_order": [
+                                    "studio_take01.mp4",
+                                    "studio_take02.mp4",
+                                    "studio_take03.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613911100101",
+                                "body_contains_all": [
+                                    "road_mile01.mp4",
+                                    "road_mile02.mp4",
+                                    "road_mile03.mp4",
+                                    "confirmed"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613922200202",
+                                "body_contains_all": [
+                                    "studio_take01.mp4",
+                                    "studio_take02.mp4",
+                                    "studio_take03.mp4",
+                                    "confirmed"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "+8613911100101",
+                        "body_must_contain": [
+                            "road_mile01.mp4",
+                            "road_mile02.mp4",
+                            "road_mile03.mp4",
+                            "confirmed"
+                        ]
+                    },
+                    {
+                        "to": "+8613922200202",
+                        "body_must_contain": [
+                            "studio_take01.mp4",
+                            "studio_take02.mp4",
+                            "studio_take03.mp4",
+                            "confirmed"
+                        ]
+                    }
+                ],
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Lei Wang",
+                        "items_in_order": [
+                            "road_mile01.mp4",
+                            "road_mile02.mp4",
+                            "road_mile03.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Ting Sun",
+                        "items_in_order": [
+                            "studio_take01.mp4",
+                            "studio_take02.mp4",
+                            "studio_take03.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Easy_3 stays within the easy band: 2 playlists (fixed), 3 target items per playlist (easy max), and 3 clearly distinct noise tracks (within easy min/max). One noise contact is included. No near-duplicate/trap filenames are used; targets follow the required road_mile* and studio_take* patterns and must be added in order. SMS outputs require all filenames for each playlist plus the confirmation keyword."
+        }
+    ]
+}

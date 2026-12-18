@@ -1,0 +1,153 @@
+{
+    "task_type": "CalendarFocusTracksRetroPlaylist",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Prepare a **focus playlist** from a downloaded note. In **Downloads**, open `focus_session/2025-02-03/flowmix.txt`. In **Retro Music**, create a playlist whose **name is the setlist file's base name** (no extension)—here that is **`flowmix`**—and add **only** the tracks **in the order** listed; ignore every other MP3 on the phone. Promo SMS in the inbox aren't part of the music list. **Export** that playlist to **Downloads** as `focus_session/2025-02-03/flowmix.m3u` (same folder as the txt, filename matches the playlist). Finally, in **Markor**, create **`my favorite sons.md`** and write the **names of the playlists you finished organizing**, **one playlist name per line** (for this task, a single line `flowmix` is enough; if you ever curate several playlists, list each name on its own line).",
+            "cn_task_goal": "请帮我整理一份**专注听歌单**：先在「下载」里打开 `focus_session/2025-02-03/flowmix.txt`，按其中顺序在 Retro Music 新建歌单；**歌单名与 txt 文件名相同（不含扩展名）**，本题为「flowmix」。不要混入手机里其它 MP3。收件箱里的促销短信与选曲无关。歌单建好后，在 Retro 里把它**导出为 M3U**，保存到「下载」下同一文件夹：`focus_session/2025-02-03/flowmix.m3u`（与歌单同名）。最后在 **Markor** 新建 **`my favorite sons.md`**，**只写整理好的歌单名字**；若有多张歌单，**每个歌单名单独一行**（本题只整理一张时写一行即可）。",
+            "init_data": {
+                "task_type": "CalendarFocusTracksRetroPlaylist",
+                "custom_params": {
+                    "sms_messages": {
+                        "noise_sms": [
+                            {
+                                "number": "+10005550881",
+                                "message": "FLASH SALE: 70% off phone cases today only.",
+                                "timestamp": 1706900000000
+                            },
+                            {
+                                "number": "+10005550992",
+                                "message": "Reminder: Your package is waiting. Pay a small fee via link.",
+                                "timestamp": 1706903600000
+                            },
+                            {
+                                "number": "+10005550123",
+                                "message": "Win a free vacation! Reply YES to claim.",
+                                "timestamp": 1706907200000
+                            }
+                        ],
+                        "provider_threads": true
+                    },
+                    "download_nested_files": [
+                        {
+                            "relative_path": "focus_session/2025-02-03/flowmix.txt",
+                            "content": "# Focus block — keep it steady\nORDER:\n1. Clear Skies\n2. Quiet Engine\n3. Paper Lanterns\n# Note: playlist name = file name without .txt; export as <name>.m3u in this folder.\n"
+                        }
+                    ],
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Clear Skies.mp3",
+                                "title": "Clear Skies"
+                            },
+                            {
+                                "filename": "Quiet Engine.mp3",
+                                "title": "Quiet Engine"
+                            },
+                            {
+                                "filename": "Paper Lanterns.mp3",
+                                "title": "Paper Lanterns"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "City Pop.mp3",
+                                "title": "City Pop"
+                            },
+                            {
+                                "filename": "Ocean Breeze.mp3",
+                                "title": "Ocean Breeze"
+                            },
+                            {
+                                "filename": "Coffee Break.mp3",
+                                "title": "Coffee Break"
+                            },
+                            {
+                                "filename": "Workout Anthem.mp3",
+                                "title": "Workout Anthem"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "flowmix",
+                                "song_titles_in_order": [
+                                    "Clear Skies",
+                                    "Quiet Engine",
+                                    "Paper Lanterns"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "focus_session/2025-02-03/flowmix.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Clear Skies.mp3",
+                                    "/sdcard/Music/Quiet Engine.mp3",
+                                    "/sdcard/Music/Paper Lanterns.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "my favorite sons.md",
+                                "must_contain_substrings": [
+                                    "flowmix"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_file_rows": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "flowmix",
+                        "song_titles_in_order": [
+                            "Clear Skies",
+                            "Quiet Engine",
+                            "Paper Lanterns"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "relative_or_abs": "focus_session/2025-02-03/flowmix.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Clear Skies.mp3",
+                            "/sdcard/Music/Quiet Engine.mp3",
+                            "/sdcard/Music/Paper Lanterns.mp3"
+                        ]
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "my favorite sons.md",
+                        "must_contain_substrings": [
+                            "flowmix"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "easy_3 stays within the easy band: one target setlist (single playlist) with 3 ordered tracks. Noise is clearly distinct and limited: 4 unrelated MP3s in Retro Music plus 3 promo/scam SMS messages. No near-duplicate song titles or trap entries; the workflow remains identical (Files -> Retro Music playlist -> export M3U to same folder -> Markor log)."
+        }
+    ]
+}

@@ -1,0 +1,300 @@
+{
+    "task_type": "RetroLightMusicPartyMarkorSms",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "In **Retro Music**, use **only playlists whose name contains \"light\"** (case-insensitive). In those playlists, put **only tracks strictly under 3:00 min** into your list. **Sort** rows by **playlist name A→Z**, then **original order inside each playlist**. Create **Markor** file **light_music.csv** with **no header**; column 1 = index from **1**, column 2 = duration as **m:ss**, column 3 = song title (must match the library). Send **all qualifying song titles** by SMS to **every contact in Contacts whose label is `player night`**. Ignore playlists that do **not** contain \"light\" in their name.",
+            "init_data": {
+                "task_type": "RetroLightMusicPartyMarkorSms",
+                "custom_params": {
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Amber Light.mp3",
+                                "title": "Amber Light",
+                                "duration_ms": 155000
+                            },
+                            {
+                                "filename": "Light Steps.mp3",
+                                "title": "Light Steps",
+                                "duration_ms": 142000
+                            },
+                            {
+                                "filename": "Neon Light.mp3",
+                                "title": "Neon Light",
+                                "duration_ms": 179000
+                            },
+                            {
+                                "filename": "Twilight Drift.mp3",
+                                "title": "Twilight Drift",
+                                "duration_ms": 170000
+                            },
+                            {
+                                "filename": "Nightlight Breeze.mp3",
+                                "title": "Nightlight Breeze",
+                                "duration_ms": 158000
+                            },
+                            {
+                                "filename": "Bright Skyline.mp3",
+                                "title": "Bright Skyline",
+                                "duration_ms": 210000
+                            },
+                            {
+                                "filename": "Moonlit Avenue.mp3",
+                                "title": "Moonlit Avenue",
+                                "duration_ms": 185000
+                            },
+                            {
+                                "filename": "Lightwork Anthem.mp3",
+                                "title": "Lightwork Anthem",
+                                "duration_ms": 240000
+                            },
+                            {
+                                "filename": "Ocean Calm Long.mp3",
+                                "title": "Ocean Calm Long",
+                                "duration_ms": 330000
+                            },
+                            {
+                                "filename": "Piano Suite Long.mp3",
+                                "title": "Piano Suite Long",
+                                "duration_ms": 245000
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Heavy Riff II.mp3",
+                                "title": "Heavy Riff II",
+                                "duration_ms": 305000
+                            },
+                            {
+                                "filename": "Deep Focus.mp3",
+                                "title": "Deep Focus",
+                                "duration_ms": 260000
+                            },
+                            {
+                                "filename": "Morning Run.mp3",
+                                "title": "Morning Run",
+                                "duration_ms": 175000
+                            }
+                        ]
+                    },
+                    "retro_playlists": [
+                        {
+                            "playlist_id": 201,
+                            "playlist_name": "Lantern light grooves [light music]",
+                            "songs": [
+                                {
+                                    "filename": "Amber Light.mp3",
+                                    "title": "Amber Light",
+                                    "duration_ms": 155000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Ocean Calm Long.mp3",
+                                    "title": "Ocean Calm Long",
+                                    "duration_ms": 330000,
+                                    "track_number": 2
+                                },
+                                {
+                                    "filename": "Light Steps.mp3",
+                                    "title": "Light Steps",
+                                    "duration_ms": 142000,
+                                    "track_number": 3
+                                },
+                                {
+                                    "filename": "Piano Suite Long.mp3",
+                                    "title": "Piano Suite Long",
+                                    "duration_ms": 245000,
+                                    "track_number": 4
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 202,
+                            "playlist_name": "Neon city lounge [light music]",
+                            "songs": [
+                                {
+                                    "filename": "Neon Light.mp3",
+                                    "title": "Neon Light",
+                                    "duration_ms": 179000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Bright Skyline.mp3",
+                                    "title": "Bright Skyline",
+                                    "duration_ms": 210000,
+                                    "track_number": 2
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 203,
+                            "playlist_name": "Twilight light radio [light music]",
+                            "songs": [
+                                {
+                                    "filename": "Twilight Drift.mp3",
+                                    "title": "Twilight Drift",
+                                    "duration_ms": 170000,
+                                    "track_number": 1
+                                },
+                                {
+                                    "filename": "Lightwork Anthem.mp3",
+                                    "title": "Lightwork Anthem",
+                                    "duration_ms": 240000,
+                                    "track_number": 2
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 204,
+                            "playlist_name": "Gym metal crush",
+                            "songs": [
+                                {
+                                    "filename": "Heavy Riff II.mp3",
+                                    "title": "Heavy Riff II",
+                                    "duration_ms": 305000,
+                                    "track_number": 1
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 205,
+                            "playlist_name": "Morning commute mix",
+                            "songs": [
+                                {
+                                    "filename": "Morning Run.mp3",
+                                    "title": "Morning Run",
+                                    "duration_ms": 175000,
+                                    "track_number": 1
+                                }
+                            ]
+                        },
+                        {
+                            "playlist_id": 206,
+                            "playlist_name": "Night vibes",
+                            "songs": [
+                                {
+                                    "filename": "Nightlight Breeze.mp3",
+                                    "title": "Nightlight Breeze",
+                                    "duration_ms": 158000,
+                                    "track_number": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Jordan Kim",
+                                "number": "+8613812340001",
+                                "note": "player night"
+                            },
+                            {
+                                "name": "Taylor Nguyen",
+                                "number": "+8613812340002",
+                                "note": "player night"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Avery Chen",
+                                "number": "+8613812340003",
+                                "note": "player (day)"
+                            },
+                            {
+                                "name": "Blake Singh",
+                                "number": "+8613812340004",
+                                "note": "night audit"
+                            },
+                            {
+                                "name": "Cameron Zhao",
+                                "number": "+8613812340005",
+                                "note": "party planner"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "light_music.csv",
+                                "must_contain_substrings": [
+                                    "Amber Light",
+                                    "Light Steps",
+                                    "Neon Light",
+                                    "Twilight Drift",
+                                    "Nightlight Breeze"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_file_rows": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+8613812340001",
+                                "body_contains_all": [
+                                    "Amber Light",
+                                    "Light Steps",
+                                    "Neon Light",
+                                    "Twilight Drift",
+                                    "Nightlight Breeze"
+                                ],
+                                "ignore_symbols_in_body_match": true,
+                                "jaccard_count_each_body_must_contain": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "app": "sms",
+                                "address": "+8613812340002",
+                                "body_contains_all": [
+                                    "Amber Light",
+                                    "Light Steps",
+                                    "Neon Light",
+                                    "Twilight Drift",
+                                    "Nightlight Breeze"
+                                ],
+                                "ignore_symbols_in_body_match": true,
+                                "jaccard_count_each_body_must_contain": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "markor_files": [
+                    {
+                        "file_name": "light_music.csv",
+                        "content": "1,2:35,Amber Light\n2,2:22,Light Steps\n3,2:59,Neon Light\n4,2:50,Twilight Drift\n5,2:38,Nightlight Breeze"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+8613812340001",
+                        "body_must_contain": [
+                            "Amber Light",
+                            "Light Steps",
+                            "Neon Light",
+                            "Twilight Drift",
+                            "Nightlight Breeze"
+                        ]
+                    },
+                    {
+                        "to": "+8613812340002",
+                        "body_must_contain": [
+                            "Amber Light",
+                            "Light Steps",
+                            "Neon Light",
+                            "Twilight Drift",
+                            "Nightlight Breeze"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium tier: 3 playlists match the case-insensitive \"light\" filter and contain 5 qualifying tracks strictly under 3:00; 5 distractor tracks are >=3:00 within the same filtered playlists. Added 3 untagged noise playlists and 3 noise contacts with similar-sounding notes (but not exactly `player night`). Playlist names are set to enforce A→Z sorting; within each playlist, qualifying tracks keep original order for CSV rows and SMS substrings."
+        }
+    ]
+}

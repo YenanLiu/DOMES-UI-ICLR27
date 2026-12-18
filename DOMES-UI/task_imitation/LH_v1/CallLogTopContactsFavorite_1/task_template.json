@@ -1,0 +1,97 @@
+{
+    "task_type": "CallLogTopContactsFavorite",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "easy_3",
+            "task_goal": "Using the Phone app's call history for roughly the last seven days and your Contacts list, star (mark as favorite) exactly the three contacts who have the highest total call count with you in that window. If two numbers tie for third place, prefer the contact whose display name comes first alphabetically (A–Z) among the tied set. ",
+            "init_data": {
+                "task_type": "CallLogTopContactsFavorite",
+                "custom_params": {
+                    "call_log": {
+                        "call_specs": [
+                            {
+                                "number": "+13663001001",
+                                "call_count": 12,
+                                "duration_sec": 44,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001002",
+                                "call_count": 9,
+                                "duration_sec": 33,
+                                "type": 1
+                            },
+                            {
+                                "number": "+13663001003",
+                                "call_count": 6,
+                                "duration_sec": 51,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001004",
+                                "call_count": 2,
+                                "duration_sec": 18,
+                                "type": 2
+                            },
+                            {
+                                "number": "+13663001005",
+                                "call_count": 1,
+                                "duration_sec": 12,
+                                "type": 3
+                            }
+                        ]
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Hannah Rivera",
+                                "number": "+13663001001"
+                            },
+                            {
+                                "name": "Isaac Bennett",
+                                "number": "+13663001002"
+                            },
+                            {
+                                "name": "Jules Patel",
+                                "number": "+13663001003"
+                            },
+                            {
+                                "name": "Kara Moore",
+                                "number": "+13663001004"
+                            },
+                            {
+                                "name": "Liam Chen",
+                                "number": "+13663001005"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Auto Insurance Line",
+                                "number": "+13663001991"
+                            },
+                            {
+                                "name": "Coffee Shop Rewards",
+                                "number": "+13663001992"
+                            },
+                            {
+                                "name": "City Library Desk",
+                                "number": "+13663001993"
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "contacts": {
+                    "starred_must_include": [
+                        "Hannah Rivera",
+                        "Isaac Bennett",
+                        "Jules Patel"
+                    ]
+                }
+            },
+            "rationale": "easy_3 stays within the template’s easy band: clear top-3 call counts within 7 days (12, 9, 6) and only low, distinct in-window noise call entries (2, 1). No out-of-window call specs are included. Added 3 clearly distinct noise contacts in Contacts to browse past while starring only the top three."
+        }
+    ]
+}

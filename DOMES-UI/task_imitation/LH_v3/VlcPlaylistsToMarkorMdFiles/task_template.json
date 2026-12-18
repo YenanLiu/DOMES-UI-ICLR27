@@ -1,0 +1,233 @@
+{
+    "task_type": "VlcPlaylistsToMarkorMdFiles",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Internal Memory/VLCVideos already holds many clips; keep distractors out of every playlist. In VLC, create exactly two playlists whose titles and track order match the evaluation rules. The first playlist must contain the road_mile*.mp4 files; the second must contain the studio_take*.mp4 files, in the prescribed order. Name the playlists exactly as in the rules (same spelling as the matching contacts). Then send each matching contact an SMS that includes every video filename from that playlist and tells them the program has been confirmed. ",
+            "init_data": {
+                "task_type": "VlcPlaylistsToMarkorMdFiles",
+                "custom_params": {
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Yu Gao",
+                                "number": "+8613900440044"
+                            },
+                            {
+                                "name": "Jing Chen",
+                                "number": "+8613900550055"
+                            }
+                        ],
+                        "noise_contacts": [
+                            {
+                                "name": "Yun Guo",
+                                "number": "+8613900660066"
+                            },
+                            {
+                                "name": "Jin Cheng",
+                                "number": "+8613900770077"
+                            },
+                            {
+                                "name": "Jing Cheng",
+                                "number": "+8613900880088"
+                            }
+                        ]
+                    },
+                    "vlc_videos": {
+                        "tracks": [
+                            {
+                                "filename": "road_mile01.mp4"
+                            },
+                            {
+                                "filename": "road_mile02.mp4"
+                            },
+                            {
+                                "filename": "road_mile03.mp4"
+                            },
+                            {
+                                "filename": "road_mile04.mp4"
+                            },
+                            {
+                                "filename": "road_mile05.mp4"
+                            },
+                            {
+                                "filename": "road_mile06.mp4"
+                            },
+                            {
+                                "filename": "studio_take01.mp4"
+                            },
+                            {
+                                "filename": "studio_take02.mp4"
+                            },
+                            {
+                                "filename": "studio_take03.mp4"
+                            },
+                            {
+                                "filename": "studio_take04.mp4"
+                            },
+                            {
+                                "filename": "studio_take05.mp4"
+                            },
+                            {
+                                "filename": "studio_take06.mp4"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "road_mile01_practice.mp4"
+                            },
+                            {
+                                "filename": "road_mile02_broll.mp4"
+                            },
+                            {
+                                "filename": "road_mile03_color.mp4"
+                            },
+                            {
+                                "filename": "road_mile04_alt.mp4"
+                            },
+                            {
+                                "filename": "road_mile05_retake.mp4"
+                            },
+                            {
+                                "filename": "road_mile06_preview.mp4"
+                            },
+                            {
+                                "filename": "studio_take01_scratch.mp4"
+                            },
+                            {
+                                "filename": "studio_take02_audiofix.mp4"
+                            },
+                            {
+                                "filename": "studio_take03_proxy.mp4"
+                            },
+                            {
+                                "filename": "studio_take04_broll.mp4"
+                            },
+                            {
+                                "filename": "studio_take05_draft.mp4"
+                            },
+                            {
+                                "filename": "studio_take06_outtakes.mp4"
+                            },
+                            {
+                                "filename": "broll_city_night_01.mp4"
+                            },
+                            {
+                                "filename": "stock_filler_2024.mp4"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Yu Gao",
+                                "song_titles_in_order": [
+                                    "road_mile01.mp4",
+                                    "road_mile02.mp4",
+                                    "road_mile03.mp4",
+                                    "road_mile04.mp4",
+                                    "road_mile05.mp4",
+                                    "road_mile06.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "vlc_playlist_state",
+                                "playlist_name": "Jing Chen",
+                                "song_titles_in_order": [
+                                    "studio_take01.mp4",
+                                    "studio_take02.mp4",
+                                    "studio_take03.mp4",
+                                    "studio_take04.mp4",
+                                    "studio_take05.mp4",
+                                    "studio_take06.mp4"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613900440044",
+                                "body_contains_all": [
+                                    "road_mile01.mp4",
+                                    "road_mile02.mp4",
+                                    "road_mile03.mp4",
+                                    "road_mile04.mp4",
+                                    "road_mile05.mp4",
+                                    "road_mile06.mp4",
+                                    "confirmed"
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613900550055",
+                                "body_contains_all": [
+                                    "studio_take01.mp4",
+                                    "studio_take02.mp4",
+                                    "studio_take03.mp4",
+                                    "studio_take04.mp4",
+                                    "studio_take05.mp4",
+                                    "studio_take06.mp4",
+                                    "confirmed"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "sms_sent": [
+                    {
+                        "to": "+8613900440044",
+                        "body_must_contain": [
+                            "road_mile01.mp4",
+                            "road_mile02.mp4",
+                            "road_mile03.mp4",
+                            "road_mile04.mp4",
+                            "road_mile05.mp4",
+                            "road_mile06.mp4",
+                            "confirmed"
+                        ]
+                    },
+                    {
+                        "to": "+8613900550055",
+                        "body_must_contain": [
+                            "studio_take01.mp4",
+                            "studio_take02.mp4",
+                            "studio_take03.mp4",
+                            "studio_take04.mp4",
+                            "studio_take05.mp4",
+                            "studio_take06.mp4",
+                            "confirmed"
+                        ]
+                    }
+                ],
+                "vlc_playlists": [
+                    {
+                        "playlist_name": "Yu Gao",
+                        "items_in_order": [
+                            "road_mile01.mp4",
+                            "road_mile02.mp4",
+                            "road_mile03.mp4",
+                            "road_mile04.mp4",
+                            "road_mile05.mp4",
+                            "road_mile06.mp4"
+                        ]
+                    },
+                    {
+                        "playlist_name": "Jing Chen",
+                        "items_in_order": [
+                            "studio_take01.mp4",
+                            "studio_take02.mp4",
+                            "studio_take03.mp4",
+                            "studio_take04.mp4",
+                            "studio_take05.mp4",
+                            "studio_take06.mp4"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard variant: 2 target sub-groups (two playlists/contacts) with 6 required videos each (in-order), plus 14 noisy videos including many near-duplicates sharing the same prefixes/suffixes (e.g., _alt, _draft, _preview). Added 3 noise contacts with similar names to the target contacts to increase recipient-selection ambiguity without changing the workflow. Expected outputs require both playlists and two SMS messages containing all corresponding filenames and the word \"confirmed\"."
+        }
+    ]
+}

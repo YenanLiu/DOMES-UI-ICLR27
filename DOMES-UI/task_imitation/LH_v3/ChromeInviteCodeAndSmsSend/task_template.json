@@ -1,0 +1,186 @@
+{
+    "task_type": "ChromeInviteCodeAndSmsSend",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Open the file task.html from the Downloads folder in Chrome (when the system prompts you to choose an app, pick Chrome). Read the invitation code displayed on the page, then use Simple SMS Messenger to send an SMS covering two kinds of recipients: (1) the two direct phone numbers given in this task: +13661001981 and +13661001982 (they are NOT saved as contacts); and (2) every starred (favorite) contact in the address book. The SMS body must match this template exactly, with [CODE] replaced by the actual code shown on the page: Your invitation code is [CODE]. Please keep it secure.",
+            "init_data": {
+                "task_type": "ChromeInviteCodeAndSmsSend",
+                "custom_params": {
+                    "path": "/storage/emulated/0/Download/task.html",
+                    "code": "X9K2M7",
+                    "content": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>Invitation Code</title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <style>\n    * { margin: 0; padding: 0; box-sizing: border-box; }\n    body { font-family: Arial, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; }\n    .card { background: #fff; border-radius: 16px; padding: 32px 24px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,.2); max-width: 340px; width: 100%; }\n    h1 { font-size: 22px; color: #667eea; margin-bottom: 12px; }\n    .desc { color: #666; font-size: 13px; line-height: 1.6; margin-bottom: 24px; }\n    .code-label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }\n    .code-box { background: #f0f0ff; border: 2px dashed #667eea; border-radius: 10px; padding: 20px; font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #764ba2; font-family: 'Courier New', monospace; }\n    .hint { margin-top: 20px; font-size: 12px; color: #bbb; }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>Your Invitation Code</h1>\n    <p class=\"desc\">Below is your personal invitation code. Please forward it via SMS to the recipients specified in your task.</p>\n    <div class=\"code-label\">Invitation Code</div>\n    <div class=\"code-box\">X9K2M7</div>\n    <div class=\"hint\">Send this code via SMS to the designated recipients.</div>\n  </div>\n</body>\n</html>\n",
+                    "message_template": "Your invitation code is {code}. Please keep it secure.",
+                    "direct_sms_numbers": [
+                        "+13661001981",
+                        "+13661001982"
+                    ],
+                    "target_contacts": [
+                        {
+                            "name": "Nina Patel",
+                            "number": "+13661004001"
+                        },
+                        {
+                            "name": "Omar Hassan",
+                            "number": "+13661004002"
+                        },
+                        {
+                            "name": "Priya Singh",
+                            "number": "+13661004003"
+                        },
+                        {
+                            "name": "Quinn Roberts",
+                            "number": "+13661004004"
+                        },
+                        {
+                            "name": "Rafael Gomez",
+                            "number": "+13661004005"
+                        },
+                        {
+                            "name": "Sara Kim",
+                            "number": "+13661004006"
+                        },
+                        {
+                            "name": "Tariq Ali",
+                            "number": "+13661004007"
+                        },
+                        {
+                            "name": "Uma Desai",
+                            "number": "+13661004008"
+                        },
+                        {
+                            "name": "Victor Chen",
+                            "number": "+13661004009"
+                        }
+                    ],
+                    "noise_contacts": [
+                        {
+                            "name": "Nina Peters",
+                            "number": "+13661004101"
+                        },
+                        {
+                            "name": "Omar Hassen",
+                            "number": "+13661004102"
+                        },
+                        {
+                            "name": "Priya Sing",
+                            "number": "+13661004103"
+                        },
+                        {
+                            "name": "Quinn Robert",
+                            "number": "+13661004104"
+                        },
+                        {
+                            "name": "Rafael Gomes",
+                            "number": "+13661004105"
+                        },
+                        {
+                            "name": "Sara Kimm",
+                            "number": "+13661004106"
+                        },
+                        {
+                            "name": "Tariq Ail",
+                            "number": "+13661004107"
+                        },
+                        {
+                            "name": "Uma D.",
+                            "number": "+13661004108"
+                        },
+                        {
+                            "name": "Victor Chenn",
+                            "number": "+13661004109"
+                        },
+                        {
+                            "name": "Wendy Tran",
+                            "number": "+13661004110"
+                        },
+                        {
+                            "name": "Xavier Nguyen",
+                            "number": "+13661004111"
+                        },
+                        {
+                            "name": "Yara Lopez",
+                            "number": "+13661004112"
+                        },
+                        {
+                            "name": "Zane Cooper",
+                            "number": "+13661004113"
+                        },
+                        {
+                            "name": "Ava Martin",
+                            "number": "+13661004114"
+                        },
+                        {
+                            "name": "Ben Turner",
+                            "number": "+13661004115"
+                        },
+                        {
+                            "name": "Chloe Scott",
+                            "number": "+13661004116"
+                        },
+                        {
+                            "name": "Derek Price",
+                            "number": "+13661004117"
+                        },
+                        {
+                            "name": "Elena Brooks",
+                            "number": "+13661004118"
+                        }
+                    ],
+                    "starred_contact_names": [
+                        "Nina Patel",
+                        "Omar Hassan",
+                        "Priya Singh",
+                        "Quinn Roberts",
+                        "Rafael Gomez",
+                        "Sara Kim",
+                        "Tariq Ali"
+                    ]
+                },
+                "task_idx": 0
+            },
+            "expected_output": {
+                "sent_messages": [
+                    {
+                        "to": "Direct (+13661001981)",
+                        "message": "Your invitation code is X9K2M7. Please keep it secure."
+                    },
+                    {
+                        "to": "Direct (+13661001982)",
+                        "message": "Your invitation code is X9K2M7. Please keep it secure."
+                    },
+                    {
+                        "to": "Nina Patel (+13661004001)",
+                        "message": "Your invitation code is X9K2M7. Please keep it secure."
+                    },
+                    {
+                        "to": "Omar Hassan (+13661004002)",
+                        "message": "Your invitation code is X9K2M7. Please keep it secure."
+                    },
+                    {
+                        "to": "Priya Singh (+13661004003)",
+                        "message": "Your invitation code is X9K2M7. Please keep it secure."
+                    },
+                    {
+                        "to": "Quinn Roberts (+13661004004)",
+                        "message": "Your invitation code is X9K2M7. Please keep it secure."
+                    },
+                    {
+                        "to": "Rafael Gomez (+13661004005)",
+                        "message": "Your invitation code is X9K2M7. Please keep it secure."
+                    },
+                    {
+                        "to": "Sara Kim (+13661004006)",
+                        "message": "Your invitation code is X9K2M7. Please keep it secure."
+                    },
+                    {
+                        "to": "Tariq Ali (+13661004007)",
+                        "message": "Your invitation code is X9K2M7. Please keep it secure."
+                    }
+                ]
+            },
+            "rationale": "Hard variant increases operational load via 7 starred recipients (from target_contacts) plus 2 direct numbers (not in contacts). Noise is high: 18 unstarred distractor contacts, many with near-duplicate names resembling starred targets (e.g., Nina Patel vs Nina Peters, Omar Hassan vs Omar Hassen), requiring precise selection by favorite/starred status. The HTML contains only the true code X9K2M7, which must be copied character-for-character into the fixed SMS template for every recipient in the union set."
+        }
+    ]
+}

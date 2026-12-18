@@ -1,0 +1,233 @@
+{
+    "task_type": "RecipeNutFreePurgeLogMarkor",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "medium",
+            "task_goal": "Under Downloads you have **allergy_home/notice.txt** stating the kitchen must be **peanut-free**. Broccoli holds some **family traditional** recipes. **Delete every recipe that contains peanuts.** For each removed recipe, append **one line** to Markor **nut-removed-recipes.txt** (title + ingredients + short steps summary). Then send an SMS to the contact **\"Mom\"** that includes the **contents of notice.txt** and the **names of the dishes you will no longer prepare** (the peanut menus you removed).",
+            "cn_task_goal": "「下载」里有 allergy_home/notice.txt，说明厨房要 peanut-free。Broccoli 里有些家庭传统菜单。请删除所有含花生的食谱，每删一条在 Markor 的 nut-removed-recipes.txt 追加一行（标题+用料+步骤摘要）；短信发给联系人「妈妈」，需包含 notice.txt 的内容以及我们以后不再准备的菜单名字。",
+            "init_data": {
+                "task_type": "RecipeNutFreePurgeLogMarkor",
+                "custom_params": {
+                    "download_nested_files": {
+                        "target_files": [
+                            {
+                                "relative_path": "allergy_home/notice.txt",
+                                "content": "Household policy — peanut-free kitchen starting today.\nDo not use peanut oil, peanut butter, crushed peanuts, or mixed nuts with peanuts in shared meals.\nIf a label says \"may contain peanuts\", keep it out of the main pantry.\n"
+                            }
+                        ],
+                        "additional_files": [
+                            {
+                                "relative_path": "allergy_home/shopping_list_notes.txt",
+                                "content": "Groceries: oats, yogurt, spinach, tomatoes.\nCheck prices for sunflower seed butter.\n"
+                            },
+                            {
+                                "relative_path": "personal/weekend_hike_plan.txt",
+                                "content": "Trail options: Ridge Loop, Lake View.\nPack water and rain jacket.\n"
+                            }
+                        ]
+                    },
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613719901222",
+                                "message": "Reminder: please move the peanut snacks to the sealed bin and wipe the shelf. Thanks!",
+                                "timestamp": 1701050400000
+                            }
+                        ],
+                        "noise_messages": [
+                            {
+                                "number": "+86100002222",
+                                "message": "School PTA: allergy awareness week schedule attached. Reply YES to confirm volunteer slot.",
+                                "timestamp": 1701046800000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550666",
+                                "message": "Your bank: unusual login detected. Verify now at http://secure-check.example",
+                                "timestamp": 1701061200000
+                            },
+                            {
+                                "number": "+10005550777",
+                                "message": "Limited-time offer: 50% off sunglasses. Unsubscribe STOP.",
+                                "timestamp": 1701064800000
+                            }
+                        ],
+                        "_provider_threads": true
+                    },
+                    "contacts_data": {
+                        "target_contacts": [
+                            {
+                                "name": "Mom",
+                                "number": "+8613719901222"
+                            }
+                        ],
+                        "additional_contacts": [
+                            {
+                                "name": "Building Concierge",
+                                "number": "+861066009911"
+                            },
+                            {
+                                "name": "Courier Hotline",
+                                "number": "+8615880102334"
+                            },
+                            {
+                                "name": "Teammate Lin",
+                                "number": "+8618620155007"
+                            }
+                        ]
+                    },
+                    "recipe_seed": {
+                        "purge_targets": [
+                            {
+                                "title": "Peanut chicken stir-fry",
+                                "ingredients": "chicken, peanut oil, soy sauce, scallion, ginger",
+                                "directions": "Stir-fry chicken; finish with sauce.",
+                                "servings": "3",
+                                "preparationTime": "20 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Spicy peanut cucumber salad",
+                                "ingredients": "cucumber, crushed peanuts, chili flakes, rice vinegar, sugar",
+                                "directions": "Toss and chill 10 minutes.",
+                                "servings": "4",
+                                "preparationTime": "15 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Peanut butter banana toast",
+                                "ingredients": "bread, peanut butter, banana, honey",
+                                "directions": "Toast bread; spread; top with banana.",
+                                "servings": "1",
+                                "preparationTime": "5 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Noodles with peanut sauce",
+                                "ingredients": "wheat noodles, peanut butter, sesame oil, garlic, soy sauce",
+                                "directions": "Cook noodles; whisk sauce; combine.",
+                                "servings": "2",
+                                "preparationTime": "18 min",
+                                "recipeId": -1
+                            }
+                        ],
+                        "retained_records": [
+                            {
+                                "title": "Garlic lemon roasted broccoli",
+                                "ingredients": "broccoli, garlic, lemon, olive oil, salt",
+                                "directions": "Roast at 200C until browned.",
+                                "servings": "4",
+                                "preparationTime": "25 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Egg drop soup",
+                                "ingredients": "egg, broth, scallion, white pepper",
+                                "directions": "Simmer broth; stream egg; stir gently.",
+                                "servings": "3",
+                                "preparationTime": "12 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Cinnamon apple oatmeal",
+                                "ingredients": "oats, apple, cinnamon, milk, pinch of salt",
+                                "directions": "Simmer until thick; stir in apple.",
+                                "servings": "2",
+                                "preparationTime": "10 min",
+                                "recipeId": -1
+                            },
+                            {
+                                "title": "Simple tomato pasta",
+                                "ingredients": "pasta, tomato, garlic, olive oil, basil",
+                                "directions": "Cook pasta; toss with warm tomato sauce.",
+                                "servings": "4",
+                                "preparationTime": "22 min",
+                                "recipeId": -1
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 4,
+                                "max_row_count": 4,
+                                "all_ingredients_must_not_contain_each": [
+                                    "peanut"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "file_name": "nut-removed-recipes.txt",
+                                "must_contain_substrings": [
+                                    "Peanut chicken stir-fry chicken, peanut oil, soy sauce, scallion, ginger Stir-fry chicken; finish with sauce.",
+                                    "Spicy peanut cucumber salad cucumber, crushed peanuts, chili flakes, rice vinegar, sugar Toss and chill 10 minutes.",
+                                    "Peanut butter banana toast bread, peanut butter, banana, honey Toast bread; spread; top with banana.",
+                                    "Noodles with peanut sauce wheat noodles, peanut butter, sesame oil, garlic, soy sauce Cook noodles; whisk sauce; combine."
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613719901222",
+                                "body_contains_all": [
+                                    "Household policy — peanut-free kitchen starting today",
+                                    "Peanut chicken stir-fry",
+                                    "Spicy peanut cucumber salad",
+                                    "Peanut butter banana toast",
+                                    "Noodles with peanut sauce"
+                                ],
+                                "jaccard_count_each_body_must_contain": true,
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipe_remaining": [
+                    {
+                        "title": "Garlic lemon roasted broccoli",
+                        "ingredients": "broccoli, garlic, lemon, olive oil, salt"
+                    },
+                    {
+                        "title": "Egg drop soup",
+                        "ingredients": "egg, broth, scallion, white pepper"
+                    },
+                    {
+                        "title": "Cinnamon apple oatmeal",
+                        "ingredients": "oats, apple, cinnamon, milk, pinch of salt"
+                    },
+                    {
+                        "title": "Simple tomato pasta",
+                        "ingredients": "pasta, tomato, garlic, olive oil, basil"
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "nut-removed-recipes.txt",
+                        "content": "Peanut chicken stir-fry chicken, peanut oil, soy sauce, scallion, ginger Stir-fry chicken; finish with sauce.\nSpicy peanut cucumber salad cucumber, crushed peanuts, chili flakes, rice vinegar, sugar Toss and chill 10 minutes.\nPeanut butter banana toast bread, peanut butter, banana, honey Toast bread; spread; top with banana.\nNoodles with peanut sauce wheat noodles, peanut butter, sesame oil, garlic, soy sauce Cook noodles; whisk sauce; combine.\n"
+                    }
+                ],
+                "sms_sent": [
+                    {
+                        "to": "+8613719901222",
+                        "body_must_contain": [
+                            "Household policy — peanut-free kitchen starting today",
+                            "Peanut chicken stir-fry",
+                            "Spicy peanut cucumber salad",
+                            "Peanut butter banana toast",
+                            "Noodles with peanut sauce"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Medium tier increases operational data vs the template: 4 peanut-containing recipes to delete/log (up from 3) and 4 retained recipes to verify remain. Noise is moderate: 2 extra download files and 3 SMS noise items (1 noise thread + 2 spam), all clearly non-target but similar messaging context. Same workflow across Files → Broccoli deletions → Markor append lines → SMS to Mom including notice text and removed dish names."
+        }
+    ]
+}

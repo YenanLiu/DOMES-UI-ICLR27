@@ -1,0 +1,44 @@
+{
+  "seed": 20261109,
+  "tasks": [
+    "FilesWorkEventsToCalendar",
+    "CalendarMeetingPrepAndNotify",
+    "MarkorTaskAssignmentDistribute",
+    "FilesPartyMenuRecipesToBroccoli",
+    "SmsAlbumQueueRetroMarkor",
+    "SmsDavidTodoToTasks",
+    "GalleryImageListToMarkor",
+    "VlcPlaylistsToMarkorMdFiles",
+    "ChromeInviteCodeAndSmsSend",
+    "CalendarFocusTracksRetroPlaylist"
+  ],
+  "conditions": [
+    {
+      "name": "t1_d5",
+      "target": 1,
+      "noise": 5
+    },
+    {
+      "name": "t3_d5",
+      "target": 3,
+      "noise": 5
+    },
+    {
+      "name": "t5_d5",
+      "target": 5,
+      "noise": 5
+    },
+    {
+      "name": "t3_d0",
+      "target": 3,
+      "noise": 0
+    },
+    {
+      "name": "t3_d15",
+      "target": 3,
+      "noise": 15
+    }
+  ],
+  "count_rule": "fig3 target/noise leaves plus direct_sms_numbers; starred_contact_names excluded",
+  "selection_note": "Random sample of 10 with seed 20261109. CallLogTopContactsFavorite was replaced by SmsDavidTodoToTasks because its grader requires exactly 3 starred contacts."
+}

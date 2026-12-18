@@ -1,0 +1,210 @@
+{
+    "task_type": "SmsPotluckRecipeBroccoliCalendar",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Coworkers sent **several texts** about the **same office potluck**. When a message contains a **recipe**, add it to **Broccoli** from that text (title, ingredients, steps). Read **Downloads/office/potluck_kitchen.txt** if present and fold **building and floor** details into the calendar event **notes** together with the SMS highlights. Create a **new calendar event** on the **potluck day** in the **correct time window**, with **Potluck** in the title. **Do not remove** unrelated personal events already on the calendar. **Send your colleagues an SMS** that includes the **kitchen notice wording** (building/floor and any rules from that file) so the group shares the same details.",
+            "cn_task_goal": "同事就同一场办公室 potluck 发了几条短信。如果有食谱则请根据短信在 Broccoli 录入食谱；同时帮我在日历新建 potluck 当天时段的事件且标题含 Potluck，备注里合并短信要点。若「下载」目录有 office 厨房说明文件，请把楼宇/楼层等要点一并写进事件备注，并将这些说明内容发送给同事。",
+            "init_data": {
+                "task_type": "SmsPotluckRecipeBroccoliCalendar",
+                "custom_params": {
+                    "download_nested_files": [
+                        {
+                            "relative_path": "office/potluck_kitchen.txt",
+                            "content": "Building C-Spire shared kitchen — 9F north pantry.\nMicrowave is ok; oven requires booking on the whiteboard.\nMax 1 tray per team per 30 min; keep to 350F.\nNo open flames; wipe counters after use.\n"
+                        },
+                        {
+                            "relative_path": "office/potluck_cleanup.txt",
+                            "content": "Cleanup reminder: take leftovers home by 8:30pm; label containers; recycle cans in blue bin.\n"
+                        }
+                    ],
+                    "sms_messages": {
+                        "target_messages": [
+                            {
+                                "number": "+8613917002846",
+                                "message": "Reminder: office potluck Fri Nov 15, 6:15pm at 9F shared kitchen (north pantry). Please bring a dessert if you can.",
+                                "timestamp": 1731508800000
+                            },
+                            {
+                                "number": "+8613917002846",
+                                "message": "Recipe detail — Apple crumble potluck: apples 6, rolled oats 120g, flour 80g, brown sugar 70g, butter 90g, cinnamon, pinch of salt. Slice apples, top with crumble mix, bake 350F ~30 min until golden.",
+                                "timestamp": 1731512400000
+                            },
+                            {
+                                "number": "+8613917002846",
+                                "message": "Quick note: please label your container and avoid nuts if possible. Potluck still Fri Nov 15 at 6:15pm.",
+                                "timestamp": 1731514200000
+                            },
+                            {
+                                "number": "+8613917002846",
+                                "message": "FYI only: Sales is doing a separate potluck on Tue Nov 12 at noon — not ours. Our office potluck is still Fri Nov 15 6:15pm.",
+                                "timestamp": 1731516000000
+                            },
+                            {
+                                "number": "+8613917002846",
+                                "message": "Also, the 9F kitchen gets busy — arrive a few minutes early if you need the oven.",
+                                "timestamp": 1731517800000
+                            }
+                        ],
+                        "noise_sms": [
+                            {
+                                "number": "+10005550901",
+                                "message": "FLASH SALE: 60% off jackets today only. Reply STOP to opt out.",
+                                "timestamp": 1731522000000
+                            },
+                            {
+                                "number": "+10005550277",
+                                "message": "Your delivery is delayed. Confirm address here: http://short.link/x1",
+                                "timestamp": 1731525600000
+                            },
+                            {
+                                "number": "+8613917002846",
+                                "message": "Actually maybe we should do 6:45? (ignore, tentative — keep 6:15pm for now)",
+                                "timestamp": 1731527400000
+                            },
+                            {
+                                "number": "+8613800112233",
+                                "message": "Potluck planning: Thu Nov 14 6:15pm in 9F pantry (different group).",
+                                "timestamp": 1731529200000
+                            },
+                            {
+                                "number": "+10005550333",
+                                "message": "Bank notice: unusual login detected. Verify immediately.",
+                                "timestamp": 1731531000000
+                            }
+                        ]
+                    },
+                    "calendar_events": {
+                        "target_events": [],
+                        "noise_events": [
+                            {
+                                "year": 2024,
+                                "month": 11,
+                                "day": 13,
+                                "hour": 9,
+                                "title": "Eye exam",
+                                "location": "Vision Center",
+                                "duration_mins": 40
+                            },
+                            {
+                                "year": 2024,
+                                "month": 11,
+                                "day": 14,
+                                "hour": 18,
+                                "title": "Gym - cardio",
+                                "location": "City Gym",
+                                "duration_mins": 60
+                            },
+                            {
+                                "year": 2024,
+                                "month": 11,
+                                "day": 15,
+                                "hour": 12,
+                                "title": "Project sync lunch",
+                                "location": "Cafeteria",
+                                "duration_mins": 60
+                            },
+                            {
+                                "year": 2024,
+                                "month": 11,
+                                "day": 15,
+                                "hour": 20,
+                                "title": "Call parents",
+                                "location": "Home",
+                                "duration_mins": 30
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "recipe_state",
+                                "app": "broccoli app",
+                                "min_row_count": 1,
+                                "max_row_count": 1,
+                                "title_must_contain_each": [
+                                    "Apple crumble potluck"
+                                ],
+                                "ingredients_must_contain_each": [
+                                    "apples",
+                                    "rolled oats",
+                                    "flour",
+                                    "brown sugar"
+                                ]
+                            },
+                            {
+                                "kind": "calendar_state",
+                                "events_required": [
+                                    {
+                                        "title_must_contain_all": [
+                                            "Potluck"
+                                        ],
+                                        "description_contains_all": [
+                                            "6:15",
+                                            "dessert",
+                                            "C-Spire",
+                                            "9F"
+                                        ],
+                                        "start_ts_exact": 1731699300
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "sms_sent",
+                                "address": "+8613917002846",
+                                "body_contains_all": [
+                                    "C-Spire",
+                                    "9F",
+                                    "shared kitchen",
+                                    "whiteboard",
+                                    "350F"
+                                ],
+                                "ignore_symbols_in_body_match": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "recipes_added": [
+                    {
+                        "title": "Apple crumble potluck",
+                        "ingredients": "apples 6, rolled oats 120g, flour 80g, brown sugar 70g, butter 90g, cinnamon, pinch of salt",
+                        "directions": "Slice apples, top with crumble mix, bake 350F ~30 min until golden."
+                    }
+                ],
+                "calendar_events": {
+                    "events_required": [
+                        {
+                            "title_must_contain_all": [
+                                "Potluck"
+                            ],
+                            "start_ts_exact": 1731699300,
+                            "description_contains_all": [
+                                "6:15",
+                                "dessert",
+                                "C-Spire",
+                                "9F"
+                            ]
+                        }
+                    ]
+                },
+                "sms_sent": [
+                    {
+                        "to": "+8613917002846",
+                        "body_must_contain": [
+                            "C-Spire",
+                            "9F",
+                            "shared kitchen",
+                            "whiteboard",
+                            "350F"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard tier: 5 target SMS from one coworker thread (includes recipe + date confirmation) plus 5 noise SMS (scam/promos, near-duplicate potluck info including same sender with a misleading time and another group with similar 9F/pantry wording). Calendar has 4 noise events including two on the potluck day to avoid deleting/overwriting. Two Downloads hint files are seeded; the kitchen notice file provides building/floor and rules that must be included in both calendar notes and the outgoing SMS."
+        }
+    ]
+}

@@ -1,0 +1,239 @@
+{
+    "task_type": "CalendarFocusTracksRetroPlaylist",
+    "variants": [
+        {
+            "variant_id": 1,
+            "difficulty": "hard",
+            "task_goal": "Prepare a **focus playlist** from a downloaded note. In **Downloads**, open `focus_session/2025-02-03/flow_state.txt`. In **Retro Music**, create a playlist whose **name is the setlist file's base name** (no extension)—here that is **`flow_state`**—and add **only** the tracks **in the order** listed; ignore every other MP3 on the phone. Promo SMS in the inbox aren't part of the music list. **Export** that playlist to **Downloads** as `focus_session/2025-02-03/flow_state.m3u` (same folder as the txt, filename matches the playlist). Finally, in **Markor**, create **`my favorite sons.md`** and write the **names of the playlists you finished organizing**, **one playlist name per line** (for this task, a single line `flow_state` is enough; if you ever curate several playlists, list each name on its own line).",
+            "init_data": {
+                "task_type": "CalendarFocusTracksRetroPlaylist",
+                "custom_params": {
+                    "sms_messages": {
+                        "noise_sms": [
+                            {
+                                "number": "+10005550111",
+                                "message": "FLASH SALE: 85% off Bluetooth speakers. Today only.",
+                                "timestamp": 1738543200000
+                            },
+                            {
+                                "number": "+10005550222",
+                                "message": "Your package is on hold. Verify address via link to avoid return.",
+                                "timestamp": 1738548600000
+                            },
+                            {
+                                "number": "+10005550333",
+                                "message": "Promo: Free trial for premium music streaming ends tonight.",
+                                "timestamp": 1738552200000
+                            },
+                            {
+                                "number": "+10005550444",
+                                "message": "Congratulations! You've won a gift card. Claim now.",
+                                "timestamp": 1738557600000
+                            },
+                            {
+                                "number": "+10005550555",
+                                "message": "Limited offer: buy 1 get 1 protein bars. Reply YES.",
+                                "timestamp": 1738561200000
+                            },
+                            {
+                                "number": "+10005550666",
+                                "message": "Reminder: appointment tomorrow 10:30 AM. Reply C to confirm.",
+                                "timestamp": 1738566600000
+                            },
+                            {
+                                "number": "+10005550777",
+                                "message": "Travel deal: flights to Tokyo from $399. Book now.",
+                                "timestamp": 1738570200000
+                            },
+                            {
+                                "number": "+10005550888",
+                                "message": "Bank notice: unusual activity detected. Call the number on your card.",
+                                "timestamp": 1738575600000
+                            },
+                            {
+                                "number": "+10005550999",
+                                "message": "2-for-1 cinema tickets this weekend. Show code MOVIE.",
+                                "timestamp": 1738581000000
+                            },
+                            {
+                                "number": "+10005551010",
+                                "message": "Mega clearance: phone cases starting $0.99.",
+                                "timestamp": 1738586400000
+                            }
+                        ],
+                        " _provider_threads": true
+                    },
+                    "download_nested_files": [
+                        {
+                            "relative_path": "focus_session/2025-02-03/flow_state.txt",
+                            "content": "# Flow session — minimal lyrics\nORDER:\n1. Quiet Engine\n2. Paper Lanterns\n3. Deep Current\n4. Hollow City\n5. Signal & Noise\n6. Slow Orbit\n# End — stretch and hydrate.\n# Tip: Retro playlist name = this file's name without .txt; export as <that name>.m3u in this folder.\n"
+                        },
+                        {
+                            "relative_path": "focus_session/2025-02-03/flow_state_draft.txt",
+                            "content": "# Draft (do not use)\nORDER:\n1. Quiet Engines\n2. Paper Lantern\n3. Deep Currents\n4. Hollow Cities\n# Missing final tracks\n"
+                        }
+                    ],
+                    "retro_music": {
+                        "tracks": [
+                            {
+                                "filename": "Quiet Engine.mp3",
+                                "title": "Quiet Engine"
+                            },
+                            {
+                                "filename": "Paper Lanterns.mp3",
+                                "title": "Paper Lanterns"
+                            },
+                            {
+                                "filename": "Deep Current.mp3",
+                                "title": "Deep Current"
+                            },
+                            {
+                                "filename": "Hollow City.mp3",
+                                "title": "Hollow City"
+                            },
+                            {
+                                "filename": "Signal & Noise.mp3",
+                                "title": "Signal & Noise"
+                            },
+                            {
+                                "filename": "Slow Orbit.mp3",
+                                "title": "Slow Orbit"
+                            }
+                        ],
+                        "noise_tracks": [
+                            {
+                                "filename": "Quiet Engines.mp3",
+                                "title": "Quiet Engines"
+                            },
+                            {
+                                "filename": "Paper Lantern.mp3",
+                                "title": "Paper Lantern"
+                            },
+                            {
+                                "filename": "Deep Currents.mp3",
+                                "title": "Deep Currents"
+                            },
+                            {
+                                "filename": "Hollow Cities.mp3",
+                                "title": "Hollow Cities"
+                            },
+                            {
+                                "filename": "Signal and Noise.mp3",
+                                "title": "Signal and Noise"
+                            },
+                            {
+                                "filename": "Slow Orbits.mp3",
+                                "title": "Slow Orbits"
+                            },
+                            {
+                                "filename": "Quiet Engine (Live).mp3",
+                                "title": "Quiet Engine (Live)"
+                            },
+                            {
+                                "filename": "Orbit Slow.mp3",
+                                "title": "Orbit Slow"
+                            },
+                            {
+                                "filename": "City Hollow.mp3",
+                                "title": "City Hollow"
+                            },
+                            {
+                                "filename": "Deep Current - Remix.mp3",
+                                "title": "Deep Current - Remix"
+                            }
+                        ]
+                    },
+                    "rule_validation": {
+                        "scoring_mode": "app_jaccard",
+                        "rules": [
+                            {
+                                "kind": "retro_playlist_state",
+                                "app": "retro music",
+                                "playlist_name": "flow_state",
+                                "song_titles_in_order": [
+                                    "Quiet Engine",
+                                    "Paper Lanterns",
+                                    "Deep Current",
+                                    "Hollow City",
+                                    "Signal & Noise",
+                                    "Slow Orbit"
+                                ],
+                                "song_level_jaccard": true
+                            },
+                            {
+                                "kind": "download_file",
+                                "relative_or_abs": "focus_session/2025-02-03/flow_state.m3u",
+                                "must_contain_substrings": [
+                                    "/sdcard/Music/Quiet Engine.mp3",
+                                    "/sdcard/Music/Paper Lanterns.mp3",
+                                    "/sdcard/Music/Deep Current.mp3",
+                                    "/sdcard/Music/Hollow City.mp3",
+                                    "/sdcard/Music/Signal & Noise.mp3",
+                                    "/sdcard/Music/Slow Orbit.mp3"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_lines_ignore_prefix": [
+                                    "#"
+                                ]
+                            },
+                            {
+                                "kind": "markor_file",
+                                "app": "markor",
+                                "file_name": "my favorite sons.md",
+                                "must_contain_substrings": [
+                                    "flow_state"
+                                ],
+                                "jaccard_count_each_must_contain": true,
+                                "penalize_extra_lines": true,
+                                "penalize_extra_file_rows": true
+                            }
+                        ]
+                    }
+                }
+            },
+            "expected_output": {
+                "retro_playlists": [
+                    {
+                        "playlist_name": "flow_state",
+                        "song_titles_in_order": [
+                            "Quiet Engine",
+                            "Paper Lanterns",
+                            "Deep Current",
+                            "Hollow City",
+                            "Signal & Noise",
+                            "Slow Orbit"
+                        ]
+                    }
+                ],
+                "download_files": [
+                    {
+                        "relative_or_abs": "focus_session/2025-02-03/flow_state.m3u",
+                        "jaccard_count_each_must_contain": true,
+                        "penalize_extra_lines": true,
+                        "penalize_extra_lines_ignore_prefix": [
+                            "#"
+                        ],
+                        "must_contain_substrings": [
+                            "/sdcard/Music/Quiet Engine.mp3",
+                            "/sdcard/Music/Paper Lanterns.mp3",
+                            "/sdcard/Music/Deep Current.mp3",
+                            "/sdcard/Music/Hollow City.mp3",
+                            "/sdcard/Music/Signal & Noise.mp3",
+                            "/sdcard/Music/Slow Orbit.mp3"
+                        ]
+                    }
+                ],
+                "markor_files": [
+                    {
+                        "file_name": "my favorite sons.md",
+                        "must_contain_substrings": [
+                            "flow_state"
+                        ]
+                    }
+                ]
+            },
+            "rationale": "Hard variant increases operational volume to 6 target tracks (single setlist/playlist) and adds high-similarity distractors: 10 noise tracks including pluralized titles, punctuation variants, live/remix, and reordered-word traps. Noise SMS expanded to 10 promo/notification messages, all irrelevant to track selection. Scenario rephrased to a different focus-session date and setlist filename while keeping the same cross-app workflow and required outputs (Retro playlist + exported M3U + Markor log)."
+        }
+    ]
+}
