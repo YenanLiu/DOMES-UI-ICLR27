@@ -1,5 +1,11 @@
 # DOMES-UI & DataScope
 
+
+This repository provides the PyTorch implementation for the **ICLR2027** paper "Remembering What to Act On: Object-Centric Execution State for Mobile GUI Agents". [[Arxiv]](https://arxiv.org/abs/2606.31612)
+
+### Pipeline
+![Pipeline](https://github.com/YenanLiu/DDESeg/blob/main/ddeseg.png)
+
 **DOMES-UI** plans Android actions with structured memory and uses a grounding model to locate controls. **DataScope** measures whether agents find the right records and make the requested changes across apps.
 
 | Goal | From the repository root |
